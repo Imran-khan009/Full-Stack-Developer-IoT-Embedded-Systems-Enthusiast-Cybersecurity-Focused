@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume — Imran Khan | IT, IoT &amp; Digital Solutions Professional</title>
+  <title>CV — Imran Khan | Web Developer, IoT Builder &amp; Tech Instructor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-black: #080605;
-      --card-bg: #140f0c;
-      --accent-orange: #ff5722;
-      --accent-orange-bright: #ff6d00;
-      --border-color: rgba(255, 87, 34, 0.22);
-      --text-white: #ffffff;
-      --text-body: #d1d5db;
-      --text-muted: #9ca3af;
-      --font-main: 'Outfit', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --card-bg: #100d0b;
+      --accent-orange: #ec6d3a;
+      --accent-orange-bright: #f48950;
+      --border-color: rgba(255, 213, 168, 0.16);
+      --text-white: #faf6f1;
+      --text-body: rgba(250, 246, 241, 0.8);
+      --text-muted: rgba(250, 246, 241, 0.54);
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     }
 
     * {
@@ -401,10 +401,20 @@
     }
 
     @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
       body {
-        background: #ffffff;
-        color: #111827;
-        padding: 0;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        font-size: 10.5pt;
+        line-height: 1.48;
       }
       .top-sticky-bar,
       .mobile-floating-pill,
@@ -412,29 +422,47 @@
         display: none !important;
       }
       .resume-container {
-        max-width: 100%;
-        border: none;
-        box-shadow: none;
-        padding: 20px;
-        background: #ffffff;
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .resume-header {
+        border-bottom-color: #d1d5db !important;
+        padding-bottom: 14px !important;
+        margin-bottom: 18px !important;
       }
       .header-name, .entry-title, .skills-block-title, .cert-item {
-        color: #000000;
+        color: #111827 !important;
+      }
+      .header-contact-list, .contact-entry, .contact-entry a {
+        color: #374151 !important;
+        text-decoration: none !important;
       }
       .header-title, .entry-date, .entry-sub, .section-title {
-        color: #ea580c;
+        color: #c2410c !important;
+      }
+      .section-title {
+        border-bottom-color: #e5e7eb !important;
+        break-after: avoid;
+      }
+      .entry, .skills-block, .cert-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .summary-text, .entry-desc, .skills-block-text {
-        color: #374151;
+        color: #374151 !important;
       }
       .skills-block, .cert-item {
-        background: #f9fafb;
-        border: 1px solid #e5e7eb;
+        background: #f9fafb !important;
+        border: 1px solid #e5e7eb !important;
       }
       .entry-tag {
-        background: #fed7aa;
-        color: #9a3412;
-        border-color: #fdba74;
+        background: #fff7ed !important;
+        color: #9a3412 !important;
+        border: 1px solid #fdba74 !important;
       }
     }
   </style>

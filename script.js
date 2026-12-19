@@ -686,280 +686,306 @@
   const PROJECTS_DATA = {
     'smart-irrigation': {
       title: 'Smart Agriculture Water Management System',
-      category: 'IoT & ROBOTICS',
+      category: '01 / IOT & EMBEDDED',
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
       status: 'Hardware Prototype',
-      objective: 'Automated ultrasonic water-level detection and closed-loop relay pump irrigation engineered to optimize water consumption in arid regional farmland across Balochistan.',
-      components: ['Arduino Uno / ESP32', 'Ultrasonic HC-SR04 Sensor', '5V Optocoupled Relay Module', 'Water Submersible Pump', 'Embedded C++', 'Threshold Switching Logic'],
-      roleDescription: 'Personally designed the circuit wiring schematic, calibrated echo distance thresholds at 20cm, and conducted hardware laboratory testing with student demonstrations.',
+      watermarkSwap: true,
+      darkFrame: true,
+      objective: 'Manual farm irrigation across arid areas of Balochistan wastes significant water and pump energy. This closed-loop ultrasonic controller monitors reservoir levels in real time and triggers irrigation pumps automatically.',
+      challenge: 'Preventing false relay chatter caused by water-surface ripples and ultrasonic echo noise while isolating 5V microcontroller logic from inductive submersible pump spikes.',
+      components: ['Arduino Uno / ESP32', 'Ultrasonic HC-SR04 Sensor', '5V Optocoupled Relay Module', 'Water Submersible Pump', 'Embedded C++', 'Hysteresis Switching Logic'],
+      roleDescription: 'Designed the wiring architecture, implemented hysteresis echo filtering around the 20cm threshold, and validated repeatable dry-run protection in vocational lab demos.',
       mediaFilename: 'assets/water-management-circuit.png',
-      mediaInfo: 'High-resolution schematic wiring diagram and authentic student hardware demonstration video recorded in the vocational electronics laboratory.',
+      mediaInfo: 'Schematic wiring diagram and authentic hardware lab demonstration video.',
       githubUrl: 'https://github.com/Imran-khan009/arduino-ultrasonic-water-control-system',
       circuitDiagram: 'assets/water-management-circuit.png',
       diagramCaption: 'Circuit Wiring Schematic (Arduino Uno + Ultrasonic Sensor + 5V Relay + Submersible Pump)',
-      systemArchitecture: 'System Architecture: ESP32/Arduino + Ultrasonic Sensor + 5V Relay + Pump',
+      systemArchitecture: 'ESP32 / Arduino + HC-SR04 Ultrasonic Sensor + 5V Optocoupled Relay + Submersible Pump',
       videoUrl: 'assets/water-management-video.mp4',
-      videoCaption: 'Authentic student laboratory hardware demonstration: Ultrasonic Water Control & Irrigation System'
+      videoCaption: 'Hardware lab demonstration: Ultrasonic Water Control & Irrigation System'
     },
     'blind-stick': {
       title: 'Smart Blind Stick with Obstacle Detection',
-      category: 'IoT & ROBOTICS',
+      category: 'ARCHIVE / IOT & ASSISTIVE',
       roleBadge: 'Guided Student Build',
       roleClass: 'role-badge-guided',
-      status: 'Curriculum Demonstration',
-      objective: 'Assistive walking mobility aid developed with students at ALP Centre Hub to detect obstacles within 50cm using acoustic echolocation and provide immediate tactile buzzer/vibration alerts.',
+      status: 'Curriculum Build',
+      objective: 'Assistive walking aid built with vocational students at ALP Centre Hub to detect obstacles within 50cm using ultrasonic ranging and alert users via buzzer and vibration feedback.',
+      challenge: 'Balancing compact 9V battery endurance and lightweight cane ergonomics with fast, low-latency distance polling in noisy outdoor environments.',
       components: ['Arduino Nano', 'HC-SR04 Ultrasonic Sensor', 'Piezo Buzzer (5V)', 'Vibration Coin Motor', '9V Power Pack', 'Compact Enclosure'],
-      roleDescription: 'Guided vocational student cohort through breadboard circuit assembly, distance calculation timing formula, and soldering compact components onto a lightweight cane structure.',
-      mediaFilename: 'assets/projects/smart-blind-stick.webp',
-      mediaInfo: 'Student project demonstration photo / prototype walk test video slot. Recommended size: 800×600px. Upload student lab build photography.',
-      systemArchitecture: 'System Architecture: Arduino Nano + HC-SR04 Sensor + Piezo Buzzer + Vibration Motor',
+      roleDescription: 'Guided students through breadboard assembly, echo-to-distance timing calibration, and soldering compact components onto a lightweight cane frame.',
+      mediaFilename: 'assets/projects/blind-stick-photo.jpg',
+      mediaInfo: 'Student prototype photo and walk-test demonstration video.',
+      systemArchitecture: 'Arduino Nano + HC-SR04 Sensor + Piezo Buzzer + Vibration Motor',
       circuitDiagram: 'assets/projects/blind-stick-photo.jpg',
-      diagramCaption: 'Smart Blind Stick Prototype & Hardware Build (Arduino Nano + HC-SR04 + Buzzer)',
+      diagramCaption: 'Smart Blind Stick Prototype & Hardware Build',
       videoUrl: 'assets/projects/blind-stick-video.mp4',
-      videoCaption: 'Authentic student walk-test demonstration video: Smart Blind Stick with Obstacle Detection',
+      videoCaption: 'Walk-test demonstration: Smart Blind Stick with Obstacle Detection',
       githubUrl: 'https://github.com/Imran-khan009/Smart-Blind-Stick-with-Obstacle-Detection'
     },
     'rc-robot-car': {
       title: 'RF Wireless Remote-Controlled Robot Car',
-      category: 'IoT & ROBOTICS',
+      category: '03 / ROBOTICS & SENSORS',
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
       status: 'Hardware Prototype',
-      objective: 'Engineered a 4WD robotic ground vehicle controlled wirelessly via 2.4GHz RF signals, featuring bidirectional dual H-bridge motor drivers and differential steering.',
-      components: ['Microcontroller Board', 'L298N Dual H-Bridge Driver', '4x DC Geared TT Motors', '2.4GHz RF Transceiver Module', '4WD Chassis', 'High-Drain Battery Pack'],
-      roleDescription: 'Personally completed chassis mechanical assembly, wired high-current motor drive circuits, and wrote the wireless transmitter/receiver packet transmission sketch.',
+      darkFrame: true,
+      objective: 'Built a 4WD robotic ground vehicle controlled wirelessly over 2.4GHz RF, featuring bidirectional dual H-bridge motor drivers and responsive differential steering.',
+      challenge: 'Separating high-current DC motor transients from the microcontroller and RF transceiver supply rail to prevent brownouts and packet drops during sharp turns.',
+      components: ['Arduino Microcontroller', 'L298N Dual H-Bridge Driver', '4x DC Geared TT Motors', '2.4GHz RF Transceiver', '4WD Chassis', 'High-Drain Battery Pack'],
+      roleDescription: 'Completed mechanical chassis assembly, wired isolated motor power rails, and authored the wireless transmitter/receiver command packet firmware.',
       mediaFilename: 'assets/projects/rc-car-circuit.png',
-      mediaInfo: 'Robot car circuit schematic and hardware assembly photographs.',
-      systemArchitecture: 'System Architecture: Microcontroller + L298N Dual H-Bridge + 2.4GHz RF + 4WD Chassis',
+      mediaInfo: 'Robot car circuit schematic and assembled hardware photos.',
+      systemArchitecture: 'Arduino + L298N Dual H-Bridge + 2.4GHz RF Transceiver + 4WD Chassis',
       circuitDiagram: 'assets/projects/rc-car-circuit.png',
       diagramCaption: 'RF Wireless Remote-Controlled Robot Car Circuit Schematic',
       videoUrl: 'assets/projects/rc-car-hardware.jpg',
-      videoCaption: 'Hardware assembly and Arduino mechanism build',
+      videoCaption: 'Assembled 4WD Arduino robot chassis and wiring',
       githubUrl: 'https://github.com/Imran-khan009/rf-wireless-remote-controlled-robot-car'
     },
     'home-automation': {
       title: 'Multi-Channel Smart Home Automation',
-      category: 'IoT & ROBOTICS',
+      category: '02 / SMART AUTOMATION',
       roleBadge: 'Guided Student Build',
       roleClass: 'role-badge-guided',
       status: 'Lab Demonstration',
-      objective: 'Wireless IoT appliance controller engineered to demonstrate optocoupler relay isolation and remote device switching via Wi-Fi.',
-      components: ['ESP32 Dual-Core Wi-Fi', '4-Channel Optocoupled Relay Board', 'Simulated 220V/12V Loads', 'IoT Web Dashboard', 'C++ Firmware'],
-      roleDescription: 'Supervised students in electrical safety protocols, low-voltage to high-voltage isolation, setting up local Wi-Fi station connectivity, and relay state management.',
+      watermarkSwap: true,
+      darkFrame: true,
+      objective: 'Wireless multi-channel appliance controller built to teach optocoupler relay isolation and reliable local Wi-Fi switching without external cloud lock-in.',
+      challenge: 'Enforcing strict low-voltage/AC electrical isolation and preventing boot-time GPIO floating pins from momentarily firing connected relays.',
+      components: ['ESP32 Dual-Core Wi-Fi', '4-Channel Optocoupled Relay Board', 'Simulated 220V/12V Loads', 'Local Web Dashboard', 'C++ Firmware'],
+      roleDescription: 'Supervised students in electrical isolation standards, safe GPIO pull-up configuration, local Wi-Fi web server routing, and state persistence.',
       mediaFilename: 'assets/projects/home-automation-circuit.png',
-      mediaInfo: 'Classroom automation board photo and live relay switching video demonstration.',
-      systemArchitecture: 'System Architecture: ESP32 Wi-Fi + Optocoupler + 4-Channel Relays + AC Loads',
+      mediaInfo: 'Relay schematic and live laboratory switching demonstration video.',
+      systemArchitecture: 'ESP32 Wi-Fi + Optocoupler Isolation + 4-Channel Relays + Local Web UI',
       circuitDiagram: 'assets/projects/home-automation-circuit.png',
-      diagramCaption: '4-Channel Optocoupled Relay Smart Home Circuit Schematic',
+      diagramCaption: '4-Channel Optocoupled Relay Smart Home Schematic',
       videoUrl: 'assets/projects/home-automation-video.mp4',
-      videoCaption: 'Authentic student laboratory demonstration: Multi-Channel Home Automation & Relay Switching',
+      videoCaption: 'Lab demonstration: Multi-Channel Smart Home Relay Switching',
       githubUrl: 'https://github.com/Imran-khan009/multi-channel-smart-home-automation'
     },
     'flame-gas-detector': {
       title: 'Hazard Flame & Combustible Gas Detection System',
-      category: 'IoT & ROBOTICS',
+      category: 'ARCHIVE / IOT & SAFETY',
       roleBadge: 'Guided Student Build',
       roleClass: 'role-badge-guided',
       status: 'Safety Lab Prototype',
-      objective: 'Early-warning laboratory safety prototype engineered to detect LPG, butane, and open infrared flames with instantaneous alarm sirens and status indicators.',
-      components: ['MQ-2 Gas / Smoke Sensor', 'IR Flame Sensor Module', 'Arduino Uno', 'Active Piezo Siren', 'High-Lumen LEDs', 'Analog Comparator'],
-      roleDescription: 'Instructed students on gas sensor preheating cycles, analog PPM threshold calibration, and writing non-blocking interrupt routines for immediate safety triggering.',
+      darkFrame: true,
+      objective: 'Early-warning laboratory safety prototype built to detect LPG, butane leaks, and open infrared flames with immediate audible/visual alarms.',
+      challenge: 'Accounting for MQ-2 sensor warm-up drift and ambient light interference on the IR flame sensor to keep false alarms near zero.',
+      components: ['MQ-2 Gas / Smoke Sensor', 'IR Flame Sensor Module', 'Arduino Uno', 'Active Piezo Siren', 'Status LEDs', 'Analog Threshold Logic'],
+      roleDescription: 'Guided students through gas sensor preheat cycles, analog PPM calibration, and non-blocking alarm trigger routines.',
       mediaFilename: 'assets/projects/gas-detector-circuit.png',
-      mediaInfo: 'Sensor test rig photo and smoke-trigger testing demonstration.',
-      systemArchitecture: 'System Architecture: MQ-2 Gas / Flame Sensor + Arduino Uno + Active Siren Alarm',
+      mediaInfo: 'Safety circuit schematic and enclosed sensor test rig.',
+      systemArchitecture: 'MQ-2 Gas + IR Flame Sensor + Arduino Uno + Active Siren Alarm',
       circuitDiagram: 'assets/projects/gas-detector-circuit.png',
-      diagramCaption: 'MQ-2 Gas & IR Flame Sensor Detection Circuit Schematic',
+      diagramCaption: 'MQ-2 Gas & IR Flame Detection Circuit Schematic',
       videoUrl: 'assets/projects/gas-detector-device.jpg',
       videoCaption: 'Gas & Flame Detector Hardware Enclosure & Sensor Rig',
       githubUrl: 'https://github.com/Imran-khan009/Gas-Detection'
     },
     'radar-system': {
       title: '180° Ultrasonic Servo Radar Mapping System',
-      category: 'IoT & ROBOTICS',
+      category: 'ARCHIVE / ROBOTICS & SENSORS',
       roleBadge: 'Guided Student Build',
       roleClass: 'role-badge-guided',
       status: 'Laboratory Project',
-      objective: 'Acoustic sweep radar sweeping 15° to 165° to detect approaching obstacles and plot real-time polar coordinates on a connected computer monitor.',
-      components: ['Arduino Uno', 'SG90 Micro Servo Motor', 'HC-SR04 Ultrasonic Sensor', 'Processing IDE UI', 'Serial Baud Link', 'Breadboard Mount'],
-      roleDescription: 'Guided students through servo degree incrementing, serial coordinate output formatting, and visualizing the sweep radar beam graphically on screen.',
+      darkFrame: true,
+      objective: 'Acoustic sweep scanner rotating 15° to 165° to detect nearby objects and stream real-time polar distance telemetry to a Processing desktop radar screen.',
+      challenge: 'Synchronizing servo settle intervals with HC-SR04 pulse echo reads over serial UART without stalling the live polar sweep animation.',
+      components: ['Arduino Uno', 'SG90 Micro Servo Motor', 'HC-SR04 Ultrasonic Sensor', 'Processing IDE UI', 'Serial UART Link', 'Breadboard Mount'],
+      roleDescription: 'Mentored students on degree-by-degree servo stepping, structured serial telemetry packets, and polar-coordinate radar visualization.',
       mediaFilename: 'assets/circuit-diagram.png',
-      mediaInfo: 'High-resolution Fritzing circuit wiring diagram and live student demonstration video recorded in the robotics laboratory.',
+      mediaInfo: 'Fritzing wiring diagram and recorded lab sweep demonstration video.',
       githubUrl: 'https://github.com/Imran-khan009/arduino-ultrasonic-radar-system',
       circuitDiagram: 'assets/circuit-diagram.png',
-      diagramCaption: 'Fritzing Wiring Schematic (Arduino Uno + HC-SR04 Ultrasonic + SG90 Servo)',
-      systemArchitecture: 'System Architecture: Arduino Uno + HC-SR04 Ultrasonic Sensor + SG90 Servo',
+      diagramCaption: 'Fritzing Wiring Schematic (Arduino Uno + HC-SR04 + SG90 Servo)',
+      systemArchitecture: 'Arduino Uno + HC-SR04 Ultrasonic Sensor + SG90 Servo + Processing UI',
       videoUrl: 'assets/radar-demo-video.mp4',
-      videoCaption: 'Authentic student demonstration video: Ultrasonic Radar System built with Arduino & SG90 Servo'
+      videoCaption: 'Lab demo: 180° Ultrasonic Servo Radar System'
     },
     'obstacle-car': {
-      title: 'Autonomous Ultrasonic Obstacle-Avoidance Car',
-      category: 'IoT & ROBOTICS',
+      title: 'Ultrasonic Motion Detection Alarm System',
+      category: 'ARCHIVE / IOT & SENSORS',
       roleBadge: 'Guided Student Build',
       roleClass: 'role-badge-guided',
-      status: 'Robotics Lab Build',
-      objective: 'Autonomous mobile rover equipped with a servo-mounted ultrasonic sensor to scan 3-directional escape paths and evade walls or barriers automatically.',
-      components: ['Arduino Uno', 'HC-SR04 Sensor', 'SG90 Servo', 'L298N Motor Driver', '2WD / 4WD Smart Chassis', 'Autonomous Navigation Code'],
-      roleDescription: 'Mentored student groups through obstacle detection state machines (Look Left, Look Right, Compare Distance, Steer Clear) and motor PWM tuning.',
+      status: 'Sensor Lab Build',
+      darkFrame: true,
+      objective: 'Perimeter intrusion and motion alert system using HC-SR04 ultrasonic ranging to detect movement across a monitored doorway or bench zone and sound an immediate buzzer/LED alert.',
+      challenge: 'Filtering stray single-sample echo spikes with rolling distance readings so stationary objects never trigger false alarms.',
+      components: ['Arduino Uno', 'HC-SR04 Ultrasonic Sensor', 'Active Piezo Buzzer', 'LED Alert Indicator', 'Breadboard Wiring', 'Embedded C++'],
+      roleDescription: 'Guided students through baseline distance calibration, threshold hysteresis logic, and real-time serial monitoring.',
       mediaFilename: 'assets/projects/motion-alarm-circuit.png',
-      mediaInfo: 'Ultrasonic motion detection and avoidance circuit diagram.',
-      systemArchitecture: 'System Architecture: Arduino Uno + L298N Driver + HC-SR04 Sensor + Pan Servo',
+      mediaInfo: 'Ultrasonic motion detection alarm circuit schematic.',
+      systemArchitecture: 'Arduino Uno + HC-SR04 Ultrasonic Sensor + Piezo Buzzer + Status LED',
       circuitDiagram: 'assets/projects/motion-alarm-circuit.png',
       diagramCaption: 'Ultrasonic Motion Detection Alarm Circuit Schematic',
       githubUrl: 'https://github.com/Imran-khan009/arduino-ultrasonic-motion-detection-alarm'
     },
     'modular-arduino-esp32': {
-      title: 'Modular Arduino & ESP32 Embedded Labs',
-      category: 'IoT & ROBOTICS',
-      roleBadge: 'Practical Lab Activity',
+      title: 'Modular Arduino & ESP32 Vocational Labs',
+      category: '06 / TECH EDUCATION',
+      roleBadge: 'Lead Instructor',
       roleClass: 'role-badge-lab',
-      status: 'Classroom Modules',
-      objective: 'Practical training curriculum covering electronics fundamentals: PIR motion triggers, DHT11 digital humidity/temperature, I2C OLED screens, and PWM analog control.',
-      components: ['ESP32 DevKit', 'Arduino Uno & Nano', 'DHT11 Temp/Humidity', '0.96" I2C OLED Display', 'PIR Motion Sensor', 'Passive Components'],
-      roleDescription: 'Authored and delivered hands-on vocational lab worksheets, instructed 500+ students on multimeter circuit diagnostics, serial debugging, and breadboard wiring best practices.',
+      status: '500+ Students Mentored',
+      darkFrame: true,
+      objective: 'Built a practical vocational electronics curriculum for 500+ students across UNICEF and EU-supported programs covering PIR triggers, DHT11 climate sensing, I2C OLED readouts, and PWM control.',
+      challenge: 'Translating embedded C++ and circuit theory into structured, low-cost breadboard labs that first-time learners can debug independently.',
+      components: ['ESP32 DevKit', 'Arduino Uno & Nano', 'DHT11 Sensor', '0.96" I2C OLED Display', 'PIR Motion Sensor', 'Lab Worksheets'],
+      roleDescription: 'Authored progressive lab sheets, taught multimeter fault-finding and serial debugging, and mentored student teams from schematic to working prototype.',
       mediaFilename: 'assets/projects/modular-labs-diagram.png',
-      mediaInfo: 'Classroom electronics workbench photo and student circuit wiring showcase.',
-      systemArchitecture: 'System Architecture: ESP32/Arduino + I2C OLED Display + DHT11 + PIR Sensor',
+      mediaInfo: 'Interfacing schematic and recorded student laboratory demonstration.',
+      systemArchitecture: 'ESP32 / Arduino + I2C OLED Display + DHT11 + PIR Motion Sensor',
       circuitDiagram: 'assets/projects/modular-labs-diagram.png',
-      diagramCaption: 'Modular Arduino & ESP32 Embedded Labs Interfacing Circuit Schematic',
+      diagramCaption: 'Modular Arduino & ESP32 Embedded Labs Interfacing Schematic',
       videoUrl: 'assets/projects/modular-labs-video.mp4',
-      videoCaption: 'Authentic student laboratory hardware demonstration video',
+      videoCaption: 'Student laboratory hardware demonstration',
       githubUrl: 'https://github.com/Imran-khan009/modular-arduino-esp32-embedded-labs'
     },
     'custom-websites': {
-      title: 'Custom Business Websites & Web Applications',
-      category: 'WEB DEVELOPMENT',
+      title: 'Noorbal Web Platform & Business Presence',
+      category: '04 / WEB PLATFORM',
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
-      status: 'Completed & Maintained',
-      objective: 'Clean, semantic, high-performance business websites engineered for speed, cross-device responsiveness, structured SEO, and dependable uptime.',
-      components: ['HTML5 Semantic Markup', 'Modern CSS3 Layouts', 'Vanilla JavaScript (ES6+)', 'Mobile-First Responsive Grid', 'Semantic Meta / OpenGraph'],
-      roleDescription: 'Personally architected frontend layouts, eliminated render-blocking CSS, wrote responsive layout systems, and verified cross-browser compatibility.',
-      mediaFilename: 'assets/projects/noorbal-landing.png',
-      mediaInfo: 'Full-page responsive screenshot and mobile viewport preview.',
-      systemArchitecture: 'System Architecture: HTML5 + CSS3 + ES6+ JavaScript + Responsive Grid Engine',
-      circuitDiagram: 'assets/projects/noorbal-landing.png',
-      diagramCaption: 'Custom Business Website Responsive UI & Performance Architecture',
+      status: 'Completed & Deployed',
+      objective: 'Designed and built a fast, responsive commercial website for Noorbal with clean navigation hierarchy, mobile-first layout, and dependable SEO metadata.',
+      challenge: 'Delivering crisp visual storytelling and fast mobile load times on regional 3G/4G connections without heavy third-party framework bloat.',
+      components: ['HTML5 Semantic Markup', 'Modern CSS3 Grid', 'Vanilla JavaScript (ES6+)', 'Mobile-First Layout', 'SEO & OpenGraph'],
+      roleDescription: 'Architected the responsive frontend layout, tuned asset loading and typography hierarchy, and shipped cross-browser tested production code.',
+      mediaFilename: 'assets/projects/noorbal-hero.jpg',
+      mediaInfo: 'Noorbal responsive hero showcase and full-page landing layout.',
+      systemArchitecture: 'Semantic HTML5 + Modern CSS3 + Vanilla ES6+ JavaScript',
+      circuitDiagram: 'assets/projects/noorbal-hero.jpg',
+      diagramCaption: 'Noorbal Web Platform Hero Interface',
+      videoUrl: 'assets/projects/noorbal-landing.png',
+      videoCaption: 'Noorbal full-page responsive landing architecture',
       githubUrl: 'https://github.com/Imran-khan009/NOORBAL-WEB'
     },
     'portfolio-website': {
       title: 'Interactive Motion Portfolio Platform',
-      category: 'WEB DEVELOPMENT',
+      category: 'ARCHIVE / WEB ENGINEERING',
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
       status: 'Live & Deployed',
-      objective: 'High-performance portfolio platform featuring a 240-frame interactive 3D motion portrait, responsive mobile viewport lock, and print-ready resume page.',
-      components: ['Vite Build Tool', 'HTML5 Canvas 2D Engine', 'CSS Glassmorphism', 'Touch / Wheel Normalization', 'Print Stylesheet', 'Netlify / Git CI/CD'],
-      roleDescription: 'Personally engineered frame streaming scheduler, tactile mobile scrubbing engine, accessible modal views, and 60fps canvas rendering pipeline.',
-      mediaFilename: 'assets/brand-avatar.webp',
-      mediaInfo: 'Live portfolio platform desktop & mobile showcase screenshot.',
-      systemArchitecture: 'System Architecture: Vite + HTML5 Canvas 2D + 240 WebP Stream + CI/CD',
-      circuitDiagram: 'assets/brand-avatar.webp',
-      diagramCaption: 'Interactive Motion Canvas Portfolio & Kinetic Stream',
+      objective: 'High-performance personal portfolio combining a 240-frame interactive canvas portrait, solid-dark view navigation, case study drawer, and print-ready resume.',
+      challenge: 'Balancing a 240-frame scroll-scrubbed canvas experience with 100/100 Lighthouse performance through interaction-gated streaming and zero-CLS layout locking.',
+      components: ['HTML5 Canvas 2D', 'Delta-Time Lerp Engine', 'Minified CSS / JS', 'WebP Frame Streaming', 'Netlify Forms & Headers'],
+      roleDescription: 'Built the entire rendering pipeline, frame-priority queue, responsive 6-pill orbit stage, Netlify contact workflow, and A4 print stylesheet.',
+      mediaFilename: 'frames/frame_0001.webp',
+      mediaInfo: 'Interactive 240-frame motion canvas hero stage.',
+      systemArchitecture: 'HTML5 Canvas 2D + Priority Frame Streamer + Netlify Edge Caching',
+      circuitDiagram: 'frames/frame_0001.webp',
+      diagramCaption: 'Interactive Motion Canvas Hero Portrait',
       githubUrl: 'https://github.com/Imran-khan009/Portfolio-S.Engr'
     },
     'verified-web-projects': {
       title: 'Tailored Landing Pages & Business Presence',
-      category: 'WEB DEVELOPMENT',
+      category: 'ARCHIVE / WEB PLATFORM',
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
       status: 'Completed',
-      objective: 'Focused landing pages and organizational web presences structured for clear hierarchy, quick contact action, and fast mobile loading.',
-      components: ['Web Standards', 'Mobile Optimization', 'Contact Form Integration', 'Performance Tuning'],
-      roleDescription: 'Engineered clean landing pages for commercial and educational initiatives, providing straightforward contact paths and instant mobile paint times.',
+      objective: 'Conversion-focused business landing pages structured for clear value propositions, fast mobile loading, and direct client inquiries.',
+      challenge: 'Structuring concise sections and form flows that turn mobile visitors into WhatsApp and email leads without clutter.',
+      components: ['Semantic HTML5', 'Responsive CSS3', 'Contact Form Flows', 'Performance Optimization'],
+      roleDescription: 'Built reusable landing page patterns for commercial and educational clients with instant mobile first-paint performance.',
       mediaFilename: 'assets/projects/noorbal-landing.png',
-      mediaInfo: 'Landing page interface screenshot and live web showcase.',
-      systemArchitecture: 'System Architecture: Semantic Layout + Accessible DOM + High-Performance Web Core',
+      mediaInfo: 'Responsive landing page layout and UI composition.',
+      systemArchitecture: 'Semantic HTML5 + Responsive Grid + Accessible Inquiry Flows',
       circuitDiagram: 'assets/projects/noorbal-landing.png',
-      diagramCaption: 'Tailored Landing Page Architecture & Semantic DOM',
-      videoUrl: 'assets/projects/noorbal-hero.jpg',
-      videoCaption: 'Live Landing Page Hero Showcase',
+      diagramCaption: 'Tailored Business Landing Page Architecture',
       githubUrl: 'https://github.com/Imran-khan009/tailored-landing-pages-business-presence'
     },
     'resume-design': {
       title: 'Professional CV & Resume Editorial Design',
-      category: 'CREATIVE & DIGITAL',
+      category: 'ARCHIVE / EDITORIAL DESIGN',
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
       status: 'Professional Service',
-      objective: 'Engineered high-impact, ATS-friendly curriculum vitae and resume layouts tailored for engineering, IT, and vocational professionals.',
-      components: ['Adobe Illustrator', 'Typography Hierarchy', 'ATS-Scannable Layouts', 'Print & Digital PDF Specs', 'Vector Iconography'],
-      roleDescription: 'Created standardized corporate CV templates, structured visual section hierarchies, and produced high-resolution print-ready and digital vector exports.',
+      objective: 'Clean, ATS-scannable curriculum vitae and resume templates built for engineering, IT, and vocational job seekers.',
+      challenge: 'Combining refined editorial typographic hierarchy with strict single-column machine readability for applicant tracking systems.',
+      components: ['Adobe Illustrator', 'Typography Systems', 'ATS-Friendly Structure', 'Print & Digital PDF'],
+      roleDescription: 'Created reusable resume layouts, typographic grids, and high-resolution print-ready PDF exports for technical candidates.',
       mediaFilename: 'assets/brand-avatar.webp',
-      mediaInfo: 'Professional CV layout and editorial document architecture.',
-      systemArchitecture: 'System Architecture: Adobe Illustrator + Typography System + ATS Hierarchy + PDF',
+      mediaInfo: 'Editorial CV typography and print layout architecture.',
+      systemArchitecture: 'Editorial Typography Grid + ATS Structure + Print PDF Spec',
       circuitDiagram: 'assets/brand-avatar.webp',
-      diagramCaption: 'Professional CV & Editorial Resume Hierarchy (Imran_Khan_Professional_CV.pdf)',
+      diagramCaption: 'Editorial CV & Resume Layout System',
       githubUrl: 'https://github.com/Imran-khan009/professional-cv-resume-editorial-design'
     },
     'graphic-design': {
-      title: 'Graphic Design & Brand Identity Systems',
-      category: 'CREATIVE & DIGITAL',
+      title: 'Bizora Shoes Brand Identity System',
+      category: 'ARCHIVE / BRAND IDENTITY',
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
       status: 'NFTP / Radius Certified',
-      objective: 'Commercial logo design, brand color systems, social media visual packs, and promotional graphics developed via certified training.',
-      components: ['Adobe Photoshop', 'Adobe Illustrator', 'Brand Style Guides', 'Vector Logo Marks', 'Social Media Creatives'],
-      roleDescription: 'Designed client brand marks, vector collateral, promotional marketing assets, and social campaign banners with strict color fidelity.',
+      objective: 'End-to-end visual identity for Bizora Shoes including logo marks, color palette, social creative templates, and promotional sheets.',
+      challenge: 'Building a cohesive visual language that stays sharp across small mobile social ads, product packaging, and web banners.',
+      components: ['Adobe Photoshop', 'Adobe Illustrator', 'Brand Guidelines', 'Vector Logo Marks', 'Social Creatives'],
+      roleDescription: 'Designed the logo suite, commercial portfolio sheet, and campaign graphic kit with consistent color and type hierarchy.',
       mediaFilename: 'assets/projects/bizora-cover.png',
-      mediaInfo: 'Brand identity showcase board and logo vector sheets.',
-      systemArchitecture: 'System Architecture: Adobe Photoshop + Illustrator + Brand Identity System',
+      mediaInfo: 'Bizora brand identity cover and commercial design sheet.',
+      systemArchitecture: 'Adobe Illustrator + Photoshop + Brand Identity Kit',
       circuitDiagram: 'assets/projects/bizora-cover.png',
-      diagramCaption: 'Bizora Shoes Brand Identity System & Vector Assets',
+      diagramCaption: 'Bizora Shoes Brand Identity Cover',
       videoUrl: 'assets/projects/bizora-portfolio.png',
       videoCaption: 'Bizora Shoes Commercial Design Portfolio Sheet',
       githubUrl: 'https://github.com/Imran-khan009/bizora-shoes-brand-identity'
     },
     'video-editing': {
       title: 'Video Editing & Short-Form Social Content',
-      category: 'CREATIVE & DIGITAL',
+      category: 'ARCHIVE / VIDEO PRODUCTION',
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
       status: 'Client & Education',
-      objective: 'Instructional hardware walkthroughs, promotional brand reels, and educational video content formatted for high audience retention.',
-      components: ['Video Post-Production', 'Audio Leveling & Sync', 'Motion Text Transitions', '9:16 Social Reels', 'Technical Demonstration Cuts'],
-      roleDescription: 'Edited hardware experiment demonstrations, student workshop highlights, and social promotional clips with sharp audio pacing and visual clarity.',
+      objective: 'Promotional brand reels and instructional hardware walkthroughs paced cleanly for social retention and clear product storytelling.',
+      challenge: 'Tightening multi-camera footage, voiceover leveling, and motion titles into crisp sub-60-second promotional cuts.',
+      components: ['Video Post-Production', 'Audio Sync & Leveling', 'Motion Titles', '9:16 Social Reels'],
+      roleDescription: 'Edited client promotional videos and lab demonstrations with clean pacing, balanced audio, and readable title overlays.',
       mediaFilename: 'assets/projects/client-video-thumb.jpg',
-      mediaInfo: 'Video editing timeline screenshot and client promotional demo video.',
-      systemArchitecture: 'System Architecture: Timeline Cuts + Multi-Track Audio Sync + Motion Title Pacing',
+      mediaInfo: 'Promotional video artwork and recorded campaign cut.',
+      systemArchitecture: 'Multi-Track Timeline + Audio Mastering + Motion Graphics',
       circuitDiagram: 'assets/projects/client-video-thumb.jpg',
-      diagramCaption: 'Client Promotional Video Official Thumbnail & Artwork',
+      diagramCaption: 'Client Promotional Video Thumbnail',
       videoUrl: 'assets/projects/client-video.mp4',
-      videoCaption: 'Authentic Client Promotional Video Showcase (Noorbal Campaign)',
+      videoCaption: 'Client Promotional Video Showcase',
       githubUrl: 'https://github.com/Imran-khan009/client-promotional-video-editing'
     },
     'digital-marketing': {
       title: 'Digital Marketing & Meta Ads Campaigns',
-      category: 'CREATIVE & DIGITAL',
+      category: 'ARCHIVE / GROWTH MARKETING',
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
       status: 'Radius Group Certified',
-      objective: 'Data-backed advertising campaigns, ad copy testing, audience segmentation, and performance tracking across Facebook, Instagram, and search.',
-      components: ['Meta Ads Manager', 'Google Search Ads', 'Audience Segmentation', 'Funnel Architecture', 'Ad Copy & Creative Testing'],
-      roleDescription: 'Formulated conversion campaigns, selected target demographics, designed advertising creative variants, and analyzed campaign CTR and cost per lead.',
-      mediaFilename: 'assets/projects/client-logo.png',
-      mediaInfo: 'Campaign dashboard metrics and advertising brand assets.',
-      systemArchitecture: 'System Architecture: Audience Research + Creative A/B Testing + Conversion Funnel',
-      circuitDiagram: 'assets/projects/client-logo.png',
-      diagramCaption: 'Targeted Growth & Advertising Creative Visuals',
-      githubUrl: 'https://github.com/Imran-khan009'
+      objective: 'Targeted Facebook, Instagram, and search advertising campaigns focused on audience segmentation, creative split-testing, and measurable lead generation.',
+      challenge: 'Lowering cost-per-lead on modest regional ad budgets through tight demographic targeting and rapid creative iteration.',
+      components: ['Meta Ads Manager', 'Google Search Ads', 'Audience Segmentation', 'A/B Creative Testing', 'Conversion Tracking'],
+      roleDescription: 'Planned ad funnels, produced creative variations, tracked CTR and lead cost, and iterated campaigns for commercial clients.',
+      mediaFilename: 'assets/projects/bizora-portfolio.png',
+      mediaInfo: 'Campaign creative sheet and growth strategy assets.',
+      systemArchitecture: 'Audience Research + Creative A/B Testing + Conversion Funnel',
+      circuitDiagram: 'assets/projects/bizora-portfolio.png',
+      diagramCaption: 'Commercial Campaign Visuals & Funnel Assets',
+      actionType: 'contact',
+      linkLabel: 'Discuss a Campaign ↗'
     },
     'ecommerce-projects': {
-      title: 'E-Commerce Storefronts & Order Flows',
-      category: 'CREATIVE & DIGITAL',
+      title: 'Bizora Storefront & WhatsApp Order Flow',
+      category: '05 / BRAND & E-COMMERCE',
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
-      status: 'Commercial Setup',
-      objective: 'Accessible digital catalog architectures with frictionless WhatsApp checkout integration and mobile-optimized product display.',
-      components: ['Product Catalog Architecture', 'Direct WhatsApp Ordering API', 'Mobile-First Layout', 'Inventory Classification'],
-      roleDescription: 'Configured online catalog flows, integrated one-click direct WhatsApp order links with pre-filled item messages, and streamlined checkout for regional buyers.',
+      status: 'Commercial Storefront',
+      objective: 'Mobile-first footwear storefront for Bizora pairing clean product discovery with frictionless one-tap WhatsApp order checkout for regional buyers.',
+      challenge: 'Eliminating multi-step checkout drop-off where customers prefer cash-on-delivery confirmation over WhatsApp.',
+      components: ['Product Catalog Grid', 'Pre-Filled WhatsApp Order API', 'Mobile-First UI', 'Brand System'],
+      roleDescription: 'Built the responsive catalog UI, connected dynamic pre-filled WhatsApp order links per product, and aligned visual assets with the Bizora brand kit.',
       mediaFilename: 'assets/projects/bizora-product.png',
-      mediaInfo: 'Storefront product catalog showcase and WhatsApp checkout order flow.',
-      systemArchitecture: 'System Architecture: Product Catalog Grid + WhatsApp Checkout + Mobile-First Flow',
+      mediaInfo: 'Bizora storefront product catalog and brand identity showcase.',
+      systemArchitecture: 'Responsive Product Grid + Direct WhatsApp Order API + Brand Identity',
       circuitDiagram: 'assets/projects/bizora-product.png',
-      diagramCaption: 'E-Commerce Storefront Product Showcase & WhatsApp Checkout',
-      videoUrl: 'assets/projects/noorbal-hero.jpg',
-      videoCaption: 'Digital Storefront Catalog & Order Flow Interface',
+      diagramCaption: 'Bizora Storefront Product Catalog',
+      videoUrl: 'assets/projects/bizora-cover.png',
+      videoCaption: 'Bizora Brand Identity & Storefront Visual System',
       githubUrl: 'https://github.com/Imran-khan009/bizora-website'
     }
   };
@@ -977,19 +1003,19 @@
 
     activeProjectModalTrigger = trigger || document.activeElement;
 
-    // Populate modal fields
+    // Populate Case Study Drawer fields
     const modalCategory = document.getElementById('modal-project-category');
     const modalTitle = document.getElementById('modal-project-title');
     const modalRole = document.getElementById('modal-role-badge');
     const modalStatus = document.getElementById('modal-status-badge');
+    const modalWatermarkFlag = document.getElementById('modal-watermark-flag');
     const modalObjective = document.getElementById('modal-project-objective');
+    const modalChallenge = document.getElementById('modal-project-challenge');
     const modalComponents = document.getElementById('modal-project-components');
     const modalRoleDesc = document.getElementById('modal-project-role');
     const modalMediaFilename = document.getElementById('modal-media-filename');
     const modalMediaInfo = document.getElementById('modal-media-info');
     const modalGithubLink = document.getElementById('modal-github-link');
-
-    const modalMediaSlot = document.getElementById('modal-media-slot');
 
     if (modalCategory) modalCategory.textContent = data.category;
     if (modalTitle) modalTitle.textContent = data.title;
@@ -998,15 +1024,26 @@
       modalRole.className = `role-badge ${data.roleClass}`;
     }
     if (modalStatus) modalStatus.textContent = data.status;
+    if (modalWatermarkFlag) modalWatermarkFlag.hidden = !data.watermarkSwap;
     if (modalObjective) modalObjective.textContent = data.objective;
+    if (modalChallenge) modalChallenge.textContent = data.challenge || data.roleDescription;
     if (modalRoleDesc) modalRoleDesc.textContent = data.roleDescription;
     if (modalMediaFilename) modalMediaFilename.textContent = data.mediaFilename;
     if (modalMediaInfo) modalMediaInfo.textContent = data.mediaInfo;
     if (modalGithubLink) {
-      modalGithubLink.href = data.githubUrl || 'https://github.com/Imran-khan009';
       const ghLabel = modalGithubLink.querySelector('span');
-      if (ghLabel) {
-        ghLabel.textContent = '↗ View GitHub Repository';
+      if (data.actionType === 'contact') {
+        modalGithubLink.href = '#contact';
+        modalGithubLink.removeAttribute('target');
+        modalGithubLink.removeAttribute('rel');
+        modalGithubLink.dataset.drawerContactAction = 'true';
+        if (ghLabel) ghLabel.textContent = data.linkLabel || 'Discuss Project ↗';
+      } else {
+        modalGithubLink.href = data.githubUrl || 'https://github.com/Imran-khan009';
+        modalGithubLink.setAttribute('target', '_blank');
+        modalGithubLink.setAttribute('rel', 'noopener noreferrer');
+        delete modalGithubLink.dataset.drawerContactAction;
+        if (ghLabel) ghLabel.textContent = data.linkLabel || 'View GitHub Repository ↗';
       }
     }
 
@@ -1020,10 +1057,9 @@
       });
     }
 
-    // Update Section 04: Authentic Media & Demonstration Card
     const modalSystemArch = document.getElementById('modal-system-architecture');
     if (modalSystemArch) {
-      modalSystemArch.textContent = data.systemArchitecture || 'System Architecture: ESP32/Arduino + Ultrasonic Sensor + 5V Relay + Pump';
+      modalSystemArch.textContent = data.systemArchitecture || '';
     }
 
     const modalExpandBadge = document.getElementById('modal-expand-badge');
@@ -1036,6 +1072,10 @@
     const tabBtnDiagram = document.getElementById('modal-tab-diagram');
     const tabBtnVideo = document.getElementById('modal-tab-video');
 
+    if (modalPaneDiagram) {
+      modalPaneDiagram.classList.toggle('circuit-frame-dark', Boolean(data.darkFrame));
+    }
+
     if (data.circuitDiagram || data.videoUrl) {
       if (modalPanePlaceholder) modalPanePlaceholder.style.display = 'none';
       if (modalCapsuleSwitcher) modalCapsuleSwitcher.style.display = 'inline-flex';
@@ -1043,7 +1083,7 @@
       if (data.circuitDiagram) {
         if (modalDiagramImg) {
           modalDiagramImg.src = data.circuitDiagram;
-          modalDiagramImg.alt = `${data.title} Circuit Schematic`;
+          modalDiagramImg.alt = data.diagramCaption || `${data.title} Visual`;
         }
         if (modalExpandBadge) {
           modalExpandBadge.href = data.circuitDiagram;
@@ -1054,8 +1094,10 @@
       }
 
       const modalVideoWrap = document.getElementById('modal-video-wrap');
-      const modalVideoImg = document.getElementById('modal-video-img');
+      const modalVideoImgSlot = document.getElementById('modal-video-img-slot');
       const isVideoFile = Boolean(data.videoUrl && data.videoUrl.toLowerCase().endsWith('.mp4'));
+
+      if (modalVideoImgSlot) modalVideoImgSlot.innerHTML = '';
 
       if (data.videoUrl) {
         if (isVideoFile && modalVideoPlayer) {
@@ -1064,27 +1106,33 @@
           modalVideoPlayer.poster = data.circuitDiagram || '';
           modalVideoPlayer.load();
           if (modalVideoWrap) modalVideoWrap.style.display = 'block';
-          if (modalVideoImg) modalVideoImg.style.display = 'none';
-        } else if (modalVideoImg) {
-          modalVideoImg.src = data.videoUrl;
-          modalVideoImg.alt = data.videoCaption || `${data.title} Showcase`;
+          if (modalVideoImgSlot) modalVideoImgSlot.style.display = 'none';
+        } else if (modalVideoImgSlot) {
+          const previewImg = document.createElement('img');
+          previewImg.src = data.videoUrl;
+          previewImg.alt = data.videoCaption || `${data.title} Showcase`;
+          previewImg.className = 'media-showcase-img';
+          previewImg.loading = 'lazy';
+          modalVideoImgSlot.appendChild(previewImg);
           if (modalVideoWrap) modalVideoWrap.style.display = 'none';
-          if (modalVideoImg) modalVideoImg.style.display = 'block';
+          modalVideoImgSlot.style.display = 'flex';
           if (modalVideoPlayer) modalVideoPlayer.pause();
         }
+      } else {
+        if (modalVideoWrap) modalVideoWrap.style.display = 'none';
+        if (modalVideoImgSlot) modalVideoImgSlot.style.display = 'none';
       }
 
-      // Configure tab buttons visibility & initial state
       if (data.circuitDiagram) {
         if (tabBtnDiagram) {
           tabBtnDiagram.style.display = 'inline-flex';
-          tabBtnDiagram.textContent = 'Circuit / Diagram';
+          tabBtnDiagram.textContent = data.darkFrame ? 'Circuit Schematic' : 'Visual Overview';
           tabBtnDiagram.classList.add('active');
           tabBtnDiagram.setAttribute('aria-selected', 'true');
         }
         if (tabBtnVideo) {
           tabBtnVideo.style.display = data.videoUrl ? 'inline-flex' : 'none';
-          tabBtnVideo.textContent = isVideoFile ? 'Live Video Demo' : 'Showcase Demo';
+          tabBtnVideo.textContent = isVideoFile ? 'Live Video Demo' : 'Gallery View';
           tabBtnVideo.classList.remove('active');
           tabBtnVideo.setAttribute('aria-selected', 'false');
         }
@@ -1095,7 +1143,7 @@
         if (tabBtnDiagram) tabBtnDiagram.style.display = 'none';
         if (tabBtnVideo) {
           tabBtnVideo.style.display = 'inline-flex';
-          tabBtnVideo.textContent = isVideoFile ? 'Live Video Demo' : 'Showcase Demo';
+          tabBtnVideo.textContent = isVideoFile ? 'Live Video Demo' : 'Gallery View';
           tabBtnVideo.classList.add('active');
           tabBtnVideo.setAttribute('aria-selected', 'true');
         }
@@ -1104,7 +1152,6 @@
         if (modalExpandBadge) modalExpandBadge.style.display = 'none';
       }
     } else {
-      // Placeholder state for projects without circuit diagram / video
       if (modalCapsuleSwitcher) modalCapsuleSwitcher.style.display = 'none';
       if (modalPaneDiagram) modalPaneDiagram.style.display = 'none';
       if (modalPaneVideo) modalPaneVideo.style.display = 'none';
@@ -1223,11 +1270,89 @@
     });
   }
 
+  // Handle Case Study Drawer contact action button (e.g., Digital Marketing inquiry)
+  const modalActionBtn = document.getElementById('modal-github-link');
+  if (modalActionBtn) {
+    modalActionBtn.addEventListener('click', (e) => {
+      if (modalActionBtn.dataset.drawerContactAction === 'true') {
+        e.preventDefault();
+        closeProjectDetail();
+        openView('contact', modalActionBtn);
+      }
+    });
+  }
+
+  // Desktop Hover Preview on Archive & Experiments List
+  const archivePreviewBox = document.getElementById('archive-hover-preview');
+  const archiveRows = document.querySelectorAll('.archive-item[data-preview-img]');
+  if (archivePreviewBox && archiveRows.length) {
+    let previewImgEl = null;
+    archiveRows.forEach(row => {
+      row.addEventListener('mouseenter', (e) => {
+        if (window.innerWidth <= 900) return;
+        const src = row.dataset.previewImg;
+        if (!src) return;
+        if (!previewImgEl) {
+          previewImgEl = document.createElement('img');
+          previewImgEl.alt = '';
+          archivePreviewBox.appendChild(previewImgEl);
+        }
+        if (previewImgEl.getAttribute('src') !== src) {
+          previewImgEl.src = src;
+        }
+        const px = Math.min(window.innerWidth - 264, e.clientX + 26);
+        const py = Math.max(88, Math.min(window.innerHeight - 172, e.clientY - 76));
+        archivePreviewBox.style.setProperty('--px', `${px}px`);
+        archivePreviewBox.style.setProperty('--py', `${py}px`);
+        archivePreviewBox.classList.add('is-visible');
+      });
+
+      row.addEventListener('mousemove', (e) => {
+        if (window.innerWidth <= 900 || !archivePreviewBox.classList.contains('is-visible')) return;
+        const px = Math.min(window.innerWidth - 264, e.clientX + 26);
+        const py = Math.max(88, Math.min(window.innerHeight - 172, e.clientY - 76));
+        archivePreviewBox.style.setProperty('--px', `${px}px`);
+        archivePreviewBox.style.setProperty('--py', `${py}px`);
+      }, { passive: true });
+
+      row.addEventListener('mouseleave', () => {
+        archivePreviewBox.classList.remove('is-visible');
+      });
+    });
+  }
+
   function openView(viewId, trigger) {
     const panel = [...viewPanels].find(view => view.id === viewId);
-    if (!panel || activeView) return;
+    if (!panel) return;
 
-    returnFocus = trigger || document.activeElement;
+    if (mobileDrawer) mobileDrawer.classList.remove('open');
+    if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+    if (archivePreviewBox) archivePreviewBox.classList.remove('is-visible');
+
+    // If same view is already open, scroll smoothly to top
+    if (activeView === panel) {
+      panel.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Seamless switch directly from another open view via persistent navbar
+    if (activeView && activeView !== panel) {
+      const prevPanel = activeView;
+      prevPanel.classList.remove('is-open');
+      prevPanel.setAttribute('aria-hidden', 'true');
+      prevPanel.hidden = true;
+    } else {
+      returnFocus = trigger || document.activeElement;
+      document.documentElement.classList.add('view-open');
+      document.body.classList.add('view-open');
+      document.documentElement.classList.remove('stage-locked');
+      document.body.classList.remove('stage-locked');
+      document.body.style.position = 'fixed';
+      document.body.style.top = '0';
+      document.body.style.width = '100%';
+      stageOnlyElements.forEach(element => { element.inert = true; });
+    }
+
     activeView = panel;
     panel.hidden = false;
     panel.querySelectorAll('video[data-poster]').forEach(video => {
@@ -1241,21 +1366,9 @@
     panel.setAttribute('tabindex', '-1');
     panel.scrollTop = 0;
 
-    document.documentElement.classList.add('view-open');
-    document.body.classList.add('view-open');
-    document.documentElement.classList.remove('stage-locked');
-    document.body.classList.remove('stage-locked');
-    document.body.style.position = 'fixed';
-    document.body.style.top = '0';
-    document.body.style.width = '100%';
-    stageOnlyElements.forEach(element => { element.inert = true; });
-    if (mobileDrawer) mobileDrawer.classList.remove('open');
-    if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
-
     if (viewClose) {
       panel.appendChild(viewClose);
       viewClose.hidden = false;
-      viewClose.focus({ preventScroll: true });
     }
     updateActiveNavLink(viewId);
     void panel.offsetWidth;
@@ -1471,9 +1584,6 @@
     });
   }
 
-  // Resume action
-  if (btnDownloadResume) btnDownloadResume.addEventListener('click', showResumeToast);
-
   viewTriggers.forEach(trigger => {
     trigger.addEventListener('click', event => {
       event.preventDefault();
@@ -1485,20 +1595,68 @@
   document.querySelectorAll('[data-close-view]').forEach(trigger => {
     trigger.addEventListener('click', event => {
       event.preventDefault();
+      if (mobileDrawer) mobileDrawer.classList.remove('open');
+      if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
       closeView();
     });
   });
 
+  // Netlify Form submission with clean inline status feedback
   if (contactForm) {
-    contactForm.addEventListener('submit', event => {
+    const statusEl = document.getElementById('contact-form-status');
+    const submitBtn = document.getElementById('contact-submit-btn');
+
+    contactForm.addEventListener('submit', async event => {
       event.preventDefault();
-      const fields = new FormData(contactForm);
-      const name = fields.get('name').toString().trim();
-      const email = fields.get('email').toString().trim();
-      const message = fields.get('message').toString().trim();
-      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-      const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
-      window.location.href = `mailto:s.engrimrantareen@gmail.com?subject=${subject}&body=${body}`;
+      if (statusEl) {
+        statusEl.textContent = 'Sending...';
+        statusEl.classList.remove('is-error');
+      }
+      if (submitBtn) submitBtn.disabled = true;
+
+      const formData = new FormData(contactForm);
+      const encoded = new URLSearchParams(formData).toString();
+
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: encoded
+        });
+
+        if (res.ok) {
+          contactForm.reset();
+          if (statusEl) statusEl.textContent = 'Message sent — I will reply within 24 hours.';
+        } else {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      } catch {
+        const name = (formData.get('name') || '').toString().trim();
+        const email = (formData.get('email') || '').toString().trim();
+        const subjectText = (formData.get('subject') || `Portfolio inquiry from ${name}`).toString().trim();
+        const message = (formData.get('message') || '').toString().trim();
+        if (statusEl) {
+          statusEl.textContent = 'Opening your email app as fallback...';
+        }
+        window.location.href = `mailto:s.engrimrantareen@gmail.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`)}`;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  // One-click Copy Email in Contact Direct Info Card
+  const copyEmailBtn = document.getElementById('btn-copy-email');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.dataset.copyEmail || 's.engrimrantareen@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyEmailBtn.textContent = 'Copied ✓';
+        setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 2000);
+      } catch {
+        copyEmailBtn.textContent = email;
+      }
     });
   }
 
