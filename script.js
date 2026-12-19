@@ -43,7 +43,6 @@
   const experienceCards = document.querySelectorAll('[data-experience-category]');
   const archiveToggle = document.getElementById('archive-toggle');
   const archivePanel = document.getElementById('archive-panel');
-  const viewClose = document.getElementById('view-close');
   const viewTriggers = document.querySelectorAll('[data-view-target]');
   const viewPanels = document.querySelectorAll('[data-view-panel]');
   const stageOnlyElements = document.querySelectorAll('[data-stage-only]');
@@ -1366,10 +1365,6 @@
     panel.setAttribute('tabindex', '-1');
     panel.scrollTop = 0;
 
-    if (viewClose) {
-      panel.appendChild(viewClose);
-      viewClose.hidden = false;
-    }
     updateActiveNavLink(viewId);
     void panel.offsetWidth;
     panel.classList.add('is-open');
@@ -1395,10 +1390,6 @@
       document.body.style.removeProperty('top');
       document.body.style.removeProperty('width');
       stageOnlyElements.forEach(element => { element.inert = false; });
-      if (portfolioContainer && viewClose) {
-        portfolioContainer.appendChild(viewClose);
-        viewClose.hidden = true;
-      }
       document.documentElement.classList.add('stage-locked');
       document.body.classList.add('stage-locked');
       updateMaxScroll();
@@ -1591,7 +1582,6 @@
     });
   });
 
-  if (viewClose) viewClose.addEventListener('click', closeView);
   document.querySelectorAll('[data-close-view]').forEach(trigger => {
     trigger.addEventListener('click', event => {
       event.preventDefault();
@@ -1685,7 +1675,7 @@
       const focusable = [...activeView.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
       if (!focusable.length) {
         e.preventDefault();
-        if (viewClose) viewClose.focus();
+        activeView.focus();
       } else if (e.shiftKey && document.activeElement === focusable[0]) {
         e.preventDefault();
         focusable[focusable.length - 1].focus();

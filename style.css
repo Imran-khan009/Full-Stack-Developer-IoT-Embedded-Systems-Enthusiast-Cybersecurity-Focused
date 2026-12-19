@@ -2172,37 +2172,6 @@ body.stage-locked {
   }
 }
 
-.view-close {
-  position: fixed;
-  bottom: 22px;
-  right: max(22px, calc((100vw - 1180px) / 2));
-  top: auto;
-  z-index: 310;
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border: 1px solid rgba(255, 213, 168, 0.24);
-  border-radius: var(--radius-full);
-  background: rgba(16, 12, 10, 0.96);
-  color: var(--text-white);
-  font: 600 0.8rem var(--font-main);
-  cursor: pointer;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.view-close:hover {
-  border-color: var(--accent-orange);
-  color: var(--accent-orange-light);
-  transform: translateY(-2px);
-}
-
-.view-close[hidden] {
-  display: none !important;
-}
-
 body.view-open .navbar {
   position: fixed;
   top: 0;
@@ -2220,7 +2189,7 @@ body.view-open .mobile-nav-drawer {
 
 .content-section.view-panel {
   padding-top: 108px;
-  padding-bottom: 84px;
+  padding-bottom: 64px;
 }
 
 .about-layout {
@@ -4816,11 +4785,6 @@ a:focus-visible {
     padding: 78px 18px 40px;
   }
 
-  .view-close {
-    top: 10px;
-    right: 12px;
-  }
-
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -6109,10 +6073,5 @@ a.contact-info-value:hover {
   .flagship-ext-link {
     text-align: center;
     padding: 6px 0;
-  }
-
-  .view-close {
-    bottom: 14px;
-    right: 14px;
   }
 }
