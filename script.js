@@ -660,11 +660,17 @@
     button.addEventListener('click', () => setExperienceFilter(button.dataset.experienceFilter));
   });
 
-  // --- Project Category Filtering ---
+  // --- Project Category Filtering & Core Skill Highlighting ---
   const projectFilters = document.querySelectorAll('[data-project-filter]');
   const projectCards = document.querySelectorAll('[data-project-category]');
+  const archiveSection = document.querySelector('.archive-experiments-section');
+  const workSkillBanner = document.getElementById('work-skill-banner');
+  const workSkillBannerText = document.getElementById('work-skill-banner-text');
+  const workSkillClearBtn = document.getElementById('work-skill-clear');
 
-  function setProjectFilter(filter) {
+  function setProjectFilter(filter, options = {}) {
+    const { skillTag = '', skillLabel = '' } = options;
+
     projectFilters.forEach(button => {
       const selected = button.dataset.projectFilter === filter;
       button.classList.toggle('active', selected);
@@ -673,16 +679,113 @@
 
     projectCards.forEach(card => {
       const categories = (card.dataset.projectCategory || '').trim().split(/\s+/);
-      card.hidden = filter !== 'all' && !categories.includes(filter);
+      const matchesCategory = filter === 'all' || categories.includes(filter);
+      card.hidden = !matchesCategory;
+
+      const cardSkillTags = (card.dataset.skillTags || card.dataset.projectCategory || '').trim().split(/\s+/);
+      const isHighlighted = Boolean(skillLabel) && matchesCategory && (!skillTag || cardSkillTags.includes(skillTag));
+      card.classList.toggle('skill-highlight-match', isHighlighted);
     });
+
+    if (archiveSection) {
+      const visibleArchive = archiveSection.querySelectorAll('.archive-item:not([hidden])').length;
+      archiveSection.hidden = visibleArchive === 0;
+    }
+
+    if (workSkillBanner && workSkillBannerText) {
+      if (skillLabel) {
+        workSkillBannerText.textContent = `Filtered by skill: ${skillLabel}`;
+        workSkillBanner.hidden = false;
+      } else {
+        workSkillBanner.hidden = true;
+      }
+    }
   }
 
   projectFilters.forEach(button => {
     button.addEventListener('click', () => setProjectFilter(button.dataset.projectFilter));
   });
 
+  if (workSkillClearBtn) {
+    workSkillClearBtn.addEventListener('click', () => setProjectFilter('systems'));
+  }
+
   // --- Detailed Project Specifications Data Repository ---
   const PROJECTS_DATA = {
+    'shakir-hotel': {
+      title: 'Shakir Hotel — Smart Baithak QR Ordering & Restaurant OS',
+      category: '01 / HOSPITALITY & POS · LOCAL WIFI & WEB',
+      roleBadge: 'Part of 3 Restaurant Deployments · Web & APK',
+      roleClass: 'role-badge-personal',
+      status: 'Production Deployment',
+      objective: 'Real-time 4-role restaurant operations system built for a 50-baithak dining hall running over local WiFi with zero app download required for guests.',
+      challenge: 'Synchronizing live baithak occupancy, bilingual English/Urdu customer QR orders, 1-tap service calls (Pani, Safai, Cutlery, Waiter), Kitchen Display (KDS), Waiter phone alerts, and Cash/EasyPaisa/JazzCash counter billing over a local WiFi router with sub-second reliability.',
+      components: ['Local WiFi LAN Server', '50-Baithak Floor Map (A/B/C)', 'Bilingual EN/Urdu QR Menu', '1-Tap Service Calls', 'Dark-Mode KDS', 'Mobile Waiter App', '50 Printable QR Cards', 'Cash / EasyPaisa / JazzCash POS'],
+      roleDescription: 'Architected and deployed the 4-role web & APK platform (Hub Launcher, Admin Counter, Kitchen KDS, Waiter App, and Guest QR Menu), printable QR cards, and daily PKR billing reports as part of 3 restaurant rollouts.',
+      mediaFilename: 'assets/projects/systems/shakir-floor-map.png',
+      mediaInfo: 'Live 50-Baithak Floor Map, Customer QR Menu, and 4-role Hub Launcher.',
+      systemArchitecture: 'Local WiFi Server + Real-Time 4-Role Web & APK OS + Printable QR Cards + PKR Billing',
+      circuitDiagram: 'assets/projects/systems/shakir-floor-map.png',
+      diagramCaption: 'Shakir Hotel — Live 50-Baithak Section Floor Map & Counter Dashboard',
+      gallery: [
+        { src: 'assets/projects/systems/shakir-floor-map.png', label: '50-Baithak Floor Map' },
+        { src: 'assets/projects/systems/shakir-qr-menu.png', label: 'Customer QR Menu' },
+        { src: 'assets/projects/systems/shakir-hub.png', label: '4-Role Hub Launcher' }
+      ],
+      inquirySystem: 'Restaurant QR Ordering & POS System (like Shakir Hotel)',
+      inquiryService: 'Business App / POS',
+      hideGithubLink: true
+    },
+    'sabzi-hisab': {
+      title: 'Sabzi Hisab — Wholesale Produce Ledger, Billing & Cash App',
+      category: '02 / RETAIL & WHOLESALE ERP · MOBILE WEB & BILINGUAL',
+      roleBadge: 'Personally Developed',
+      roleClass: 'role-badge-personal',
+      status: 'Production Business App',
+      objective: 'Mobile-first accounting and daily billing app replacing fragile paper registers for wholesale vegetable merchants with fast counter entry and clear party balances.',
+      challenge: 'Designing one-handed speed for busy mandi hours — parsing shorthand quick-text (e.g., "10 kg tamatar 120"), switching wholesale units (kg, crate, bori, gaddi), reconciling daily Subah Cash + Wasooli − Invest, and generating shareable PDF statements with an instant Urdu/English toggle.',
+      components: ['Shorthand Quick-Text Entry', 'Wholesale Units (kg/crate/bori/gaddi)', 'Hotel/Loan vs Naqd Gahak Billing', 'Party-Wise Udhaar & Wasooli PDF', 'Kiraya / Mazdoori / Packing Expenses', 'Daily Cash Reconciliation', 'PDF & Excel Exports', 'Backup/Restore + Urdu/EN Toggle'],
+      roleDescription: 'Built the mobile-first bilingual web/APK app end-to-end including shorthand parser, party-wise credit ledger, PDF/Excel statement exporter, expense tracker, and local Backup/Restore.',
+      mediaFilename: 'assets/projects/systems/sabzi-dashboard.png',
+      mediaInfo: 'Daily Dashboard, New Wholesale Bill, and Party-Wise Loan/Udhaar Ledger.',
+      systemArchitecture: 'Mobile-First Web / APK + Bilingual Urdu/English Engine + PDF/Excel & JSON Backup',
+      circuitDiagram: 'assets/projects/systems/sabzi-dashboard.png',
+      diagramCaption: 'Sabzi Hisab — Daily Sales, Cash Reconciliation & Quick-Text Dashboard',
+      gallery: [
+        { src: 'assets/projects/systems/sabzi-dashboard.png', label: 'Daily Dashboard' },
+        { src: 'assets/projects/systems/sabzi-new-bill.png', label: 'New Wholesale Bill' },
+        { src: 'assets/projects/systems/sabzi-loan-ledger.png', label: 'Udhaar / Loan Ledger' }
+      ],
+      inquirySystem: 'Wholesale Ledger, Billing & Cash App (like Sabzi Hisab)',
+      inquiryService: 'Business App / POS',
+      hideGithubLink: true
+    },
+    'gbhs-school-system': {
+      title: 'GBHS Jam Yousuf Colony — School Record & Attendance Management System',
+      category: '03 / EDTECH & ADMIN SAAS · WEB & MOBILE',
+      roleBadge: 'Personally Developed',
+      roleClass: 'role-badge-personal',
+      status: 'Active School Platform',
+      objective: 'Responsive school administration platform digitizing Classes 1–10 student directories, daily attendance registers, and guardian absentee follow-up workflows for GBHS Jam Yousuf Colony.',
+      challenge: 'Keeping attendance and student updates reliable during intermittent school internet via offline persistence and a conflict-safe Sync Center, while enforcing role-based staff permissions with Supabase Auth.',
+      components: ['Classes 1–10 Master Directory', '1-Tap P/A/L/T Attendance', 'Historical Backfill & Excel Import', 'Absentee Guardian Follow-up', 'Headmaster Referrals', 'Offline Persistence & Sync Center', 'Supabase Auth & Staff RBAC', 'Full Light & Dark Modes'],
+      roleDescription: 'Engineered the responsive desktop & mobile console, bulk Excel importer/exporter, absentee outreach tracker, Supabase authentication, granular Staff Access Control, and adaptive Light/Dark UI.',
+      mediaFilename: 'assets/projects/systems/school-dashboard.jpg',
+      mediaInfo: 'Desktop + Mobile Dashboard, Daily Attendance, Absentee Follow-up (Desktop & Mobile), and Dark Mode Staff RBAC.',
+      systemArchitecture: 'Responsive Web & Mobile SaaS + Offline Sync Center + Supabase Auth & RBAC + Excel I/O',
+      circuitDiagram: 'assets/projects/systems/school-dashboard.jpg',
+      diagramCaption: 'GBHS School System — Responsive Desktop & Mobile Dashboard Overview',
+      gallery: [
+        { src: 'assets/projects/systems/school-dashboard.jpg', label: 'Dashboard + Mobile' },
+        { src: 'assets/projects/systems/school-attendance.jpg', label: 'Daily Attendance' },
+        { src: 'assets/projects/systems/school-followup-desktop.jpg', label: 'Follow-up Desktop' },
+        { src: 'assets/projects/systems/school-followup-mobile.png', label: 'Follow-up Mobile' },
+        { src: 'assets/projects/systems/school-dark-mode.jpg', label: 'Dark Mode RBAC' }
+      ],
+      inquirySystem: 'School Record & Attendance Management System (like GBHS)',
+      inquiryService: 'Business App / POS',
+      hideGithubLink: true
+    },
     'smart-irrigation': {
       title: 'Smart Agriculture Water Management System',
       category: '01 / IOT & EMBEDDED',
@@ -1075,20 +1178,36 @@
     if (modalRoleDesc) modalRoleDesc.textContent = data.roleDescription;
     if (modalMediaFilename) modalMediaFilename.textContent = data.mediaFilename;
     if (modalMediaInfo) modalMediaInfo.textContent = data.mediaInfo;
-    if (modalGithubLink) {
-      const ghLabel = modalGithubLink.querySelector('span');
-      if (data.actionType === 'contact') {
-        modalGithubLink.href = '#contact';
-        modalGithubLink.removeAttribute('target');
-        modalGithubLink.removeAttribute('rel');
-        modalGithubLink.dataset.drawerContactAction = 'true';
-        if (ghLabel) ghLabel.textContent = data.linkLabel || 'Discuss Project ↗';
+    const modalBuildSimilarBtn = document.getElementById('modal-build-similar-btn');
+    if (modalBuildSimilarBtn) {
+      if (data.inquirySystem) {
+        modalBuildSimilarBtn.style.display = 'inline-flex';
+        modalBuildSimilarBtn.dataset.prefillSystem = data.inquirySystem;
+        modalBuildSimilarBtn.dataset.prefillService = data.inquiryService || 'Business App / POS';
       } else {
-        modalGithubLink.href = data.githubUrl || 'https://github.com/Imran-khan009';
-        modalGithubLink.setAttribute('target', '_blank');
-        modalGithubLink.setAttribute('rel', 'noopener noreferrer');
-        delete modalGithubLink.dataset.drawerContactAction;
-        if (ghLabel) ghLabel.textContent = data.linkLabel || 'View GitHub Repository ↗';
+        modalBuildSimilarBtn.style.display = 'none';
+      }
+    }
+
+    if (modalGithubLink) {
+      if (data.hideGithubLink) {
+        modalGithubLink.style.display = 'none';
+      } else {
+        modalGithubLink.style.display = 'inline-flex';
+        const ghLabel = modalGithubLink.querySelector('span');
+        if (data.actionType === 'contact') {
+          modalGithubLink.href = '#contact';
+          modalGithubLink.removeAttribute('target');
+          modalGithubLink.removeAttribute('rel');
+          modalGithubLink.dataset.drawerContactAction = 'true';
+          if (ghLabel) ghLabel.textContent = data.linkLabel || 'Discuss Project ↗';
+        } else {
+          modalGithubLink.href = data.githubUrl || 'https://github.com/Imran-khan009';
+          modalGithubLink.setAttribute('target', '_blank');
+          modalGithubLink.setAttribute('rel', 'noopener noreferrer');
+          delete modalGithubLink.dataset.drawerContactAction;
+          if (ghLabel) ghLabel.textContent = data.linkLabel || 'View GitHub Repository ↗';
+        }
       }
     }
 
@@ -1187,10 +1306,41 @@
         tabBtnSimulation.setAttribute('aria-selected', 'false');
       }
 
+      const modalGalleryStrip = document.getElementById('modal-gallery-strip');
+      if (modalGalleryStrip) {
+        modalGalleryStrip.innerHTML = '';
+        if (Array.isArray(data.gallery) && data.gallery.length > 1) {
+          data.gallery.forEach((item, idx) => {
+            const thumbBtn = document.createElement('button');
+            thumbBtn.type = 'button';
+            thumbBtn.className = `modal-gallery-thumb${idx === 0 ? ' active' : ''}`;
+            thumbBtn.setAttribute('role', 'listitem');
+            thumbBtn.innerHTML = `<img src="${item.src}" alt="${item.label}" loading="lazy"><span>${item.label}</span>`;
+            thumbBtn.addEventListener('click', () => {
+              modalGalleryStrip.querySelectorAll('.modal-gallery-thumb').forEach(b => b.classList.remove('active'));
+              thumbBtn.classList.add('active');
+              if (modalDiagramImg) {
+                modalDiagramImg.src = item.src;
+                modalDiagramImg.alt = `${data.title} — ${item.label}`;
+              }
+              if (modalExpandBadge) {
+                modalExpandBadge.href = item.src;
+              }
+            });
+            modalGalleryStrip.appendChild(thumbBtn);
+          });
+          modalGalleryStrip.style.display = 'flex';
+        } else {
+          modalGalleryStrip.style.display = 'none';
+        }
+      }
+
       if (data.circuitDiagram) {
         if (tabBtnDiagram) {
           tabBtnDiagram.style.display = 'inline-flex';
-          tabBtnDiagram.textContent = data.darkFrame ? 'Schematic' : 'Visual Overview';
+          tabBtnDiagram.textContent = data.darkFrame
+            ? 'Schematic'
+            : (Array.isArray(data.gallery) && data.gallery.length > 1 ? `Screens (${data.gallery.length})` : 'Visual Overview');
           tabBtnDiagram.classList.add('active');
           tabBtnDiagram.setAttribute('aria-selected', 'true');
         }
@@ -1744,6 +1894,206 @@
     });
   }
 
+  // --- Frictionless Contact Pills, Dynamic WhatsApp Brief & Pre-Selected System CTAs ---
+  const contactServiceHidden = document.getElementById('contact-service-hidden');
+  const contactTimelineHidden = document.getElementById('contact-timeline-hidden');
+  const contactServicePills = document.querySelectorAll('[data-contact-service]');
+  const contactTimelinePills = document.querySelectorAll('[data-contact-timeline]');
+  const whatsappBriefBtn = document.getElementById('btn-whatsapp-brief');
+  const contactNameInput = document.getElementById('contact-name');
+  const contactSubjectInput = document.getElementById('contact-subject');
+  const contactMessageInput = document.getElementById('contact-message');
+
+  function getSelectedContactPill(selector, attr, fallback) {
+    const active = document.querySelector(`${selector}.active`);
+    return active ? (active.getAttribute(attr) || fallback) : fallback;
+  }
+
+  function syncWhatsAppBriefUrl() {
+    if (!whatsappBriefBtn) return;
+    const service = getSelectedContactPill('[data-contact-service]', 'data-contact-service', 'Business App / POS');
+    const timeline = getSelectedContactPill('[data-contact-timeline]', 'data-contact-timeline', '2–4 Weeks');
+    const name = contactNameInput ? contactNameInput.value.trim() : '';
+    const subject = contactSubjectInput ? contactSubjectInput.value.trim() : '';
+    const message = contactMessageInput ? contactMessageInput.value.trim() : '';
+
+    const parts = [
+      `Hi Imran${name ? `, this is ${name}` : ''}.`,
+      `Service: ${service}`,
+      `Timeline: ${timeline}`
+    ];
+    if (subject) parts.push(`Project: ${subject}`);
+    if (message) parts.push(`Details: ${message}`);
+
+    whatsappBriefBtn.href = `https://wa.me/923130267697?text=${encodeURIComponent(parts.join('\n'))}`;
+  }
+
+  function selectContactServicePill(serviceLabel) {
+    if (!serviceLabel) return;
+    contactServicePills.forEach(btn => {
+      const match = btn.dataset.contactService === serviceLabel;
+      btn.classList.toggle('active', match);
+      btn.setAttribute('aria-pressed', String(match));
+    });
+    if (contactServiceHidden) contactServiceHidden.value = serviceLabel;
+    syncWhatsAppBriefUrl();
+  }
+
+  contactServicePills.forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectContactServicePill(btn.dataset.contactService);
+    });
+  });
+
+  contactTimelinePills.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.contactTimeline;
+      contactTimelinePills.forEach(b => {
+        const match = b === btn;
+        b.classList.toggle('active', match);
+        b.setAttribute('aria-pressed', String(match));
+      });
+      if (contactTimelineHidden) contactTimelineHidden.value = val;
+      syncWhatsAppBriefUrl();
+    });
+  });
+
+  [contactNameInput, contactSubjectInput, contactMessageInput].forEach(el => {
+    if (el) el.addEventListener('input', syncWhatsAppBriefUrl);
+  });
+
+  function openContactWithPrefill(systemLabel, serviceLabel = 'Business App / POS') {
+    closeProjectDetail();
+    selectContactServicePill(serviceLabel);
+    if (contactSubjectInput && systemLabel) {
+      contactSubjectInput.value = systemLabel;
+    }
+    if (contactMessageInput && systemLabel) {
+      contactMessageInput.value = `Hi Imran, I'd like to discuss building a ${systemLabel} tailored for my business. Please share estimated scope, timeline, and next steps.`;
+    }
+    syncWhatsAppBriefUrl();
+    openView('contact');
+    if (contactNameInput) {
+      setTimeout(() => contactNameInput.focus({ preventScroll: false }), 160);
+    }
+  }
+
+  // Bind all "Build Similar for My Business →" / "Request Quote →" / "Request Demo →" CTAs
+  document.addEventListener('click', (event) => {
+    const prefillBtn = event.target.closest('[data-prefill-system]');
+    if (!prefillBtn) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openContactWithPrefill(
+      prefillBtn.dataset.prefillSystem || 'Custom Business System',
+      prefillBtn.dataset.prefillService || 'Business App / POS'
+    );
+  });
+
+  // --- Interactive Core Skill Pills (Services & Hero Core Stack -> Filter/Highlight #work) ---
+  document.querySelectorAll('[data-skill-filter]').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const filter = pill.dataset.skillFilter || 'all';
+      const skillTag = pill.dataset.skillTag || '';
+      const skillLabel = pill.dataset.skillLabel || pill.textContent.trim();
+      setProjectFilter(filter, { skillTag, skillLabel });
+      openView('work', pill);
+    });
+  });
+
+  // --- "What Are You Building?" Interactive 4-Tab Switcher ---
+  const BUILDER_SCOPES = {
+    restaurant: {
+      title: 'Restaurant QR Ordering, Floor Map & POS System',
+      summary: 'Zero-download QR table/baithak ordering over local WiFi with real-time KDS, waiter phone alerts, printable QR cards, and Cash/EasyPaisa/JazzCash billing.',
+      deliverables: [
+        'Live section-wise table/baithak floor map & counter dashboard',
+        'Bilingual English/Urdu customer QR menu + 1-tap service calls',
+        'Dark-mode Kitchen Display (KDS) & Waiter mobile interface',
+        'Printable QR table cards, daily PKR reports & receipt billing'
+      ],
+      platforms: ['Web', 'Local WiFi', 'Android APK'],
+      timeline: '2–3 Weeks',
+      prefill: 'Restaurant QR Ordering & POS System'
+    },
+    wholesale: {
+      title: 'Wholesale Shop Ledger, Quick Billing & Cash App',
+      summary: 'Mobile-first accounting and credit ledger replacing paper registers with shorthand item entry, wholesale units, party Udhaar statements, and daily cash reconciliation.',
+      deliverables: [
+        'Quick-text & tap billing (kg, crate, bori, gaddi, dozen)',
+        'Party-wise Udhaar / Wasooli ledger with 1-tap PDF statements',
+        'Daily expense tracking (Kiraya, Mazdoori, Packing) & cash tally',
+        'Instant Urdu/English toggle, Excel export & JSON backup/restore'
+      ],
+      platforms: ['Mobile Web', 'Offline-Ready', 'Android APK'],
+      timeline: '1–2 Weeks',
+      prefill: 'Wholesale Shop Ledger & Billing App'
+    },
+    school: {
+      title: 'School Student Record, Attendance & Staff Admin Portal',
+      summary: 'Responsive multi-class administration platform with 1-tap daily attendance, guardian absentee follow-up, offline sync, and role-based teacher/operator access.',
+      deliverables: [
+        'Classes 1–10 student master directory with Excel bulk import/export',
+        '1-tap daily attendance (P/A/L/T) with historical backfill & reports',
+        'Absentee guardian follow-up log & headmaster referral workflow',
+        'Offline persistence, Sync Center, Supabase Auth RBAC & Dark Mode'
+      ],
+      platforms: ['Web', 'Mobile Web', 'Cloud + Offline Sync'],
+      timeline: '3–4 Weeks',
+      prefill: 'School Record & Attendance Management System'
+    },
+    gym: {
+      title: 'Gym Membership, Monthly Fee & Attendance Manager',
+      summary: 'Streamlined front-desk system tracking active members, fee due dates, payment history, attendance check-ins, and WhatsApp renewal reminders.',
+      deliverables: [
+        'Member directory with plan tiers, joining dates & status badges',
+        'Automated monthly fee due list & 1-tap receipt generation',
+        'Daily check-in log & overdue renewal reminder shortcuts',
+        'Monthly revenue summary, Excel backup & multi-device access'
+      ],
+      platforms: ['Web', 'Local WiFi', 'Android APK'],
+      timeline: '1–2 Weeks',
+      prefill: 'Gym Membership & Fee Manager'
+    }
+  };
+
+  const builderTabs = document.querySelectorAll('[data-builder-tab]');
+  const builderTitle = document.getElementById('builder-preview-title');
+  const builderSummary = document.getElementById('builder-preview-summary');
+  const builderDeliverables = document.getElementById('builder-deliverables');
+  const builderPlatforms = document.getElementById('builder-platforms');
+  const builderTimeline = document.getElementById('builder-timeline');
+  const builderQuoteBtn = document.getElementById('builder-quote-btn');
+
+  function setBuilderTab(key) {
+    const scope = BUILDER_SCOPES[key];
+    if (!scope) return;
+
+    builderTabs.forEach(tab => {
+      const active = tab.dataset.builderTab === key;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    if (builderTitle) builderTitle.textContent = scope.title;
+    if (builderSummary) builderSummary.textContent = scope.summary;
+    if (builderDeliverables) {
+      builderDeliverables.innerHTML = scope.deliverables.map(item => `<li>${item}</li>`).join('');
+    }
+    if (builderPlatforms) {
+      builderPlatforms.innerHTML = scope.platforms.map(p => `<span>${p}</span>`).join('');
+    }
+    if (builderTimeline) builderTimeline.textContent = scope.timeline;
+    if (builderQuoteBtn) {
+      builderQuoteBtn.dataset.prefillSystem = scope.prefill;
+      builderQuoteBtn.dataset.prefillService = 'Business App / POS';
+    }
+  }
+
+  builderTabs.forEach(tab => {
+    tab.addEventListener('click', () => setBuilderTab(tab.dataset.builderTab));
+  });
+
   // Mobile drawer
   if (menuToggle && mobileDrawer) {
     menuToggle.addEventListener('click', () => {
@@ -1788,6 +2138,8 @@
     initTiltEffects();
     initHeroParallax();
     initStatsCounter();
+    setProjectFilter('systems'); // Default Work tab: Business Systems & Apps
+    syncWhatsAppBriefUrl();
     dismissLoader(); // Instantly dismiss any blocking overlay so LCP paints under 1.5s
   });
 

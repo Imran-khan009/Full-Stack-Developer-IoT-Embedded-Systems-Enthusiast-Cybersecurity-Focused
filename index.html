@@ -64,8 +64,8 @@
     }
   </script>
   <link rel="preload" as="image" href="frames/frame_0001.webp" fetchpriority="high">
-  <link rel="preload" as="style" href="style.min.css?v=studio4">
-  <link rel="stylesheet" href="style.min.css?v=studio4">
+  <link rel="preload" as="style" href="style.min.css?v=studio5">
+  <link rel="stylesheet" href="style.min.css?v=studio5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style"
@@ -365,7 +365,9 @@
       .hero-left-content .tag-text {
         font-size: 0.64rem !important;
         letter-spacing: 0.02em !important;
-        white-space: nowrap !important;
+        white-space: normal !important;
+        line-height: 1.35 !important;
+        text-align: center !important;
       }
 
       .hero-services-bar {
@@ -584,58 +586,43 @@
 
           <!-- Left Column: Typography & CTAs -->
           <div class="hero-left-content">
-            <!-- Role Tag / Eyebrow -->
-            <div class="hero-tag">
-              <span class="tag-bullet"></span>
-              <span class="tag-text">Web Developer · IoT Builder · Tech Instructor</span>
+            <!-- Restrained Freelance Availability Chip -->
+            <div class="hero-tag hero-availability-chip">
+              <span class="availability-dot" aria-hidden="true"></span>
+              <span class="tag-text">Available for freelance projects · Business Apps, Web &amp; IoT</span>
             </div>
 
             <!-- Main Impact Title -->
             <h1 class="hero-title" id="hero-title">Imran Khan</h1>
             <h2 class="hero-impact-headline">
-              I craft websites, smart IoT systems &amp; digital work
-              <span class="title-highlight">that help businesses grow.</span>
+              I build business management apps, web platforms &amp; IoT systems
+              <span class="title-highlight">that run real operations.</span>
             </h2>
 
             <!-- Subtitle Description -->
             <p class="hero-description">
-              From responsive websites and ESP32 hardware builds to growth campaigns and classroom labs, I build practical work that solves real problems.
+              From 50-table restaurant QR POS systems, wholesale accounting apps, and school admin portals to custom ESP32 hardware builds — practical software shipped for real businesses.
             </p>
 
             <!-- Core Service Domains -->
             <div class="hero-services-bar" aria-label="Core service domains">
-              <span>Web Dev</span>
+              <span>Business Apps</span>
+              <span class="service-sep">/</span>
+              <span>Web Platforms</span>
               <span class="service-sep">/</span>
               <span>IoT &amp; Hardware</span>
               <span class="service-sep">/</span>
-              <span>Marketing</span>
-              <span class="service-sep">/</span>
-              <span>Design</span>
+              <span>Branding</span>
             </div>
 
-            <!-- Action Buttons -->
+            <!-- Action Buttons (Client Conversion Focused) -->
             <div class="hero-cta-group">
               <a href="#contact" class="btn-primary" id="btn-hire-me" data-view-target="contact">
-                <span>Hire Me</span>
-                <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 17L17 7" />
-                  <path d="M8 7h9v9" />
-                </svg>
+                <span>Start a Project →</span>
               </a>
 
               <a href="#work" class="btn-secondary" id="btn-view-work" data-view-target="work">
                 <span>View Work</span>
-              </a>
-
-              <a class="btn-secondary" href="/resume" id="btn-download-resume" target="_blank" rel="noopener noreferrer"
-                title="Open &amp; Print Official CV">
-                <span>View CV</span>
-                <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 17L17 7" />
-                  <path d="M8 7h9v9" />
-                </svg>
               </a>
             </div>
           </div>
@@ -766,7 +753,8 @@
             <span class="tech-label">Core Stack</span>
             <div class="tech-icons-row">
               <!-- C++ -->
-              <div class="tech-icon-pill tech-cpp" title="C++ / Embedded Firmware">
+              <button type="button" class="tech-icon-pill tech-cpp" title="C++ / Embedded Firmware — View matching work"
+                data-skill-filter="iot" data-skill-label="C++ & Embedded Firmware" aria-label="Filter projects by C++ and Embedded Firmware">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#60a5fa" stroke-width="1.75"
                   stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" stroke-opacity="0.45" />
@@ -774,43 +762,48 @@
                   <path d="M13.3 12h2.4M14.5 10.8v2.4" />
                   <path d="M17.1 12h2.4M18.3 10.8v2.4" />
                 </svg>
-              </div>
+              </button>
               <!-- JavaScript (Properly oriented JS badge) -->
-              <div class="tech-icon-pill tech-js" title="JavaScript (ES6+)">
+              <button type="button" class="tech-icon-pill tech-js" title="JavaScript (ES6+) — View matching work"
+                data-skill-filter="systems" data-skill-label="JavaScript & Business Apps" aria-label="Filter projects by JavaScript">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none">
                   <rect x="3" y="3" width="18" height="18" rx="4" fill="#facc15" />
                   <text x="12.5" y="16.8" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif"
                     font-size="9.2" font-weight="800" letter-spacing="-0.4" fill="#12100e">JS</text>
                 </svg>
-              </div>
+              </button>
               <!-- HTML5 / CSS3 -->
-              <div class="tech-icon-pill tech-html" title="HTML5 &amp; CSS3">
+              <button type="button" class="tech-icon-pill tech-html" title="HTML5 &amp; CSS3 — View matching work"
+                data-skill-filter="web" data-skill-label="HTML5, CSS3 & Web Platforms" aria-label="Filter projects by HTML5 and CSS3">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#f97316" stroke-width="1.75"
                   stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4.5 3.5l1.4 14.8L12 20.5l6.1-2.2 1.4-14.8h-15z" />
                   <path d="M15.8 7.8H8.4l.4 3.8h6.6l-.5 4.2-2.9.9-2.9-.9-.2-2" />
                 </svg>
-              </div>
+              </button>
               <!-- Arduino -->
-              <div class="tech-icon-pill tech-arduino" title="Arduino Uno / Nano">
+              <button type="button" class="tech-icon-pill tech-arduino" title="Arduino Uno / Nano — View matching work"
+                data-skill-filter="iot" data-skill-label="Arduino Uno / Nano" aria-label="Filter projects by Arduino">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#2dd4bf" stroke-width="1.75"
                   stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7.5 8a4 4 0 1 0 0 8c2.4 0 3.6-2.5 4.5-4s2.1-4 4.5-4a4 4 0 1 1 0 8c-2.4 0-3.6-2.5-4.5-4s-2.1-4-4.5-4z" />
+                  <path d="M7.5 8a4 4 0 1 0 0 8c2.4 0 3.6-2.5 4.5-4s2.1-4 4.5-4a4 4 0 1 1 0 8c2.4 0-3.6-2.5-4.5-4s-2.1-4-4.5-4z" />
                   <path d="M6.2 12h2.6" />
                   <path d="M15.2 12h2.6M16.5 10.7v2.6" />
                 </svg>
-              </div>
+              </button>
               <!-- ESP32 -->
-              <div class="tech-icon-pill tech-esp" title="ESP32 IoT Controller">
+              <button type="button" class="tech-icon-pill tech-esp" title="ESP32 IoT Controller — View matching work"
+                data-skill-filter="iot" data-skill-label="ESP32 IoT Systems" aria-label="Filter projects by ESP32">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fb923c" stroke-width="1.75"
                   stroke-linecap="round" stroke-linejoin="round">
                   <rect x="6" y="6" width="12" height="12" rx="2.2" />
                   <rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="rgba(251,146,60,0.22)" />
                   <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
                 </svg>
-              </div>
+              </button>
               <!-- Python -->
-              <div class="tech-icon-pill tech-python" title="Python">
+              <button type="button" class="tech-icon-pill tech-python" title="Python — View matching work"
+                data-skill-filter="systems" data-skill-label="Python & Automation" aria-label="Filter projects by Python">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke-width="1.7"
                   stroke-linecap="round" stroke-linejoin="round">
                   <path stroke="#60a5fa"
@@ -820,9 +813,10 @@
                     d="M12.2 21c3 0 3.6-1.3 3.6-2.7v-2h-4.2v-.8h5.9c1.9 0 3-1.3 3-3.5s-1.1-3.5-3-3.5h-1.3v1.8c0 1.6-1.1 2.8-2.8 2.8H9.3c-1.3 0-2.3 1-2.3 2.3v2.9C7 19.7 8.2 21 12.2 21z" />
                   <circle cx="14" cy="18.6" r="0.8" fill="#facc15" />
                 </svg>
-              </div>
+              </button>
               <!-- Git -->
-              <div class="tech-icon-pill tech-git" title="Git Version Control">
+              <button type="button" class="tech-icon-pill tech-git" title="Git &amp; Production Shipping — View all work"
+                data-skill-filter="all" data-skill-label="All Shipped Projects" aria-label="View all shipped projects">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#f87171" stroke-width="1.75"
                   stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="7" cy="6" r="2.4" />
@@ -831,7 +825,7 @@
                   <path d="M7 8.4v7.2" />
                   <path d="M17 12.4v.6a4 4 0 0 1-4 4H9.4" />
                 </svg>
-              </div>
+              </button>
             </div>
           </div>
         </footer>
@@ -839,9 +833,15 @@
 
       <section class="content-section about-section view-panel" id="about" data-view-panel hidden aria-hidden="true"
         aria-labelledby="about-heading">
-        <div class="section-heading">
-          <span class="section-kicker">About Me</span>
-          <h2 id="about-heading">Hands-on across code,<span class="title-highlight"> hardware &amp; classrooms.</span></h2>
+        <div class="section-heading section-heading-row">
+          <div>
+            <span class="section-kicker">About Me</span>
+            <h2 id="about-heading">Hands-on across code,<span class="title-highlight"> hardware &amp; classrooms.</span></h2>
+          </div>
+          <a class="section-profile-link" href="/resume" target="_blank" rel="noopener noreferrer"
+            title="Open &amp; Print Official CV">
+            View CV <span aria-hidden="true">↗</span>
+          </a>
         </div>
         <div class="about-layout">
           <div class="about-summary">
@@ -885,9 +885,71 @@
       <section class="content-section skills-section view-panel" id="skills" data-view-panel hidden aria-hidden="true"
         aria-labelledby="skills-heading">
         <div class="section-heading">
-          <span class="section-kicker">What I Do</span>
-          <h2 id="skills-heading">Practical digital &amp; hardware work,<span class="title-highlight"> built to last.</span></h2>
+          <span class="section-kicker">Services &amp; Capabilities</span>
+          <h2 id="skills-heading">Practical business apps, web &amp; IoT,<span class="title-highlight"> built to ship.</span></h2>
         </div>
+
+        <!-- Interactive Core Skill Pills (Clicking filters/highlights matching projects in #work) -->
+        <div class="skill-filter-bar" aria-label="Filter portfolio work by core skill">
+          <span class="skill-filter-label">Explore matching projects by skill:</span>
+          <div class="skill-pills-row">
+            <button type="button" class="core-skill-pill" data-skill-filter="systems" data-skill-label="Business Apps & POS">Business Apps &amp; POS</button>
+            <button type="button" class="core-skill-pill" data-skill-filter="systems" data-skill-tag="local-wifi" data-skill-label="Local WiFi & APK">Local WiFi &amp; APK</button>
+            <button type="button" class="core-skill-pill" data-skill-filter="systems" data-skill-tag="bilingual" data-skill-label="Bilingual Urdu / EN">Bilingual Urdu / EN</button>
+            <button type="button" class="core-skill-pill" data-skill-filter="systems" data-skill-tag="supabase" data-skill-label="Supabase & RBAC">Supabase &amp; RBAC</button>
+            <button type="button" class="core-skill-pill" data-skill-filter="web" data-skill-label="Web Platforms">Web Platforms</button>
+            <button type="button" class="core-skill-pill" data-skill-filter="iot" data-skill-label="ESP32 & Arduino IoT">ESP32 &amp; Arduino IoT</button>
+            <button type="button" class="core-skill-pill" data-skill-filter="creative" data-skill-label="Branding & Growth">Branding &amp; Growth</button>
+          </div>
+        </div>
+
+        <!-- Compact "What Are You Building?" Interactive Scope Switcher -->
+        <div class="builder-switcher-card" id="builder-switcher">
+          <div class="builder-switcher-top">
+            <div>
+              <span class="builder-kicker">Interactive Scope Preview</span>
+              <h3 class="builder-heading">What Are You Building?</h3>
+            </div>
+            <div class="builder-tabs" role="tablist" aria-label="Select business system type">
+              <button type="button" class="builder-tab active" data-builder-tab="restaurant" role="tab" aria-selected="true">Restaurant</button>
+              <button type="button" class="builder-tab" data-builder-tab="wholesale" role="tab" aria-selected="false">Wholesale Shop</button>
+              <button type="button" class="builder-tab" data-builder-tab="school" role="tab" aria-selected="false">School</button>
+              <button type="button" class="builder-tab" data-builder-tab="gym" role="tab" aria-selected="false">Gym</button>
+            </div>
+          </div>
+
+          <div class="builder-preview-body" id="builder-preview-body">
+            <div class="builder-preview-main">
+              <h4 class="builder-preview-title" id="builder-preview-title">Restaurant QR Ordering, Floor Map &amp; POS System</h4>
+              <p class="builder-preview-summary" id="builder-preview-summary">Zero-download QR table/baithak ordering over local WiFi with real-time KDS, waiter phone alerts, printable QR cards, and Cash/EasyPaisa/JazzCash billing.</p>
+              <ul class="builder-deliverables" id="builder-deliverables">
+                <li>Live section-wise table/baithak floor map &amp; counter dashboard</li>
+                <li>Bilingual English/Urdu customer QR menu + 1-tap service calls</li>
+                <li>Dark-mode Kitchen Display (KDS) &amp; Waiter mobile interface</li>
+                <li>Printable QR table cards, daily PKR reports &amp; receipt billing</li>
+              </ul>
+            </div>
+            <div class="builder-preview-aside">
+              <div class="builder-meta-block">
+                <span class="builder-meta-label">Platforms</span>
+                <div class="builder-platform-pills" id="builder-platforms">
+                  <span>Web</span>
+                  <span>Local WiFi</span>
+                  <span>Android APK</span>
+                </div>
+              </div>
+              <div class="builder-meta-block">
+                <span class="builder-meta-label">Typical Timeline</span>
+                <span class="builder-timeline-val" id="builder-timeline">2–3 Weeks</span>
+              </div>
+              <button type="button" class="btn-primary builder-quote-btn" id="builder-quote-btn"
+                data-prefill-system="Restaurant QR Ordering & POS System" data-prefill-service="Business App / POS">
+                <span>Request Quote →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="services-grid">
           <article class="service-card">
             <span class="skill-index">01 / WEB DEVELOPMENT</span>
@@ -973,6 +1035,37 @@
             </ul>
           </article>
         </div>
+
+        <!-- Minimal 3-Step "How I Work" Strip -->
+        <div class="process-strip" aria-label="How I work">
+          <div class="process-strip-header">
+            <span class="section-kicker">How I Work</span>
+            <p class="process-strip-sub">Clear scope, live checkpoints, and reliable handover — no agency bloat.</p>
+          </div>
+          <ol class="process-steps-grid">
+            <li class="process-step">
+              <span class="process-num">01</span>
+              <div class="process-copy">
+                <h4>Discovery &amp; Scope</h4>
+                <p>Map your daily workflow, user roles, languages, and offline/WiFi needs into a fixed milestone plan.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-num">02</span>
+              <div class="process-copy">
+                <h4>Build &amp; Progress Demos</h4>
+                <p>Ship working screens early on web or Android APK so you test real flows and refine details fast.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-num">03</span>
+              <div class="process-copy">
+                <h4>Launch &amp; Handover</h4>
+                <p>Deploy on your local WiFi server, cloud hosting, or devices with staff walkthroughs and backup setup.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </section>
 
       <section class="content-section experience-section view-panel" id="experience" data-view-panel hidden
@@ -1054,7 +1147,7 @@
         <div class="section-heading section-heading-row">
           <div>
             <span class="section-kicker">Selected Work</span>
-            <h2 id="projects-heading">Flagship engineering,<span class="title-highlight"> web &amp; lab builds.</span></h2>
+            <h2 id="projects-heading">Production business apps,<span class="title-highlight"> web &amp; IoT builds.</span></h2>
           </div>
           <a class="section-profile-link" href="https://github.com/Imran-khan009" target="_blank"
             rel="noopener noreferrer">
@@ -1062,20 +1155,165 @@
           </a>
         </div>
 
-        <!-- Category Filters (syncs across Selected Work & Archive) -->
+        <!-- Category Filters (Business Systems & Apps default active tab; syncs across Selected Work & Archive) -->
         <div class="project-filters" role="group" aria-label="Filter projects by category">
-          <button type="button" class="project-filter active" data-project-filter="all" aria-pressed="true">All Work (16)</button>
+          <button type="button" class="project-filter active" data-project-filter="systems" aria-pressed="true">Business Systems &amp; Apps</button>
+          <button type="button" class="project-filter" data-project-filter="all" aria-pressed="false">All Work (19)</button>
           <button type="button" class="project-filter" data-project-filter="iot" aria-pressed="false">IoT &amp; Robotics</button>
           <button type="button" class="project-filter" data-project-filter="web" aria-pressed="false">Web Platforms</button>
           <button type="button" class="project-filter" data-project-filter="creative" aria-pressed="false">Brand &amp; Growth</button>
           <button type="button" class="project-filter" data-project-filter="student" aria-pressed="false">Student Labs</button>
         </div>
 
-        <!-- TIER 1: SELECTED WORK (6 Flagship Case Studies — Asymmetric Editorial Layout) -->
+        <!-- Active Skill Highlight Banner (shown when navigating via Core Skill pill) -->
+        <div class="work-skill-banner" id="work-skill-banner" hidden>
+          <span id="work-skill-banner-text">Showing projects matching skill</span>
+          <button type="button" class="work-skill-clear" id="work-skill-clear">Clear filter &times;</button>
+        </div>
+
+        <!-- TIER 1: SELECTED WORK (Flagship Business Systems + Engineering, Web & Lab Builds) -->
         <div class="selected-work-grid">
 
+          <!-- B01. Shakir Hotel — Smart Baithak QR Ordering & Restaurant OS -->
+          <article class="flagship-card flagship-wide system-flagship-card project-card-interactive"
+            data-project-category="systems web" data-skill-tags="systems local-wifi bilingual web"
+            data-project-id="shakir-hotel">
+            <div class="flagship-media system-mockup-stage mockup-desktop-phone">
+              <div class="device-browser-frame">
+                <div class="device-browser-bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <small>10.168.90.200:3000 · Local WiFi POS</small>
+                </div>
+                <img src="assets/projects/systems/shakir-floor-map.png"
+                  alt="Shakir Hotel live 50-Baithak floor map and Admin Counter dashboard" loading="lazy" decoding="async">
+              </div>
+              <div class="device-phone-overlay">
+                <img src="assets/projects/systems/shakir-qr-menu.png"
+                  alt="Shakir Hotel bilingual English and Urdu customer QR menu on phone" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="flagship-body">
+              <div class="flagship-meta">
+                <span class="flagship-kicker">01 / HOSPITALITY &amp; POS · LOCAL WIFI &amp; WEB</span>
+                <span class="flagship-year">2026</span>
+              </div>
+              <span class="system-deploy-badge">Part of 3 Restaurant Deployments · Web &amp; APK</span>
+              <h3 class="flagship-title">Shakir Hotel — Smart Baithak QR Ordering &amp; Restaurant OS</h3>
+              <p class="flagship-desc">Real-time 4-role restaurant system for a 50-baithak dining hall running over local WiFi with zero app download required for guests. Features section-wise floor map (A/B/C), bilingual English/Urdu QR menu, 1-tap service calls (Pani, Safai, Cutlery, Waiter), dark-mode KDS, mobile Waiter App, 50 printable QR cards, and Cash/EasyPaisa/JazzCash billing.</p>
+              <div class="flagship-stack">
+                <span>Local WiFi LAN</span>
+                <span>50-Baithak Map</span>
+                <span>Bilingual QR Menu</span>
+                <span>Dark KDS &amp; Waiter App</span>
+                <span>PKR / EasyPaisa Billing</span>
+              </div>
+              <div class="flagship-actions">
+                <button type="button" class="btn-case-study" data-open-project="shakir-hotel">View 3 Screens &amp; Case Study ↗</button>
+                <button type="button" class="btn-build-similar"
+                  data-prefill-system="Restaurant QR Ordering & POS System (like Shakir Hotel)"
+                  data-prefill-service="Business App / POS">Build Similar for My Business →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- B02. Sabzi Hisab — Wholesale Produce Ledger, Billing & Cash App -->
+          <article class="flagship-card flagship-wide flagship-reverse system-flagship-card project-card-interactive"
+            data-project-category="systems web" data-skill-tags="systems bilingual web"
+            data-project-id="sabzi-hisab">
+            <div class="flagship-media system-mockup-stage mockup-three-phones">
+              <div class="phone-frame-card phone-side-left">
+                <img src="assets/projects/systems/sabzi-new-bill.png"
+                  alt="Sabzi Hisab wholesale billing screen with kg, crate, bori, and gaddi units" loading="lazy" decoding="async">
+              </div>
+              <div class="phone-frame-card phone-center">
+                <img src="assets/projects/systems/sabzi-dashboard.png"
+                  alt="Sabzi Hisab daily sales, cash reconciliation, and shorthand text entry dashboard" loading="lazy" decoding="async">
+              </div>
+              <div class="phone-frame-card phone-side-right">
+                <img src="assets/projects/systems/sabzi-loan-ledger.png"
+                  alt="Sabzi Hisab party-wise Udhaar and Wasooli loan ledger with PDF statements" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="flagship-body">
+              <div class="flagship-meta">
+                <span class="flagship-kicker">02 / RETAIL &amp; WHOLESALE ERP · MOBILE WEB &amp; BILINGUAL</span>
+                <span class="flagship-year">2026</span>
+              </div>
+              <h3 class="flagship-title">Sabzi Hisab — Wholesale Produce Ledger, Billing &amp; Cash App</h3>
+              <p class="flagship-desc">Mobile-first accounting &amp; daily billing app replacing paper registers for wholesale vegetable merchants. Supports shorthand quick-text entry (e.g., &ldquo;10 kg tamatar 120&rdquo;), wholesale units (kg, crate, bori, gaddi), Hotel/Loan vs Naqd Gahak billing, party-wise Udhaar/Wasooli ledger with PDF statements, expense tracking (Kiraya, Mazdoori, Packing), daily cash reconciliation, PDF/Excel exports, Backup/Restore, and instant Urdu/English toggle.</p>
+              <div class="flagship-stack">
+                <span>Quick-Text Billing</span>
+                <span>Udhaar &amp; Wasooli PDF</span>
+                <span>Urdu / English Toggle</span>
+                <span>Cash Reconciliation</span>
+                <span>Excel &amp; Backup</span>
+              </div>
+              <div class="flagship-actions">
+                <button type="button" class="btn-case-study" data-open-project="sabzi-hisab">View 3 Screens &amp; Case Study ↗</button>
+                <button type="button" class="btn-build-similar"
+                  data-prefill-system="Wholesale Ledger, Billing & Cash App (like Sabzi Hisab)"
+                  data-prefill-service="Business App / POS">Build Similar for My Business →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- B03. GBHS Jam Yousuf Colony — School Record & Attendance Management System -->
+          <article class="flagship-card flagship-wide system-flagship-card project-card-interactive"
+            data-project-category="systems web" data-skill-tags="systems supabase web"
+            data-project-id="gbhs-school-system">
+            <div class="flagship-media system-mockup-stage mockup-desktop-phone">
+              <div class="device-browser-frame">
+                <div class="device-browser-bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <small>GBHS Record Management · Classes 1–10 · Synced</small>
+                </div>
+                <img src="assets/projects/systems/school-dashboard.jpg"
+                  alt="GBHS Jam Yousuf Colony responsive school administration dashboard on desktop and mobile" loading="lazy" decoding="async">
+              </div>
+              <div class="device-phone-overlay">
+                <img src="assets/projects/systems/school-followup-mobile.png"
+                  alt="GBHS absentee guardian follow-up mobile interface" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="flagship-body">
+              <div class="flagship-meta">
+                <span class="flagship-kicker">03 / EDTECH &amp; ADMIN SAAS · WEB &amp; MOBILE</span>
+                <span class="flagship-year">2026</span>
+              </div>
+              <h3 class="flagship-title">GBHS Jam Yousuf Colony — School Record &amp; Attendance Management System</h3>
+              <p class="flagship-desc">Responsive school administration platform digitizing student directories (Classes 1–10), 1-tap daily attendance (P/A/L/T) with historical backfill and Excel bulk import, absentee guardian follow-up workflows &amp; headmaster referrals, offline persistence with real-time Sync Center, Supabase Auth, granular Staff Access Control (RBAC), and full Light &amp; Dark modes.</p>
+              <div class="flagship-stack">
+                <span>Classes 1–10 Directory</span>
+                <span>P/A/L/T Attendance</span>
+                <span>Offline Sync Center</span>
+                <span>Supabase Auth &amp; RBAC</span>
+                <span>Light &amp; Dark Modes</span>
+              </div>
+              <div class="flagship-actions">
+                <button type="button" class="btn-case-study" data-open-project="gbhs-school-system">View 5 Screens &amp; Case Study ↗</button>
+                <button type="button" class="btn-build-similar"
+                  data-prefill-system="School Record & Attendance Management System (like GBHS)"
+                  data-prefill-service="Business App / POS">Build Similar for My Business →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Compact Demo Note Row: Gym Membership & Fee Manager -->
+          <div class="demo-available-row" data-project-category="systems web" data-skill-tags="systems web local-wifi">
+            <div class="demo-row-left">
+              <span class="demo-status-pill">Available for Demo</span>
+              <div class="demo-row-copy">
+                <h4>Gym Membership &amp; Fee Manager</h4>
+                <p>Member profiles, monthly fee due alerts, attendance check-ins, and renewal receipts built for local fitness clubs (Web &amp; Android APK).</p>
+              </div>
+            </div>
+            <button type="button" class="btn-build-similar demo-row-cta"
+              data-prefill-system="Gym Membership & Fee Manager (Live Demo Request)"
+              data-prefill-service="Business App / POS">Request Demo →</button>
+          </div>
+
           <!-- 01. Smart Agriculture Water Management (Lead Wide Feature) -->
-          <article class="flagship-card flagship-wide project-card-interactive" data-project-category="iot"
+          <article class="flagship-card flagship-wide project-card-interactive" data-project-category="iot" data-skill-tags="iot"
             data-project-id="smart-irrigation">
             <div class="flagship-media circuit-frame-dark">
               <img src="assets/water-management-circuit.png"
@@ -1424,10 +1662,12 @@
         </div>
 
         <div class="contact-layout-grid">
-          <!-- Left: Working Netlify Form -->
+          <!-- Left: Working Netlify Form with 1-Click Service & Timeline Pills -->
           <form class="contact-form" id="contact-form" name="contact" method="POST" data-netlify="true"
             netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contact">
+            <input type="hidden" name="service" id="contact-service-hidden" value="Business App / POS">
+            <input type="hidden" name="timeline" id="contact-timeline-hidden" value="2–4 Weeks">
             <p class="visually-hidden" aria-hidden="true">
               <label>Don't fill this out if you're human: <input name="bot-field"></label>
             </p>
@@ -1439,15 +1679,37 @@
               <label for="contact-email">Email address</label>
               <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
             </div>
+
+            <!-- 1-Click Service Pills -->
             <div class="form-field form-field-wide">
-              <label for="contact-subject">Project type</label>
+              <span class="contact-pill-label" id="service-pills-label">What do you need?</span>
+              <div class="contact-quick-pills" role="group" aria-labelledby="service-pills-label" data-pill-group="service">
+                <button type="button" class="contact-pill active" data-contact-service="Business App / POS" aria-pressed="true">Business App / POS</button>
+                <button type="button" class="contact-pill" data-contact-service="Web Platform" aria-pressed="false">Web Platform</button>
+                <button type="button" class="contact-pill" data-contact-service="IoT Prototype" aria-pressed="false">IoT Prototype</button>
+                <button type="button" class="contact-pill" data-contact-service="Branding & Growth" aria-pressed="false">Branding &amp; Growth</button>
+              </div>
+            </div>
+
+            <!-- 1-Click Timeline Pills -->
+            <div class="form-field form-field-wide">
+              <span class="contact-pill-label" id="timeline-pills-label">Target timeline</span>
+              <div class="contact-quick-pills" role="group" aria-labelledby="timeline-pills-label" data-pill-group="timeline">
+                <button type="button" class="contact-pill" data-contact-timeline="Urgent" aria-pressed="false">Urgent</button>
+                <button type="button" class="contact-pill active" data-contact-timeline="2–4 Weeks" aria-pressed="true">2–4 Weeks</button>
+                <button type="button" class="contact-pill" data-contact-timeline="Flexible" aria-pressed="false">Flexible</button>
+              </div>
+            </div>
+
+            <div class="form-field form-field-wide">
+              <label for="contact-subject">Project focus</label>
               <input id="contact-subject" name="subject" type="text"
-                placeholder="Website, ESP32/IoT build, branding, or training">
+                placeholder="e.g., Restaurant QR POS, Wholesale Ledger App, School Portal, or ESP32 IoT">
             </div>
             <div class="form-field form-field-wide">
               <label for="contact-message">Project details</label>
               <textarea id="contact-message" name="message" rows="5"
-                placeholder="Tell me about your goals, timeline, and what you'd like to build..." required></textarea>
+                placeholder="Tell me about your business workflow, users/devices, and what you'd like to build..." required></textarea>
             </div>
             <div class="contact-form-actions form-field-wide">
               <button class="btn-primary" type="submit" id="contact-submit-btn">
@@ -1458,6 +1720,11 @@
                   <path d="M8 7h9v9" />
                 </svg>
               </button>
+              <a class="btn-whatsapp-brief" id="btn-whatsapp-brief"
+                href="https://wa.me/923130267697?text=Hi%20Imran%2C%20I%27d%20like%20to%20discuss%20a%20Business%20App%20%2F%20POS%20project."
+                target="_blank" rel="noopener noreferrer">
+                <span>Send Brief on WhatsApp ↗</span>
+              </a>
               <span class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></span>
             </div>
           </form>
@@ -1465,12 +1732,17 @@
           <!-- Right: Direct Info Card -->
           <aside class="contact-info-card" aria-label="Direct contact information">
             <div class="contact-info-header">
-              <span class="availability-pill"><span class="availability-dot"></span>Open for projects &amp; training</span>
+              <span class="availability-pill"><span class="availability-dot"></span>Available for freelance projects</span>
               <h3>Direct Channels</h3>
-              <p>Prefer email or WhatsApp? Reach out directly and I typically reply within 24 hours.</p>
+              <p>Prefer WhatsApp or direct email? Share your brief and get a clear scope &amp; timeline.</p>
             </div>
 
             <div class="contact-info-rows">
+              <div class="contact-info-row">
+                <span class="contact-info-label">Response Time</span>
+                <span class="contact-info-value contact-reply-badge">Typical reply: under 24 hours</span>
+              </div>
+
               <div class="contact-info-row">
                 <span class="contact-info-label">Email</span>
                 <div class="contact-copy-row">
@@ -1525,8 +1797,11 @@
               class="social-mark">@</span><span>Email</span><b aria-hidden="true">↗</b></a>
         </div>
         <footer class="site-footer">
-          <span>IMRAN KHAN · WEB DEVELOPER, IOT BUILDER &amp; TECH INSTRUCTOR</span>
-          <a href="#stage" data-close-view>Back to Stage ↑</a>
+          <span>IMRAN KHAN · BUSINESS APPS, WEB &amp; IOT BUILDER</span>
+          <div class="site-footer-links">
+            <a href="/resume" target="_blank" rel="noopener noreferrer">View CV ↗</a>
+            <a href="#stage" data-close-view>Back to Stage ↑</a>
+          </div>
         </footer>
       </section>
     </main>
@@ -1595,6 +1870,8 @@
             <div class="media-tab-pane circuit-frame-dark" id="modal-pane-diagram">
               <img src="assets/water-management-circuit.png" alt="Project Documentation" class="media-showcase-img"
                 id="modal-diagram-showcase-img" loading="lazy">
+              <div class="modal-gallery-strip" id="modal-gallery-strip" style="display: none;" role="list"
+                aria-label="Case study screen gallery"></div>
             </div>
             <div class="media-tab-pane" id="modal-pane-video" style="display: none;">
               <div class="media-video-wrap" id="modal-video-wrap">
@@ -1627,6 +1904,8 @@
 
           <div class="media-showcase-footer">
             <div class="media-actions-row">
+              <button type="button" class="btn-build-similar modal-build-similar-btn" id="modal-build-similar-btn"
+                style="display: none;">Build Similar for My Business →</button>
               <a href="https://github.com/Imran-khan009/arduino-ultrasonic-water-control-system" target="_blank"
                 rel="noopener noreferrer" class="media-btn-github" id="modal-github-link">
                 <span>View GitHub Repository ↗</span>
@@ -1694,7 +1973,7 @@
     </div>
   </div>
 
-  <script src="script.min.js?v=studio4" defer></script>
+  <script src="script.min.js?v=studio5" defer></script>
 </body>
 
 </html>
