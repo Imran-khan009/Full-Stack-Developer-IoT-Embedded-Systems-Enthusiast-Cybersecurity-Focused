@@ -689,7 +689,6 @@
       roleBadge: 'Personally Developed',
       roleClass: 'role-badge-personal',
       status: 'Hardware Prototype',
-      watermarkSwap: true,
       darkFrame: true,
       objective: 'Manual farm irrigation across arid areas of Balochistan wastes significant water and pump energy. This closed-loop ultrasonic controller monitors reservoir levels in real time and triggers irrigation pumps automatically.',
       challenge: 'Preventing false relay chatter caused by water-surface ripples and ultrasonic echo noise while isolating 5V microcontroller logic from inductive submersible pump spikes.',
@@ -702,7 +701,8 @@
       diagramCaption: 'Circuit Wiring Schematic (Arduino Uno + Ultrasonic Sensor + 5V Relay + Submersible Pump)',
       systemArchitecture: 'ESP32 / Arduino + HC-SR04 Ultrasonic Sensor + 5V Optocoupled Relay + Submersible Pump',
       videoUrl: 'assets/water-management-video.mp4',
-      videoCaption: 'Hardware lab demonstration: Ultrasonic Water Control & Irrigation System'
+      videoCaption: 'Hardware lab demonstration: Ultrasonic Water Control & Irrigation System',
+      simulationUrl: 'https://wokwi.com/'
     },
     'blind-stick': {
       title: 'Smart Blind Stick with Obstacle Detection',
@@ -749,7 +749,6 @@
       roleBadge: 'Guided Student Build',
       roleClass: 'role-badge-guided',
       status: 'Lab Demonstration',
-      watermarkSwap: true,
       darkFrame: true,
       objective: 'Wireless multi-channel appliance controller built to teach optocoupler relay isolation and reliable local Wi-Fi switching without external cloud lock-in.',
       challenge: 'Enforcing strict low-voltage/AC electrical isolation and preventing boot-time GPIO floating pins from momentarily firing connected relays.',
@@ -762,6 +761,7 @@
       diagramCaption: '4-Channel Optocoupled Relay Smart Home Schematic',
       videoUrl: 'assets/projects/home-automation-video.mp4',
       videoCaption: 'Lab demonstration: Multi-Channel Smart Home Relay Switching',
+      // simulationUrl: 'https://wokwi.com/projects/YOUR_PROJECT_ID',
       githubUrl: 'https://github.com/Imran-khan009/multi-channel-smart-home-automation'
     },
     'flame-gas-detector': {
@@ -995,6 +995,54 @@
   const projectModalBackdrop = document.getElementById('project-modal-backdrop');
   const projectModalDismiss = document.getElementById('modal-dismiss-btn');
   let activeProjectModalTrigger = null;
+  let activeSimulationUrl = '';
+  let activeSimulationTitle = '';
+  let simLoadFallbackTimer = null;
+
+  function resetSimulationPane() {
+    if (simLoadFallbackTimer) {
+      clearTimeout(simLoadFallbackTimer);
+      simLoadFallbackTimer = null;
+    }
+    const simSlot = document.getElementById('modal-simulation-slot');
+    const simLoader = document.getElementById('modal-simulation-loader');
+    const simPane = document.getElementById('modal-pane-simulation');
+    if (simSlot) simSlot.innerHTML = '';
+    if (simLoader) simLoader.classList.remove('is-loaded');
+    if (simPane) simPane.style.display = 'none';
+  }
+
+  function mountSimulationIframe() {
+    const simSlot = document.getElementById('modal-simulation-slot');
+    const simLoader = document.getElementById('modal-simulation-loader');
+    if (!simSlot || !activeSimulationUrl) return;
+    if (simSlot.querySelector('iframe')) return;
+
+    if (simLoader) simLoader.classList.remove('is-loaded');
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'simulation-iframe';
+    iframe.src = activeSimulationUrl;
+    iframe.title = `${activeSimulationTitle || 'Interactive Hardware'} — Wokwi Live Simulation`;
+    iframe.loading = 'lazy';
+    iframe.setAttribute('loading', 'lazy');
+    iframe.setAttribute('allow', 'fullscreen');
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+    const markReady = () => {
+      if (simLoadFallbackTimer) {
+        clearTimeout(simLoadFallbackTimer);
+        simLoadFallbackTimer = null;
+      }
+      iframe.classList.add('is-ready');
+      if (simLoader) simLoader.classList.add('is-loaded');
+    };
+
+    iframe.addEventListener('load', markReady, { once: true });
+    simLoadFallbackTimer = window.setTimeout(markReady, 10000);
+    simSlot.appendChild(iframe);
+  }
 
   function openProjectDetail(projectId, trigger) {
     const data = PROJECTS_DATA[projectId];
@@ -1007,7 +1055,6 @@
     const modalTitle = document.getElementById('modal-project-title');
     const modalRole = document.getElementById('modal-role-badge');
     const modalStatus = document.getElementById('modal-status-badge');
-    const modalWatermarkFlag = document.getElementById('modal-watermark-flag');
     const modalObjective = document.getElementById('modal-project-objective');
     const modalChallenge = document.getElementById('modal-project-challenge');
     const modalComponents = document.getElementById('modal-project-components');
@@ -1023,7 +1070,6 @@
       modalRole.className = `role-badge ${data.roleClass}`;
     }
     if (modalStatus) modalStatus.textContent = data.status;
-    if (modalWatermarkFlag) modalWatermarkFlag.hidden = !data.watermarkSwap;
     if (modalObjective) modalObjective.textContent = data.objective;
     if (modalChallenge) modalChallenge.textContent = data.challenge || data.roleDescription;
     if (modalRoleDesc) modalRoleDesc.textContent = data.roleDescription;
@@ -1066,16 +1112,29 @@
     const modalVideoPlayer = document.getElementById('modal-video-player');
     const modalPaneDiagram = document.getElementById('modal-pane-diagram');
     const modalPaneVideo = document.getElementById('modal-pane-video');
+    const modalPaneSimulation = document.getElementById('modal-pane-simulation');
     const modalPanePlaceholder = document.getElementById('modal-pane-placeholder');
     const modalCapsuleSwitcher = document.getElementById('modal-capsule-switcher');
     const tabBtnDiagram = document.getElementById('modal-tab-diagram');
     const tabBtnVideo = document.getElementById('modal-tab-video');
+    const tabBtnSimulation = document.getElementById('modal-tab-simulation');
+    const modalSimExternalLink = document.getElementById('modal-sim-external-link');
+
+    // Always tear down any previous simulation iframe and keep it unloaded until selected
+    resetSimulationPane();
+    activeSimulationUrl = typeof data.simulationUrl === 'string' ? data.simulationUrl.trim() : '';
+    activeSimulationTitle = data.title || 'Interactive Hardware';
+    const hasSimulation = Boolean(activeSimulationUrl);
+
+    if (modalSimExternalLink && hasSimulation) {
+      modalSimExternalLink.href = activeSimulationUrl;
+    }
 
     if (modalPaneDiagram) {
       modalPaneDiagram.classList.toggle('circuit-frame-dark', Boolean(data.darkFrame));
     }
 
-    if (data.circuitDiagram || data.videoUrl) {
+    if (data.circuitDiagram || data.videoUrl || hasSimulation) {
       if (modalPanePlaceholder) modalPanePlaceholder.style.display = 'none';
       if (modalCapsuleSwitcher) modalCapsuleSwitcher.style.display = 'inline-flex';
 
@@ -1122,10 +1181,16 @@
         if (modalVideoImgSlot) modalVideoImgSlot.style.display = 'none';
       }
 
+      if (tabBtnSimulation) {
+        tabBtnSimulation.style.display = hasSimulation ? 'inline-flex' : 'none';
+        tabBtnSimulation.classList.remove('active');
+        tabBtnSimulation.setAttribute('aria-selected', 'false');
+      }
+
       if (data.circuitDiagram) {
         if (tabBtnDiagram) {
           tabBtnDiagram.style.display = 'inline-flex';
-          tabBtnDiagram.textContent = data.darkFrame ? 'Circuit Schematic' : 'Visual Overview';
+          tabBtnDiagram.textContent = data.darkFrame ? 'Schematic' : 'Visual Overview';
           tabBtnDiagram.classList.add('active');
           tabBtnDiagram.setAttribute('aria-selected', 'true');
         }
@@ -1137,8 +1202,9 @@
         }
         if (modalPaneDiagram) modalPaneDiagram.style.display = 'flex';
         if (modalPaneVideo) modalPaneVideo.style.display = 'none';
+        if (modalPaneSimulation) modalPaneSimulation.style.display = 'none';
         if (modalExpandBadge) modalExpandBadge.style.display = 'inline-flex';
-      } else {
+      } else if (data.videoUrl) {
         if (tabBtnDiagram) tabBtnDiagram.style.display = 'none';
         if (tabBtnVideo) {
           tabBtnVideo.style.display = 'inline-flex';
@@ -1148,12 +1214,27 @@
         }
         if (modalPaneDiagram) modalPaneDiagram.style.display = 'none';
         if (modalPaneVideo) modalPaneVideo.style.display = 'flex';
+        if (modalPaneSimulation) modalPaneSimulation.style.display = 'none';
         if (modalExpandBadge) modalExpandBadge.style.display = 'none';
+      } else if (hasSimulation) {
+        if (tabBtnDiagram) tabBtnDiagram.style.display = 'none';
+        if (tabBtnVideo) tabBtnVideo.style.display = 'none';
+        if (tabBtnSimulation) {
+          tabBtnSimulation.style.display = 'inline-flex';
+          tabBtnSimulation.classList.add('active');
+          tabBtnSimulation.setAttribute('aria-selected', 'true');
+        }
+        if (modalPaneDiagram) modalPaneDiagram.style.display = 'none';
+        if (modalPaneVideo) modalPaneVideo.style.display = 'none';
+        if (modalPaneSimulation) modalPaneSimulation.style.display = 'flex';
+        if (modalExpandBadge) modalExpandBadge.style.display = 'none';
+        mountSimulationIframe();
       }
     } else {
       if (modalCapsuleSwitcher) modalCapsuleSwitcher.style.display = 'none';
       if (modalPaneDiagram) modalPaneDiagram.style.display = 'none';
       if (modalPaneVideo) modalPaneVideo.style.display = 'none';
+      if (modalPaneSimulation) modalPaneSimulation.style.display = 'none';
       if (modalExpandBadge) modalExpandBadge.style.display = 'none';
       if (modalPanePlaceholder) modalPanePlaceholder.style.display = 'flex';
     }
@@ -1167,6 +1248,9 @@
     if (!projectDetailModal || !projectDetailModal.classList.contains('active')) return;
     const vid = projectDetailModal.querySelector('video');
     if (vid) vid.pause();
+    activeSimulationUrl = '';
+    activeSimulationTitle = '';
+    resetSimulationPane();
     projectDetailModal.classList.remove('active');
     projectDetailModal.setAttribute('aria-hidden', 'true');
     if (activeProjectModalTrigger && activeProjectModalTrigger.isConnected) {
@@ -1179,7 +1263,7 @@
   if (projectModalBackdrop) projectModalBackdrop.addEventListener('click', closeProjectDetail);
   if (projectModalDismiss) projectModalDismiss.addEventListener('click', closeProjectDetail);
 
-  // Wire capsule switcher tab toggling in Modal Section 04 card
+  // Wire capsule switcher tab toggling in Modal Section 05 card
   const modalCapsuleTabs = document.querySelectorAll('#modal-capsule-switcher .capsule-tab-btn');
   modalCapsuleTabs.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1192,17 +1276,27 @@
       const target = btn.dataset.tab;
       const diagramPane = document.getElementById('modal-pane-diagram');
       const videoPane = document.getElementById('modal-pane-video');
+      const simPane = document.getElementById('modal-pane-simulation');
       const expandBadge = document.getElementById('modal-expand-badge');
       const videoPlayer = document.getElementById('modal-video-player');
 
       if (target === 'diagram') {
         if (diagramPane) diagramPane.style.display = 'flex';
         if (videoPane) videoPane.style.display = 'none';
+        if (simPane) simPane.style.display = 'none';
         if (expandBadge) expandBadge.style.display = 'inline-flex';
         if (videoPlayer) videoPlayer.pause();
+      } else if (target === 'simulation') {
+        if (diagramPane) diagramPane.style.display = 'none';
+        if (videoPane) videoPane.style.display = 'none';
+        if (simPane) simPane.style.display = 'flex';
+        if (expandBadge) expandBadge.style.display = 'none';
+        if (videoPlayer) videoPlayer.pause();
+        mountSimulationIframe();
       } else {
         if (diagramPane) diagramPane.style.display = 'none';
         if (videoPane) videoPane.style.display = 'flex';
+        if (simPane) simPane.style.display = 'none';
         if (expandBadge) expandBadge.style.display = 'none';
         const modalVideoWrap = document.getElementById('modal-video-wrap');
         if (videoPlayer && modalVideoWrap && modalVideoWrap.style.display !== 'none') {
