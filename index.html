@@ -4,20 +4,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Imran Khan — IT, IoT &amp; Digital Solutions Professional</title>
+  <title>Imran Khan — Web Developer, IoT Builder &amp; Tech Instructor</title>
   <meta name="description"
-    content="Imran Khan — IT, IoT &amp; Digital Solutions Professional specializing in Web Development, IoT &amp; Smart Systems, Digital Marketing, Creative Design, Video Editing, and IT Training.">
-  <meta property="og:title" content="Imran Khan — IT, IoT &amp; Digital Solutions Professional">
+    content="Imran Khan — Web developer, IoT &amp; embedded systems builder, designer, and IT instructor creating practical digital products and hands-on technology education.">
+  <meta property="og:title" content="Imran Khan — Web Developer, IoT Builder &amp; Tech Instructor">
   <meta property="og:description"
-    content="Imran Khan — IT, IoT &amp; Digital Solutions Professional specializing in Web Development, IoT &amp; Smart Systems, Digital Marketing, Creative Design, Video Editing, and IT Training.">
+    content="Imran Khan — Web developer, IoT &amp; embedded systems builder, designer, and IT instructor creating practical digital products and hands-on technology education.">
   <link rel="preload" as="image" href="frames/frame_0001.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=perf1">
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css?v=editorial3">
   <style id="mobile-hero-lock">
-    @media (max-width: 768px) {
+    @media (max-width: 1024px) {
+      html,
+      body,
+      html.stage-locked,
+      body.stage-locked {
+        height: auto !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        position: static !important;
+        max-width: 100vw !important;
+      }
+
+      .portfolio-container,
+      .portfolio-main {
+        height: auto !important;
+        min-height: auto !important;
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+      }
+
       .hero-section {
         display: flex !important;
         flex-direction: column !important;
@@ -25,9 +45,13 @@
         justify-content: flex-start !important;
         height: auto !important;
         min-height: auto !important;
-        padding: 24px 16px 28px !important;
-        overflow-x: hidden !important;
-        gap: 20px !important;
+        padding: 14px 20px 32px !important;
+        overflow: visible !important;
+        gap: 24px !important;
+      }
+
+      .hero-section::before {
+        display: none !important;
       }
 
       .hero-layout {
@@ -36,18 +60,20 @@
         align-items: center !important;
         justify-content: flex-start !important;
         width: 100% !important;
-        max-width: 420px !important;
+        max-width: 640px !important;
         margin: 0 auto !important;
-        gap: 20px !important;
+        gap: 24px !important;
       }
 
+      /* Portrait + Orbit Circle FIRST so face is 100% clear & unobstructed */
       .hero-right-visual {
-        order: 2 !important;
+        order: 1 !important;
         position: relative !important;
-        width: 290px !important;
-        height: 290px !important;
+        width: 340px !important;
+        height: 340px !important;
+        max-width: 92vw !important;
         aspect-ratio: 1 / 1 !important;
-        margin: 0 auto !important;
+        margin: 8px auto 4px !important;
         display: block !important;
         overflow: visible !important;
         z-index: 2 !important;
@@ -66,20 +92,23 @@
       .hero-right-visual img,
       .hero-poster-img {
         position: absolute !important;
+        inset: auto !important;
         top: 50% !important;
         left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
         transform: translate(-50%, -50%) !important;
         margin: 0 !important;
-        width: 190px !important;
-        height: 190px !important;
+        width: 204px !important;
+        height: 204px !important;
         aspect-ratio: 1 / 1 !important;
         border-radius: 50% !important;
         object-fit: cover !important;
+        object-position: 50% 28% !important;
         clip-path: none !important;
-        border: none !important;
-        box-shadow: none !important;
+        border: 2px solid rgba(255, 214, 170, 0.25) !important;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55) !important;
         display: block !important;
-        inset: auto !important;
         max-width: none !important;
         max-height: none !important;
         box-sizing: border-box !important;
@@ -101,8 +130,8 @@
         top: 50% !important;
         left: 50% !important;
         transform: translate(-50%, -50%) !important;
-        width: 230px !important;
-        height: 230px !important;
+        width: 248px !important;
+        height: 248px !important;
         aspect-ratio: 1 / 1 !important;
         border-radius: 50% !important;
         pointer-events: none !important;
@@ -124,25 +153,27 @@
       }
 
       .halo-portal-container .halo-ring-outer {
-        border: 2px solid rgba(255, 106, 61, 0.85) !important;
-        box-shadow: 0 0 35px rgba(255, 106, 61, 0.55), inset 0 0 25px rgba(255, 106, 61, 0.35) !important;
+        border: 1.5px solid rgba(236, 109, 58, 0.72) !important;
+        box-shadow: 0 0 28px rgba(236, 109, 58, 0.28), inset 0 0 18px rgba(236, 109, 58, 0.16) !important;
       }
 
       .halo-portal-container .halo-ring-core {
         width: 92% !important;
         height: 92% !important;
         margin: 4% !important;
-        border: 1.5px dashed rgba(255, 138, 101, 0.5) !important;
+        border: 1px dashed rgba(255, 196, 150, 0.38) !important;
       }
 
       .halo-portal-container .halo-glow-radial {
         position: absolute !important;
+        inset: auto !important;
         top: 50% !important;
         left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
         transform: translate(-50%, -50%) !important;
-        inset: auto !important;
-        width: 135% !important;
-        height: 135% !important;
+        width: 128% !important;
+        height: 128% !important;
         aspect-ratio: 1 / 1 !important;
         border-radius: 50% !important;
       }
@@ -150,8 +181,8 @@
       .experience-orbit {
         display: block !important;
         position: absolute !important;
-        width: 290px !important;
-        height: 290px !important;
+        width: 340px !important;
+        height: 340px !important;
         aspect-ratio: 1 / 1 !important;
         border-radius: 50% !important;
         top: 50% !important;
@@ -163,61 +194,68 @@
       }
 
       .hero-left-content {
-        order: 1 !important;
+        order: 2 !important;
         width: 100% !important;
-        max-width: 100% !important;
-        background: #0d0c0b !important;
-        border: 1px solid rgba(255, 106, 61, 0.35) !important;
-        border-radius: 18px !important;
-        padding: 22px 18px !important;
+        max-width: 560px !important;
+        background: rgba(16, 13, 11, 0.84) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 22px !important;
+        padding: 26px 24px !important;
         text-align: center !important;
         margin: 0 auto !important;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45) !important;
+      }
+
+      .hero-left-content .hero-tag {
+        justify-content: center !important;
+        margin: 0 auto 10px !important;
       }
 
       .hero-left-content .hero-title {
-        font-size: 1.85rem !important;
-        margin-bottom: 6px !important;
-        line-height: 1.15 !important;
+        font-size: clamp(2rem, 5vw, 2.65rem) !important;
+        margin-bottom: 10px !important;
+        line-height: 1.08 !important;
+        text-align: center !important;
       }
 
       .hero-left-content .hero-impact-headline {
-        font-size: 1.08rem !important;
-        margin-bottom: 12px !important;
-        line-height: 1.35 !important;
+        font-size: clamp(1.18rem, 3vw, 1.5rem) !important;
+        margin: 0 auto 14px !important;
+        line-height: 1.3 !important;
+        text-align: center !important;
       }
 
       .hero-left-content .hero-description {
-        font-size: 0.92rem !important;
-        line-height: 1.55 !important;
-        margin-bottom: 14px !important;
+        font-size: 0.94rem !important;
+        line-height: 1.6 !important;
+        margin: 0 auto 16px !important;
+        text-align: center !important;
       }
 
       .hero-services-bar {
         justify-content: center !important;
-        font-size: 0.74rem !important;
-        margin-bottom: 18px !important;
+        font-size: 0.76rem !important;
+        margin-bottom: 20px !important;
       }
 
       .hero-cta-group {
         display: flex !important;
-        flex-direction: column !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
         gap: 10px !important;
         width: 100% !important;
       }
 
       .hero-cta-group .btn-primary,
       .hero-cta-group .btn-secondary {
-        width: 100% !important;
         justify-content: center !important;
       }
 
       .stats-glass-bar {
         order: 3 !important;
         width: 100% !important;
-        max-width: 420px !important;
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 10px !important;
+        max-width: 640px !important;
         margin: 0 auto !important;
         position: relative !important;
         z-index: 25 !important;
@@ -226,15 +264,98 @@
       .hero-bottom-bar {
         order: 4 !important;
         width: 100% !important;
-        max-width: 420px !important;
+        max-width: 640px !important;
         display: flex !important;
-        flex-direction: column !important;
-        gap: 10px !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 12px !important;
         align-items: center !important;
-        justify-content: center !important;
-        margin: 8px auto 0 !important;
+        justify-content: space-between !important;
+        margin: 4px auto 0 !important;
         position: relative !important;
         z-index: 25 !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 10px 14px 28px !important;
+        gap: 18px !important;
+      }
+
+      .hero-right-visual {
+        width: 300px !important;
+        height: 300px !important;
+        margin: 14px auto 6px !important;
+      }
+
+      .hero-left-content .hero-tag {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 7px !important;
+        padding: 5px 12px !important;
+        background: rgba(236, 109, 58, 0.1) !important;
+        border: 1px solid rgba(255, 213, 168, 0.18) !important;
+        border-radius: 999px !important;
+        margin: 0 auto 12px !important;
+      }
+
+      .hero-left-content .tag-text {
+        font-size: 0.64rem !important;
+        letter-spacing: 0.02em !important;
+        white-space: nowrap !important;
+      }
+
+      .hero-services-bar {
+        font-size: 0.66rem !important;
+        gap: 4px 6px !important;
+        white-space: nowrap !important;
+      }
+
+      .hero-right-visual #animation-canvas,
+      #animation-canvas,
+      .hero-right-visual canvas,
+      .hero-right-visual img,
+      .hero-poster-img {
+        width: 178px !important;
+        height: 178px !important;
+      }
+
+      .halo-portal-container {
+        width: 216px !important;
+        height: 216px !important;
+      }
+
+      .experience-orbit {
+        width: 300px !important;
+        height: 300px !important;
+      }
+
+      .hero-left-content {
+        padding: 22px 18px !important;
+      }
+
+      .hero-cta-group {
+        flex-direction: column !important;
+      }
+
+      .hero-cta-group .btn-primary,
+      .hero-cta-group .btn-secondary {
+        width: 100% !important;
+      }
+
+      .stats-glass-bar {
+        max-width: 440px !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .hero-bottom-bar {
+        max-width: 440px !important;
+        flex-direction: column !important;
+        justify-content: center !important;
       }
 
       .hero-bottom-bar .bottom-left-scroll {
@@ -248,7 +369,7 @@
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
-        gap: 6px !important;
+        gap: 8px !important;
       }
 
       .hero-bottom-bar .tech-icons-row {
@@ -266,11 +387,7 @@
       }
 
       .card-specs-btn,
-      .media-btn-close {
-        min-height: 48px !important;
-        padding: 12px 18px !important;
-      }
-
+      .media-btn-close,
       .media-btn-github {
         min-height: 48px !important;
         padding: 12px 18px !important;
@@ -341,27 +458,27 @@
     <header class="navbar" data-stage-only>
       <div class="nav-left">
         <a href="#stage" class="brand-logo" id="brand-logo">
-          <img class="brand-mark" src="assets/brand-avatar.webp" alt="Imran Khan — IT Professional" width="36"
+          <img class="brand-mark" src="assets/brand-avatar.webp" alt="Imran Khan — Web &amp; IoT Builder" width="36"
             height="36" decoding="async">
-          <span class="brand-text">IMRAN KHAN</span>
+          <span class="brand-text">Imran Khan</span>
         </a>
       </div>
 
       <nav class="nav-center" id="nav-menu">
-        <a href="#about" class="nav-link" data-section="about" data-view-target="about">ABOUT</a>
-        <a href="#work" class="nav-link" data-section="work" data-view-target="work">WORK</a>
-        <a href="#skills" class="nav-link" data-section="skills" data-view-target="skills">SKILLS</a>
-        <a href="#experience" class="nav-link" data-section="experience" data-view-target="experience">EXPERIENCE</a>
-        <a href="#contact" class="nav-link" data-section="contact" data-view-target="contact">CONTACT</a>
+        <a href="#about" class="nav-link" data-section="about" data-view-target="about">About</a>
+        <a href="#work" class="nav-link" data-section="work" data-view-target="work">Work</a>
+        <a href="#skills" class="nav-link" data-section="skills" data-view-target="skills">Services</a>
+        <a href="#experience" class="nav-link" data-section="experience" data-view-target="experience">Experience</a>
+        <a href="#contact" class="nav-link" data-section="contact" data-view-target="contact">Contact</a>
       </nav>
 
       <div class="nav-right">
         <a href="#contact" class="btn-connect" id="btn-connect-nav" data-view-target="contact">
-          <span>LET'S CONNECT</span>
-          <svg class="arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-            stroke-width="2">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
+          <span>Let's Talk</span>
+          <svg class="arrow-up-right" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7" />
+            <path d="M8 7h9v9" />
           </svg>
         </a>
         <button class="btn-menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false"
@@ -376,22 +493,23 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav-drawer" id="mobile-drawer" data-stage-only>
       <div class="mobile-drawer-header">
-        <span class="brand-text">IMRAN KHAN</span>
+        <span class="brand-text">Imran Khan</span>
         <button class="drawer-close" id="drawer-close" aria-label="Close navigation menu">&times;</button>
       </div>
       <div class="mobile-nav-links">
-        <a href="#about" class="mobile-link" data-section="about" data-view-target="about">ABOUT</a>
-        <a href="#work" class="mobile-link" data-section="work" data-view-target="work">WORK</a>
-        <a href="#skills" class="mobile-link" data-section="skills" data-view-target="skills">SKILLS</a>
-        <a href="#experience" class="mobile-link" data-section="experience" data-view-target="experience">EXPERIENCE</a>
-        <a href="#contact" class="mobile-link" data-section="contact" data-view-target="contact">CONTACT</a>
+        <a href="#about" class="mobile-link" data-section="about" data-view-target="about">About</a>
+        <a href="#work" class="mobile-link" data-section="work" data-view-target="work">Work</a>
+        <a href="#skills" class="mobile-link" data-section="skills" data-view-target="skills">Services</a>
+        <a href="#experience" class="mobile-link" data-section="experience" data-view-target="experience">Experience</a>
+        <a href="#contact" class="mobile-link" data-section="contact" data-view-target="contact">Contact</a>
       </div>
       <div class="mobile-drawer-footer">
         <a href="#contact" class="btn-connect w-full" id="btn-connect-mobile" data-view-target="contact">
-          <span>LET'S CONNECT</span>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
+          <span>Let's Talk</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7" />
+            <path d="M8 7h9v9" />
           </svg>
         </a>
       </div>
@@ -407,55 +525,54 @@
             <!-- Role Tag / Eyebrow -->
             <div class="hero-tag">
               <span class="tag-bullet"></span>
-              <span class="tag-text">IT, IOT &amp; DIGITAL SOLUTIONS PROFESSIONAL</span>
+              <span class="tag-text">Web Developer · IoT Builder · Tech Instructor</span>
             </div>
 
             <!-- Main Impact Title -->
-            <h1 class="hero-title" id="hero-title">IMRAN KHAN</h1>
+            <h1 class="hero-title" id="hero-title">Imran Khan</h1>
             <h2 class="hero-impact-headline">
-              I build websites, IoT systems and digital solutions
+              I craft websites, smart IoT systems &amp; digital work
               <span class="title-highlight">that help businesses grow.</span>
             </h2>
 
             <!-- Subtitle Description -->
             <p class="hero-description">
-              Specializing in Digital &amp; Technology Solutions — combining clean web development, practical IoT
-              automation, digital marketing, creative design, video editing, and hands-on technology education.
+              From responsive websites and ESP32 hardware builds to growth campaigns and classroom labs, I build practical work that solves real problems.
             </p>
 
             <!-- Core Service Domains -->
             <div class="hero-services-bar" aria-label="Core service domains">
-              <span>Web Development</span>
-              <span class="service-sep">•</span>
-              <span>IoT &amp; Smart Systems</span>
-              <span class="service-sep">•</span>
-              <span>Digital Marketing</span>
-              <span class="service-sep">•</span>
-              <span>Creative Design</span>
+              <span>Web Dev</span>
+              <span class="service-sep">/</span>
+              <span>IoT &amp; Hardware</span>
+              <span class="service-sep">/</span>
+              <span>Marketing</span>
+              <span class="service-sep">/</span>
+              <span>Design</span>
             </div>
 
             <!-- Action Buttons -->
             <div class="hero-cta-group">
               <a href="#contact" class="btn-primary" id="btn-hire-me" data-view-target="contact">
-                <span>HIRE ME</span>
-                <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                  stroke-width="2.2">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
+                <span>Hire Me</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
                 </svg>
               </a>
 
               <a href="#work" class="btn-secondary" id="btn-view-work" data-view-target="work">
-                <span>VIEW MY WORK</span>
+                <span>View Work</span>
               </a>
 
-              <a class='btn-secondary' href='/resume' id='btn-download-resume' title='View & Download Official Resume'>
-                <span>DOWNLOAD RESUME</span>
-                <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                  stroke-width="2.2">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
+              <a class="btn-secondary" href="/resume" id="btn-download-resume" title="View &amp; Download Official Resume">
+                <span>Resume</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v11" />
+                  <path d="M7.5 11.5L12 16l4.5-4.5" />
+                  <path d="M5 19.5h14" />
                 </svg>
               </a>
             </div>
@@ -580,14 +697,17 @@
           <!-- Stat Item 1 -->
           <div class="stat-card">
             <div class="stat-icon-wrapper">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="7" width="18" height="13" rx="2.5"></rect>
+                <path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"></path>
+                <path d="M3 12.5h18"></path>
+                <path d="M10.5 12.5v1.5h3v-1.5"></path>
               </svg>
             </div>
             <div class="stat-details">
               <span class="stat-number" data-counter-target="7" data-counter-suffix="+">7+</span>
-              <span class="stat-label">YEARS TECHNICAL PRACTICE</span>
+              <span class="stat-label">Years in Tech</span>
             </div>
           </div>
 
@@ -596,11 +716,16 @@
           <!-- Stat Item 2 -->
           <div class="stat-card">
             <div class="stat-icon-wrapper">
-              <span class="stat-code-icon">&lt;/&gt;</span>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 10l10-5 10 5-10 5-10-5z"></path>
+                <path d="M6 12v5c0 1.4 2.7 3 6 3s6-1.6 6-3v-5"></path>
+                <path d="M22 10v5"></path>
+              </svg>
             </div>
             <div class="stat-details">
               <span class="stat-number" data-counter-target="500" data-counter-suffix="+">500+</span>
-              <span class="stat-label">STUDENTS TRAINED</span>
+              <span class="stat-label">Students Trained</span>
             </div>
           </div>
 
@@ -609,16 +734,16 @@
           <!-- Stat Item 3 -->
           <div class="stat-card">
             <div class="stat-icon-wrapper">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5L3 7l9 4.5L21 7l-9-4.5z"></path>
+                <path d="M3 12l9 4.5 9-4.5"></path>
+                <path d="M3 17l9 4.5 9-4.5"></path>
               </svg>
             </div>
             <div class="stat-details">
               <span class="stat-number" data-counter-target="25" data-counter-suffix="+">25+</span>
-              <span class="stat-label">PRACTICAL BUILDS</span>
+              <span class="stat-label">Practical Builds</span>
             </div>
           </div>
 
@@ -627,15 +752,14 @@
           <!-- Stat Item 4 -->
           <div class="stat-card">
             <div class="stat-icon-wrapper">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
-                <polygon
-                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                </polygon>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 15.8l-5.3 2.8 1-5.8-4.2-4.1 5.9-.9L12 2.5z"></path>
               </svg>
             </div>
             <div class="stat-details">
               <span class="stat-number" data-counter-target="100" data-counter-suffix="%">100%</span>
-              <span class="stat-label">APPLIED EXECUTION</span>
+              <span class="stat-label">Hands-On Work</span>
             </div>
           </div>
         </section>
@@ -646,82 +770,80 @@
             <div class="scroll-mouse-icon">
               <div class="mouse-scroll-wheel"></div>
             </div>
-            <span class="scroll-explore-text">SCROLL TO EXPLORE</span>
+            <span class="scroll-explore-text">Scroll to explore</span>
             <div class="scroll-scrub-track">
               <div class="scroll-scrub-bar" id="bottom-scrub-bar"></div>
             </div>
           </div>
 
           <div class="bottom-right-tech">
-            <span class="tech-label">CORE TECHNOLOGIES</span>
+            <span class="tech-label">Core Stack</span>
             <div class="tech-icons-row">
               <!-- C++ -->
-              <div class="tech-icon-pill" title="C++">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#38bdf8" stroke-width="2">
-                  <path d="M10 9a3 3 0 1 0 0 6h1" />
-                  <path d="M14 12h2.5M15.2 10.7v2.6" />
-                  <path d="M18.5 12h2.5M19.7 10.7v2.6" />
+              <div class="tech-icon-pill tech-cpp" title="C++ / Embedded Firmware">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#60a5fa" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" stroke-opacity="0.45" />
+                  <path d="M10.5 9.2a3 3 0 1 0 0 5.6" />
+                  <path d="M13.3 12h2.4M14.5 10.8v2.4" />
+                  <path d="M17.1 12h2.4M18.3 10.8v2.4" />
                 </svg>
               </div>
-              <!-- JavaScript -->
-              <div class="tech-icon-pill" title="JavaScript (ES6+)">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="#f7df1e">
-                  <rect x="3" y="3" width="18" height="18" rx="3" fill="#f7df1e" />
-                  <path
-                    d="M12.5 16.5c.3.5.7.9 1.3.9.7 0 1.1-.4 1.1-1.3v-4.6h1.5v4.7c0 1.7-1 2.5-2.5 2.5-1.3 0-2.1-.7-2.5-1.7l1.1-.5zm-4.7.1c.4.7 1 1.1 1.9 1.1.9 0 1.5-.5 1.5-1.2 0-.8-.6-1.1-1.6-1.5l-.5-.2c-1.5-.6-2.4-1.4-2.4-3 0-1.5 1.2-2.7 3-2.7 1.3 0 2.2.5 2.8 1.6l-1.2.8c-.3-.6-.7-.9-1.5-.9-.7 0-1.2.4-1.2 1 0 .7.5 1 1.4 1.4l.5.2c1.7.7 2.6 1.5 2.6 3.1 0 1.8-1.4 2.8-3.3 2.8-1.8 0-2.8-.9-3.3-2.1l1.3-.6z"
-                    fill="#000" />
+              <!-- JavaScript (Properly oriented JS badge) -->
+              <div class="tech-icon-pill tech-js" title="JavaScript (ES6+)">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="4" fill="#facc15" />
+                  <text x="12.5" y="16.8" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif"
+                    font-size="9.2" font-weight="800" letter-spacing="-0.4" fill="#12100e">JS</text>
                 </svg>
               </div>
               <!-- HTML5 / CSS3 -->
-              <div class="tech-icon-pill" title="HTML5 &amp; CSS3">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ff6a3d" stroke-width="1.8">
-                  <path d="M4 3l1.8 15.5L12 21l6.2-2.5L20 3H4z" />
-                  <path d="M8 8h8M7.5 12h8.5M8 16l4 1.2 4-1.2" />
+              <div class="tech-icon-pill tech-html" title="HTML5 &amp; CSS3">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#f97316" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 3.5l1.4 14.8L12 20.5l6.1-2.2 1.4-14.8h-15z" />
+                  <path d="M15.8 7.8H8.4l.4 3.8h6.6l-.5 4.2-2.9.9-2.9-.9-.2-2" />
                 </svg>
               </div>
               <!-- Arduino -->
-              <div class="tech-icon-pill" title="Arduino Uno / Nano">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#00979c" stroke-width="1.8">
-                  <circle cx="8" cy="12" r="5" />
-                  <circle cx="16" cy="12" r="5" />
-                  <line x1="6.5" y1="12" x2="9.5" y2="12" />
-                  <line x1="8" y1="10.5" x2="8" y2="13.5" />
-                  <line x1="14.5" y1="12" x2="17.5" y2="12" />
+              <div class="tech-icon-pill tech-arduino" title="Arduino Uno / Nano">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#2dd4bf" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7.5 8a4 4 0 1 0 0 8c2.4 0 3.6-2.5 4.5-4s2.1-4 4.5-4a4 4 0 1 1 0 8c-2.4 0-3.6-2.5-4.5-4s-2.1-4-4.5-4z" />
+                  <path d="M6.2 12h2.6" />
+                  <path d="M15.2 12h2.6M16.5 10.7v2.6" />
                 </svg>
               </div>
               <!-- ESP32 -->
-              <div class="tech-icon-pill" title="ESP32 IoT Controller">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ff8b35" stroke-width="1.8">
-                  <rect x="4" y="4" width="16" height="16" rx="2" />
-                  <rect x="8" y="8" width="8" height="8" rx="1" />
-                  <line x1="1" y1="9" x2="4" y2="9" />
-                  <line x1="1" y1="15" x2="4" y2="15" />
-                  <line x1="20" y1="9" x2="23" y2="9" />
-                  <line x1="20" y1="15" x2="23" y2="15" />
-                  <line x1="9" y1="1" x2="9" y2="4" />
-                  <line x1="15" y1="1" x2="15" y2="4" />
-                  <line x1="9" y1="20" x2="9" y2="23" />
-                  <line x1="15" y1="20" x2="15" y2="23" />
+              <div class="tech-icon-pill tech-esp" title="ESP32 IoT Controller">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fb923c" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="6" width="12" height="12" rx="2.2" />
+                  <rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="rgba(251,146,60,0.22)" />
+                  <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
                 </svg>
               </div>
               <!-- Python -->
-              <div class="tech-icon-pill" title="Python">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#38bdf8" stroke-width="1.8">
-                  <path
-                    d="M12 2c-3.5 0-4 1.5-4 3v2h4v1H6c-2 0-4 1.5-4 4.5S3.5 17 6 17h1v-2c0-1.5 1-3 3-3h4c1.5 0 3-1 3-3V5c0-1.5-1.5-3-5-3h-1z" />
-                  <circle cx="9.5" cy="4.5" r=".7" fill="#38bdf8" />
-                  <path
-                    d="M12 22c3.5 0 4-1.5 4-3v-2h-4v-1h6c2 0 4-1.5 4-4.5S20.5 7 18 7h-1v2c0 1.5-1 3-3 3h-4c-1.5 0-3 1-3 3v4c0 1.5 1.5 3 5 3h1z" />
-                  <circle cx="14.5" cy="19.5" r=".7" fill="#38bdf8" />
+              <div class="tech-icon-pill tech-python" title="Python">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path stroke="#60a5fa"
+                    d="M11.8 3c-3 0-3.6 1.3-3.6 2.7v2h4.2v.8H6.5C4.6 8.5 3.5 9.8 3.5 12s1.1 3.5 3 3.5h1.3v-1.8c0-1.6 1.1-2.8 2.8-2.8h4.1c1.3 0 2.3-1 2.3-2.3V5.7C17 4.3 15.8 3 11.8 3z" />
+                  <circle cx="10" cy="5.4" r="0.8" fill="#60a5fa" />
+                  <path stroke="#facc15"
+                    d="M12.2 21c3 0 3.6-1.3 3.6-2.7v-2h-4.2v-.8h5.9c1.9 0 3-1.3 3-3.5s-1.1-3.5-3-3.5h-1.3v1.8c0 1.6-1.1 2.8-2.8 2.8H9.3c-1.3 0-2.3 1-2.3 2.3v2.9C7 19.7 8.2 21 12.2 21z" />
+                  <circle cx="14" cy="18.6" r="0.8" fill="#facc15" />
                 </svg>
               </div>
               <!-- Git -->
-              <div class="tech-icon-pill" title="Git Version Control">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#f05032" stroke-width="1.8">
-                  <circle cx="6" cy="18" r="3" />
-                  <circle cx="18" cy="9" r="3" />
-                  <circle cx="6" cy="6" r="3" />
-                  <path d="M6 9v6M9 6h6a3 3 0 0 1 3 3v0" />
+              <div class="tech-icon-pill tech-git" title="Git Version Control">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#f87171" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="6" r="2.4" />
+                  <circle cx="7" cy="18" r="2.4" />
+                  <circle cx="17" cy="10" r="2.4" />
+                  <path d="M7 8.4v7.2" />
+                  <path d="M17 12.4v.6a4 4 0 0 1-4 4H9.4" />
                 </svg>
               </div>
             </div>
@@ -732,18 +854,17 @@
       <section class="content-section about-section view-panel" id="about" data-view-panel hidden aria-hidden="true"
         aria-labelledby="about-heading">
         <div class="section-heading">
-          <span class="section-kicker">ABOUT IMRAN KHAN</span>
-          <h2 id="about-heading">A multidisciplinary path, <span class="title-highlight">built in practice.</span></h2>
+          <span class="section-kicker">About Me</span>
+          <h2 id="about-heading">Hands-on across code, <span class="title-highlight">hardware &amp; classrooms.</span></h2>
         </div>
         <div class="about-layout">
           <div class="about-summary">
-            <p>I am an IT professional and instructor dedicated to providing dependable digital and technology
-              solutions. My work combines clean web development, practical IoT automation, performance marketing,
-              creative design, video editing, and hands-on technology education into one unified ecosystem.</p>
-            <p>With real-world experience conducting structured technical training under UNICEF and European Union
-              supported programs, building working microcontroller prototypes (ESP32 / Arduino), and executing digital
-              marketing campaigns through certified training (Radius Group), I build practical, defensible solutions
-              that deliver measurable value for businesses and learners alike.</p>
+            <p>I'm Imran Khan — a web developer, electronics builder, and IT instructor based in Hub, Balochistan. Over
+              the past seven years I've worked across web development, Arduino and ESP32 automation, digital marketing,
+              visual design, video editing, and practical student training.</p>
+            <p>Whether I'm teaching computer operations and IoT labs under UNICEF and EU-supported programs, wiring up
+              a working sensor prototype, or running Meta and Google ad campaigns for a client, I focus on building
+              straightforward, reliable work that actually delivers results.</p>
           </div>
           <div class="about-education">
             <span class="about-label">EDUCATION &amp; ACADEMICS</span>
@@ -778,9 +899,8 @@
       <section class="content-section skills-section view-panel" id="skills" data-view-panel hidden aria-hidden="true"
         aria-labelledby="skills-heading">
         <div class="section-heading">
-          <span class="section-kicker">SERVICES / WHAT I DO</span>
-          <h2 id="skills-heading">Digital &amp; Technology Solutions, <span class="title-highlight">built to
-              perform.</span></h2>
+          <span class="section-kicker">What I Do</span>
+          <h2 id="skills-heading">Practical digital &amp; hardware work, <span class="title-highlight">built to last.</span></h2>
         </div>
         <div class="services-grid">
           <article class="service-card">
@@ -873,8 +993,8 @@
         aria-hidden="true" aria-labelledby="experience-heading">
         <div class="section-heading section-heading-row">
           <div>
-            <span class="section-kicker">VERIFIED PRACTICAL EXPERIENCE &amp; INSTRUCTION</span>
-            <h2 id="experience-heading">A journey built on <span class="title-highlight">doing.</span></h2>
+            <span class="section-kicker">Experience &amp; Teaching</span>
+            <h2 id="experience-heading">Work shaped by <span class="title-highlight">real projects.</span></h2>
           </div>
           <a class='section-profile-link' href='/resume' rel='noopener noreferrer' target='_blank'>
             View full CV <span aria-hidden="true">↗</span>
@@ -947,8 +1067,8 @@
         aria-labelledby="projects-heading">
         <div class="section-heading section-heading-row">
           <div>
-            <span class="section-kicker">AUTHENTIC PRACTICAL WORK &amp; TEACHING REPERTOIRE</span>
-            <h2 id="projects-heading">Work, Engineering &amp; <span class="title-highlight">Student Builds</span></h2>
+            <span class="section-kicker">Selected Projects</span>
+            <h2 id="projects-heading">Web, Hardware &amp; <span class="title-highlight">Student Builds</span></h2>
           </div>
           <a class="section-profile-link" href="https://github.com/Imran-khan009" target="_blank"
             rel="noopener noreferrer">
@@ -1937,10 +2057,9 @@
       <section class="content-section contact-section view-panel" id="contact" data-view-panel hidden aria-hidden="true"
         aria-labelledby="contact-heading">
         <div class="contact-intro">
-          <span class="section-kicker">LET'S WORK TOGETHER</span>
-          <h2 id="contact-heading">Build something <span class="title-highlight">meaningful.</span></h2>
-          <p>For IoT projects, practical training, digital campaigns, or creative work, choose the channel that suits
-            you.</p>
+          <span class="section-kicker">Get in Touch</span>
+          <h2 id="contact-heading">Have a project in mind? <span class="title-highlight">Let's talk.</span></h2>
+          <p>Reach out for websites, IoT prototypes, digital campaigns, creative work, or hands-on training.</p>
         </div>
         <form class="contact-form" id="contact-form">
           <div class="form-field"><label for="contact-name">Your name</label><input id="contact-name" name="name"

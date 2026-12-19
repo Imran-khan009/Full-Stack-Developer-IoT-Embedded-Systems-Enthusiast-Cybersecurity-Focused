@@ -16,9 +16,9 @@
   // --- Configuration ---
   const TOTAL_FRAMES = 240;
   const FRAME_DIR = './frames';
-  const isMobileClient = typeof window !== 'undefined' && window.innerWidth <= 768;
-  // Butter-smooth glide factor matching original fast animation
-  const LERP_FACTOR = 0.085;
+  const COMPACT_BREAKPOINT = 1024;
+  // Smooth delta-time-normalized glide factor across 60Hz / 120Hz / 144Hz screens
+  const LERP_FACTOR = 0.11;
 
   // --- DOM Elements ---
   const canvas = document.getElementById('animation-canvas');
@@ -66,8 +66,8 @@
   let globalAccessCounter = 0;
 
   const loadQueue = []; // Unique queued frame indices
-  const isMobileInitial = typeof window !== 'undefined' && window.innerWidth <= 768;
-  const MAX_CONCURRENT = isMobileInitial ? 2 : 3; // Smooth background streaming with zero network choking
+  const isCompactInitial = typeof window !== 'undefined' && window.innerWidth <= COMPACT_BREAKPOINT;
+  const MAX_CONCURRENT = isCompactInitial ? 6 : 10; // Fast parallel background streaming for zero scroll stutter
   const MAX_CACHED_FRAMES = TOTAL_FRAMES; // Keep all 240 frames permanently in memory for 0ms lag-free recall
 
   let activeDownloads = 0;
@@ -261,38 +261,22 @@
     if (isBackgroundLoadingStarted) return;
     isBackgroundLoadingStarted = true;
 
-    // Stream frames in progressive stages only during idle periods
-    const loadPass1 = () => {
-      // Pass 1: Stride 8 keyframes (29 frames = ~2MB) for full 360-degree rotation coverage
-      for (let i = 8; i < TOTAL_FRAMES; i += 8) {
-        enqueueFrame(i);
-      }
-      processQueue();
+    // Pass 1: Stride 8 keyframes immediately for instant 360-degree scrub coverage
+    for (let i = 8; i < TOTAL_FRAMES; i += 8) {
+      enqueueFrame(i);
+    }
+    processQueue();
 
-      // Schedule pass 2 later when browser is idle again
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(loadPass2);
-      } else {
-        setTimeout(loadPass2, 1200);
-      }
-    };
-
-    const loadPass2 = () => {
-      // Pass 2: Stride 4 intermediate keyframes
+    // Pass 2: Stride 4 intermediate keyframes shortly after
+    setTimeout(() => {
       for (let i = 4; i < TOTAL_FRAMES; i += 8) {
         enqueueFrame(i);
       }
       processQueue();
+    }, 250);
 
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(loadPass3);
-      } else {
-        setTimeout(loadPass3, 1500);
-      }
-    };
-
-    const loadPass3 = () => {
-      // Pass 3 & 4: Stride 2 and odd frames
+    // Pass 3: Remaining stride 2 & odd frames for silky 60fps detail
+    setTimeout(() => {
       for (let i = 2; i < TOTAL_FRAMES; i += 4) {
         enqueueFrame(i);
       }
@@ -300,20 +284,14 @@
         enqueueFrame(i);
       }
       processQueue();
-    };
-
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(loadPass1);
-    } else {
-      setTimeout(loadPass1, 800);
-    }
+    }, 550);
   }
 
   // Contiguous direction-aware lookahead buffer when user scrolls
   function ensureFramesAround(target) {
     const center = Math.round(target);
-    const lookahead = 8;
-    const lookbehind = 4;
+    const lookahead = 14;
+    const lookbehind = 6;
 
     if (scrollDirection >= 0) {
       for (let r = 0; r <= lookahead; r++) enqueueFrame(center + r);
@@ -351,93 +329,23 @@
     return images[0] ? { img: images[0], isExact: false, index: 0 } : null;
   }
 
-  // --- 2. Mobile Hero Layout Lock Engine ---
+  // --- 2. Responsive Hero Layout Cleanup (CSS owns responsive breakpoints cleanly) ---
   function applyMobileHeroLock() {
-    const isMobile = window.innerWidth <= 768;
     const canvasEl = document.getElementById('animation-canvas');
     const posterEl = document.getElementById('hero-lcp-poster');
     const visualEl = document.querySelector('.hero-right-visual');
     const haloEl = document.querySelector('.halo-portal-container');
     const orbitEl = document.querySelector('.experience-orbit');
 
-    if (isMobile) {
-      if (posterEl) {
-        posterEl.style.setProperty('position', 'absolute', 'important');
-        posterEl.style.setProperty('top', '50%', 'important');
-        posterEl.style.setProperty('left', '50%', 'important');
-        posterEl.style.setProperty('transform', 'translate(-50%, -50%)', 'important');
-        posterEl.style.setProperty('margin', '0px', 'important');
-        posterEl.style.setProperty('width', '190px', 'important');
-        posterEl.style.setProperty('height', '190px', 'important');
-        posterEl.style.setProperty('aspect-ratio', '1 / 1', 'important');
-        posterEl.style.setProperty('border-radius', '50%', 'important');
-        posterEl.style.setProperty('object-fit', 'cover', 'important');
-        posterEl.style.setProperty('clip-path', 'none', 'important');
-        posterEl.style.setProperty('border', 'none', 'important');
-        posterEl.style.setProperty('box-shadow', 'none', 'important');
-        posterEl.style.setProperty('z-index', '1', 'important');
-        posterEl.style.setProperty('display', 'block', 'important');
-      }
-      if (canvasEl) {
-        canvasEl.style.setProperty('position', 'absolute', 'important');
-        canvasEl.style.setProperty('top', '50%', 'important');
-        canvasEl.style.setProperty('left', '50%', 'important');
-        canvasEl.style.setProperty('transform', 'translate(-50%, -50%)', 'important');
-        canvasEl.style.setProperty('margin', '0px', 'important');
-        canvasEl.style.setProperty('width', '190px', 'important');
-        canvasEl.style.setProperty('height', '190px', 'important');
-        canvasEl.style.setProperty('aspect-ratio', '1 / 1', 'important');
-        canvasEl.style.setProperty('border-radius', '50%', 'important');
-        canvasEl.style.setProperty('object-fit', 'cover', 'important');
-        canvasEl.style.setProperty('clip-path', 'none', 'important');
-        canvasEl.style.setProperty('border', 'none', 'important');
-        canvasEl.style.setProperty('box-shadow', 'none', 'important');
-        canvasEl.style.setProperty('z-index', '2', 'important');
-        canvasEl.style.setProperty('display', 'block', 'important');
-      }
-      if (visualEl) {
-        visualEl.style.setProperty('order', '2', 'important');
-        visualEl.style.setProperty('position', 'relative', 'important');
-        visualEl.style.setProperty('width', '290px', 'important');
-        visualEl.style.setProperty('height', '290px', 'important');
-        visualEl.style.setProperty('aspect-ratio', '1 / 1', 'important');
-        visualEl.style.setProperty('margin', '0 auto', 'important');
-        visualEl.style.setProperty('display', 'block', 'important');
-        visualEl.style.setProperty('overflow', 'visible', 'important');
-        visualEl.style.setProperty('z-index', '2', 'important');
-        visualEl.style.setProperty('pointer-events', 'auto', 'important');
-        visualEl.style.setProperty('touch-action', 'none', 'important');
-      }
-      if (haloEl) {
-        haloEl.style.setProperty('position', 'absolute', 'important');
-        haloEl.style.setProperty('top', '50%', 'important');
-        haloEl.style.setProperty('left', '50%', 'important');
-        haloEl.style.setProperty('transform', 'translate(-50%, -50%)', 'important');
-        haloEl.style.setProperty('width', '230px', 'important');
-        haloEl.style.setProperty('height', '230px', 'important');
-        haloEl.style.setProperty('aspect-ratio', '1 / 1', 'important');
-        haloEl.style.setProperty('border-radius', '50%', 'important');
-        haloEl.style.setProperty('pointer-events', 'none', 'important');
-        haloEl.style.setProperty('z-index', '3', 'important');
-        haloEl.style.setProperty('margin', '0 auto', 'important');
-      }
-      if (orbitEl) {
-        orbitEl.style.setProperty('position', 'absolute', 'important');
-        orbitEl.style.setProperty('top', '50%', 'important');
-        orbitEl.style.setProperty('left', '50%', 'important');
-        orbitEl.style.setProperty('width', '290px', 'important');
-        orbitEl.style.setProperty('height', '290px', 'important');
-        orbitEl.style.setProperty('aspect-ratio', '1 / 1', 'important');
-        orbitEl.style.setProperty('border-radius', '50%', 'important');
-        orbitEl.style.setProperty('z-index', '4', 'important');
-        orbitEl.style.setProperty('pointer-events', 'none', 'important');
-      }
-    } else {
-      if (posterEl) posterEl.removeAttribute('style');
-      if (canvasEl) canvasEl.removeAttribute('style');
-      if (visualEl) visualEl.removeAttribute('style');
-      if (haloEl) haloEl.removeAttribute('style');
-      if (orbitEl) orbitEl.removeAttribute('style');
+    if (posterEl) posterEl.removeAttribute('style');
+    if (canvasEl) canvasEl.removeAttribute('style');
+    if (visualEl) visualEl.removeAttribute('style');
+    if (haloEl) haloEl.removeAttribute('style');
+    if (orbitEl) {
+      // Preserve --orbit-angle while clearing any legacy inline positioning
+      const angle = orbitEl.style.getPropertyValue('--orbit-angle');
+      orbitEl.removeAttribute('style');
+      if (angle) orbitEl.style.setProperty('--orbit-angle', angle);
     }
   }
 
@@ -445,17 +353,15 @@
   function resizeCanvas() {
     if (!canvas || !ctx) return;
     applyMobileHeroLock();
-    const isMobile = window.innerWidth <= 768;
+    const isCompact = window.innerWidth <= COMPACT_BREAKPOINT;
 
     let targetW, targetH;
-    if (isMobile) {
-      // 190x190 CSS display with up to 2x DPR for ultra-sharp Retina portrait circles
+    if (isCompact) {
+      const size = window.innerWidth <= 768 ? 178 : 204;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      targetW = Math.round(190 * dpr);
-      targetH = Math.round(190 * dpr);
+      targetW = Math.round(size * dpr);
+      targetH = Math.round(size * dpr);
     } else {
-      // Desktop: cap at 1920x1080 (the source video frames are 1280x720)
-      // Capping at 1080p delivers 100% native clarity while avoiding 4K bicubic CPU/GPU memory stalls
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const dw = window.innerWidth;
       const dh = window.innerHeight;
@@ -471,7 +377,7 @@
     }
 
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = isMobile ? 'high' : 'medium';
+    ctx.imageSmoothingQuality = isCompact ? 'high' : 'medium';
 
     updateMaxScroll();
 
@@ -492,18 +398,16 @@
     const iw = img.naturalWidth || img.width || 1280;
     const ih = img.naturalHeight || img.height || 720;
 
-    const isMobile = window.innerWidth <= 768;
+    const isCompact = window.innerWidth <= COMPACT_BREAKPOINT;
 
-    if (isMobile || Math.abs(cw - ch) < 15) {
-      // Mobile 1:1 circle portal
+    if (isCompact || Math.abs(cw - ch) < 15) {
+      // Mobile / Tablet 1:1 circular portrait framed cleanly on the face
       if (Math.abs(iw - ih) < 5) {
-        // Pre-cropped 1:1 square image (e.g. frame_0001_mobile.webp): direct hardware blit
         ctx.drawImage(img, 0, 0, iw, ih, 0, 0, cw, ch);
       } else {
-        // 1280x720 video frame: center the animated headshot inside the circular portal
         const focusX = iw * 0.495;
-        const focusY = ih * 0.375;
-        const cropSize = ih * 0.68;
+        const focusY = ih * 0.365;
+        const cropSize = ih * 0.66;
         let sx = focusX - cropSize / 2;
         let sy = focusY - cropSize / 2;
         const sw = cropSize;
@@ -515,12 +419,12 @@
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
       }
     } else {
-      // Desktop widescreen / full-screen mode: aspect-ratio cover-fitting
+      // Desktop widescreen: clean cover-fit with face centered & elevated above stats bar
       const scale = Math.max(cw / iw, ch / ih);
       const nw = iw * scale;
       const nh = ih * scale;
       const ox = (cw - nw) / 2;
-      const oy = (ch - nh) / 2;
+      const oy = (ch - nh) * 0.25;
 
       ctx.drawImage(img, ox, oy, nw, nh);
     }
@@ -582,10 +486,15 @@
     }
   }
 
-  function render() {
+  let lastRenderTime = 0;
+
+  function render(now) {
+    const dt = lastRenderTime ? Math.min(50, Math.max(4, now - lastRenderTime)) : 16.67;
+    lastRenderTime = now;
     const delta = targetFrame - currentFrame;
-    if (Math.abs(delta) > 0.01) {
-      currentFrame += delta * LERP_FACTOR;
+    if (Math.abs(delta) > 0.015) {
+      const alpha = 1 - Math.pow(1 - LERP_FACTOR, dt / 16.67);
+      currentFrame += delta * alpha;
       const frameToDraw = Math.round(currentFrame);
       if (frameToDraw !== lastDrawnFrame || !lastDrawnWasExact) {
         drawFrame(frameToDraw);
@@ -599,12 +508,14 @@
         drawFrame(frameToDraw);
       }
       updateOrbitAngle(currentFrame);
-      rafId = null; // Idle: 0% CPU consumption
+      rafId = null;
+      lastRenderTime = 0;
     }
   }
 
   function requestRender() {
     if (!rafId) {
+      lastRenderTime = 0;
       rafId = requestAnimationFrame(render);
     }
   }
@@ -614,14 +525,14 @@
     cachedMaxScroll = Math.max(1, (docEl.scrollHeight || document.body.scrollHeight || 1) - window.innerHeight);
   }
 
-  // Zero-Reflow Throttled Scroll Listener (Synchronized for mobile vertical scroll)
+  // Zero-Reflow Throttled Scroll Listener (Synchronized for compact vertical scroll)
   function handleScroll() {
     if (scrollTicking) return;
     scrollTicking = true;
 
     requestAnimationFrame(() => {
-      const isMobile = window.innerWidth <= 768;
-      if (isMobile) {
+      const isCompact = window.innerWidth <= COMPACT_BREAKPOINT;
+      if (isCompact) {
         if (cachedMaxScroll <= 0) updateMaxScroll();
         const scrollFraction = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
         const newTarget = Math.min(TOTAL_FRAMES - 1, Math.floor(scrollFraction * (TOTAL_FRAMES - 1)));
@@ -638,18 +549,18 @@
 
   window.addEventListener('scroll', handleScroll, { passive: true });
 
-  // Desktop Mouse Wheel Listener: Original fast & butter-smooth kinetic glide
+  // Desktop Mouse Wheel Listener: Butter-smooth kinetic frame glide
   window.addEventListener('wheel', event => {
     if (activeView) return;
-    const isMobile = window.innerWidth <= 768;
-    if (!isMobile) {
+    const isCompact = window.innerWidth <= COMPACT_BREAKPOINT;
+    if (!isCompact) {
       event.preventDefault();
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
       scrubFrames(event.deltaY * unit * 0.14);
     }
   }, { passive: false });
 
-  // Touch Interactions: Direct 120Hz/60Hz Tactile Scrubbing on Mobile Portrait
+  // Touch Interactions: Direct Tactile Scrubbing on Portrait
   let lastTouchX = null;
   let lastTouchY = null;
   let isCanvasTouch = false;
@@ -680,25 +591,20 @@
     const deltaX = lastTouchX - currentX;
 
     if (isCanvasTouch) {
-      // Direct thumb interaction on the portrait: fluid 3D spin with zero scroll collision
       if (event.cancelable) event.preventDefault();
-      scrubFrames(deltaY * 0.38 + deltaX * 0.28);
+      scrubFrames(deltaY * 0.36 + deltaX * 0.28);
       lastTouchX = currentX;
       lastTouchY = currentY;
       return;
     }
 
-    const isMobile = window.innerWidth <= 768;
-    if (!isMobile) {
+    const isCompact = window.innerWidth <= COMPACT_BREAKPOINT;
+    if (!isCompact) {
       if (event.cancelable) event.preventDefault();
       scrubFrames(deltaY * 0.25);
-    } else {
-      // On mobile background, if page height doesn't scroll much, allow vertical swipes to scrub portrait smoothly
-      if (cachedMaxScroll <= 50) {
-        scrubFrames(deltaY * 0.28);
-      }
+    } else if (cachedMaxScroll <= 50) {
+      scrubFrames(deltaY * 0.28);
     }
-    // and handleScroll synchronously updates targetFrame. Do not compete with it.
 
     lastTouchX = currentX;
     lastTouchY = currentY;
@@ -1454,7 +1360,7 @@
     let parallaxActive = false;
 
     function onMouseMove(e) {
-      if (window.innerWidth <= 768) return;
+      if (window.innerWidth <= COMPACT_BREAKPOINT) return;
       const rect = heroSection.getBoundingClientRect();
       if (e.clientY < rect.top - 80 || e.clientY > rect.bottom + 80) {
         isHovering = false;
@@ -1488,7 +1394,7 @@
     document.addEventListener('mouseleave', onMouseLeave);
 
     function renderParallax() {
-      if (window.innerWidth <= 768) {
+      if (window.innerWidth <= COMPACT_BREAKPOINT) {
         if (canvasEl) canvasEl.style.transform = '';
         if (haloEl) haloEl.style.transform = '';
         if (orbitEl) orbitEl.style.translate = '';
@@ -1499,29 +1405,22 @@
       currentTiltX += (targetX - currentTiltX) * 0.08;
       currentTiltY += (targetY - currentTiltY) * 0.08;
 
-      // Profile Canvas 3D Perspective Tilt
+      // Subtle, GPU-friendly parallax without exposing canvas borders
       if (canvasEl) {
-        const rotY = (currentTiltX * 4.5).toFixed(2);
-        const rotX = (-currentTiltY * 4.5).toFixed(2);
-        const shiftX = (currentTiltX * 8).toFixed(1);
-        const shiftY = (currentTiltY * 6).toFixed(1);
-        canvasEl.style.transform = `perspective(1000px) rotateY(${rotY}deg) rotateX(${rotX}deg) translate3d(${shiftX}px, ${shiftY}px, 0)`;
-        canvasEl.style.transformOrigin = '60% 50%';
+        const shiftX = (currentTiltX * 4).toFixed(1);
+        const shiftY = (currentTiltY * 3).toFixed(1);
+        canvasEl.style.transform = `scale(1.015) translate3d(${shiftX}px, ${shiftY}px, 0)`;
       }
 
-      // Halo Portal Ring Parallax Depth
       if (haloEl) {
-        const haloX = (currentTiltX * 14).toFixed(1);
-        const haloY = (currentTiltY * 11).toFixed(1);
-        const haloRotY = (currentTiltX * 6).toFixed(2);
-        const haloRotX = (-currentTiltY * 6).toFixed(2);
-        haloEl.style.transform = `translate(calc(-50% + ${haloX}px), calc(-50% + ${haloY}px)) perspective(800px) rotateY(${haloRotY}deg) rotateX(${haloRotX}deg)`;
+        const haloX = (currentTiltX * 7).toFixed(1);
+        const haloY = (currentTiltY * 6).toFixed(1);
+        haloEl.style.transform = `translate(calc(-50% + ${haloX}px), calc(-50% + ${haloY}px))`;
       }
 
-      // Orbit container subtle shift
       if (orbitEl) {
-        const orbitShiftX = (currentTiltX * 8).toFixed(1);
-        const orbitShiftY = (currentTiltY * 6).toFixed(1);
+        const orbitShiftX = (currentTiltX * 5).toFixed(1);
+        const orbitShiftY = (currentTiltY * 4).toFixed(1);
         orbitEl.style.translate = `${orbitShiftX}px ${orbitShiftY}px`;
       }
 
@@ -1671,6 +1570,8 @@
     initHeroParallax();
     initStatsCounter();
     dismissLoader(); // Instantly dismiss any blocking overlay so LCP paints under 1.5s
+    // Begin progressive keyframe warming shortly after first paint for lag-free scrolling
+    setTimeout(startDeferredFrameLoading, 350);
   });
 
   window.addEventListener('load', () => {
