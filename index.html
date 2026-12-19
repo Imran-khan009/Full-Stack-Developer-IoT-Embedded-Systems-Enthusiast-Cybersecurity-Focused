@@ -11,11 +11,19 @@
   <meta property="og:description"
     content="Imran Khan — Web developer, IoT &amp; embedded systems builder, designer, and IT instructor creating practical digital products and hands-on technology education.">
   <link rel="preload" as="image" href="frames/frame_0001.webp" fetchpriority="high">
+  <link rel="preload" as="style" href="style.min.css?v=perf4">
+  <link rel="stylesheet" href="style.min.css?v=perf4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=editorial3">
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  </noscript>
   <style id="mobile-hero-lock">
     @media (max-width: 1024px) {
       html,
@@ -581,8 +589,8 @@
           <!-- Right Visual Area: Glowing Halo Ring + Floating Glass Badges -->
           <div class="hero-right-visual">
             <img id="hero-lcp-poster" class="hero-poster-img" src="frames/frame_0001.webp"
-              alt="Imran Khan — IT &amp; Digital Solutions Professional" width="1280" height="720" fetchpriority="high"
-              decoding="async">
+              alt="Imran Khan — Web Developer &amp; IoT Builder" width="1280" height="720" fetchpriority="high"
+              decoding="sync">
             <canvas id="animation-canvas"></canvas>
 
             <!-- Cyber Glowing Halo Portal Ring -->
@@ -1120,8 +1128,8 @@
                   class="card-diagram-showcase-img" loading="lazy">
               </div>
               <div class="card-tab-pane card-pane-video" id="card-pane-video-smart-irrigation" style="display: none;">
-                <video class="card-showcase-video" controls preload="metadata" playsinline
-                  poster="assets/water-management-circuit.png">
+                <video class="card-showcase-video" controls preload="none" playsinline
+                  data-poster="assets/water-management-circuit.png">
                   <source src="assets/water-management-video.mp4" type="video/mp4">
                 </video>
               </div>
@@ -1171,8 +1179,8 @@
                   class="card-diagram-showcase-img" loading="lazy">
               </div>
               <div class="card-tab-pane card-pane-video" id="card-pane-video-blind-stick" style="display: none;">
-                <video class="card-showcase-video" controls preload="metadata" playsinline
-                  poster="assets/projects/blind-stick-photo.jpg">
+                <video class="card-showcase-video" controls preload="none" playsinline
+                  data-poster="assets/projects/blind-stick-photo.jpg">
                   <source src="assets/projects/blind-stick-video.mp4" type="video/mp4">
                 </video>
               </div>
@@ -1272,8 +1280,8 @@
                   class="card-diagram-showcase-img" loading="lazy">
               </div>
               <div class="card-tab-pane card-pane-video" id="card-pane-video-home-automation" style="display: none;">
-                <video class="card-showcase-video" controls preload="metadata" playsinline
-                  poster="assets/projects/home-automation-circuit.png">
+                <video class="card-showcase-video" controls preload="none" playsinline
+                  data-poster="assets/projects/home-automation-circuit.png">
                   <source src="assets/projects/home-automation-video.mp4" type="video/mp4">
                 </video>
               </div>
@@ -1374,8 +1382,8 @@
                   class="card-diagram-showcase-img" loading="lazy">
               </div>
               <div class="card-tab-pane card-pane-video" id="card-pane-video-radar-system" style="display: none;">
-                <video class="card-showcase-video" controls preload="metadata" playsinline
-                  poster="assets/circuit-diagram.png">
+                <video class="card-showcase-video" controls preload="none" playsinline
+                  data-poster="assets/circuit-diagram.png">
                   <source src="assets/radar-demo-video.mp4" type="video/mp4">
                 </video>
               </div>
@@ -1487,8 +1495,8 @@
               </div>
               <div class="card-tab-pane card-pane-video" id="card-pane-video-modular-arduino-esp32"
                 style="display: none;">
-                <video class="card-showcase-video" controls preload="metadata" playsinline
-                  poster="assets/projects/modular-labs-diagram.png">
+                <video class="card-showcase-video" controls preload="none" playsinline
+                  data-poster="assets/projects/modular-labs-diagram.png">
                   <source src="assets/projects/modular-labs-video.mp4" type="video/mp4">
                 </video>
               </div>
@@ -1831,8 +1839,8 @@
                   class="card-diagram-showcase-img" loading="lazy">
               </div>
               <div class="card-tab-pane card-pane-video" id="card-pane-video-video-editing" style="display: none;">
-                <video class="card-showcase-video" controls preload="metadata" playsinline
-                  poster="assets/projects/client-video-thumb.jpg">
+                <video class="card-showcase-video" controls preload="none" playsinline
+                  data-poster="assets/projects/client-video-thumb.jpg">
                   <source src="assets/projects/client-video.mp4" type="video/mp4">
                 </video>
               </div>
@@ -2165,8 +2173,8 @@
             </div>
             <div class="media-tab-pane" id="modal-pane-video" style="display: none;">
               <div class="media-video-wrap" id="modal-video-wrap">
-                <video class="media-showcase-video" id="modal-video-player" controls preload="metadata" playsinline
-                  poster="assets/water-management-circuit.png">
+                <video class="media-showcase-video" id="modal-video-player" controls preload="none" playsinline
+                  data-poster="assets/water-management-circuit.png">
                   <source src="assets/water-management-video.mp4" type="video/mp4">
                   Your browser does not support HTML5 video playback.
                 </video>
@@ -2259,7 +2267,7 @@
     </div>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="script.min.js?v=perf4" defer></script>
 </body>
 
 </html>

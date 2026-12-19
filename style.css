@@ -701,7 +701,6 @@ nav#nav-menu>a.active,
   align-items: center;
   gap: 8px;
   margin-bottom: 14px;
-  animation: heroEntranceSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
 }
 
 .tag-bullet {
@@ -745,7 +744,6 @@ nav#nav-menu>a.active,
   margin-bottom: 12px;
   text-transform: none;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
-  animation: heroEntranceSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
 }
 
 .title-highlight {
@@ -780,7 +778,6 @@ nav#nav-menu>a.active,
   font-weight: 600;
   letter-spacing: -0.02em;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
-  animation: heroEntranceSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
 }
 
 .hero-description {
@@ -791,7 +788,6 @@ nav#nav-menu>a.active,
   max-width: 400px;
   margin-bottom: 16px;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
-  animation: heroEntranceSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s backwards;
 }
 
 .hero-services-bar {
@@ -805,7 +801,6 @@ nav#nav-menu>a.active,
   color: rgba(255, 217, 176, 0.86);
   margin-bottom: 22px;
   letter-spacing: 0.01em;
-  animation: heroEntranceSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s backwards;
 }
 
 .hero-services-bar span {
@@ -822,7 +817,6 @@ nav#nav-menu>a.active,
   align-items: center;
   flex-wrap: nowrap;
   gap: 10px;
-  animation: heroEntranceSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.44s backwards;
 }
 
 .btn-primary {
@@ -1373,8 +1367,8 @@ nav#nav-menu>a.active,
 .stats-glass-bar {
   width: 100%;
   background: var(--bg-stats-bar);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   display: flex;
@@ -1386,8 +1380,6 @@ nav#nav-menu>a.active,
   margin-bottom: 12px;
   position: relative;
   z-index: 30;
-  animation: heroEntranceSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.68s backwards;
-  will-change: transform, opacity;
 }
 
 .stat-card {
