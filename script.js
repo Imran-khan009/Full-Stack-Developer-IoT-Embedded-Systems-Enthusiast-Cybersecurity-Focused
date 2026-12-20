@@ -2057,18 +2057,35 @@
       }
       if (submitBtn) submitBtn.disabled = true;
 
+      const activeService = document.querySelector('[data-contact-service].active')?.dataset?.contactService || 'Business App / POS';
+      const activeTimeline = document.querySelector('[data-contact-timeline].active')?.dataset?.contactTimeline || '2–4 Weeks';
+      const hiddenService = document.getElementById('contact-service-hidden');
+      const hiddenTimeline = document.getElementById('contact-timeline-hidden');
+      if (hiddenService) hiddenService.value = activeService;
+      if (hiddenTimeline) hiddenTimeline.value = activeTimeline;
+
       const formData = new FormData(contactForm);
-      const encoded = new URLSearchParams(formData).toString();
+      const payload = new URLSearchParams();
+      payload.set('form-name', 'contact');
+      payload.set('bot-field', (formData.get('bot-field') || '').toString());
+      payload.set('name', (formData.get('name') || '').toString().trim());
+      payload.set('email', (formData.get('email') || '').toString().trim());
+      payload.set('service', activeService);
+      payload.set('timeline', activeTimeline);
+      payload.set('project_focus', (formData.get('project_focus') || '').toString().trim());
+      payload.set('message', (formData.get('message') || '').toString().trim());
 
       try {
         const res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: encoded
+          body: payload.toString()
         });
 
         if (res.ok) {
           contactForm.reset();
+          if (hiddenService) hiddenService.value = activeService;
+          if (hiddenTimeline) hiddenTimeline.value = activeTimeline;
           const confirmMsg = "Brief received — I'll reply within 24 hours.";
           if (statusEl) statusEl.textContent = confirmMsg;
           showContactToast(confirmMsg);
@@ -2076,14 +2093,14 @@
           throw new Error(`HTTP ${res.status}`);
         }
       } catch {
-        const name = (formData.get('name') || '').toString().trim();
-        const email = (formData.get('email') || '').toString().trim();
-        const subjectText = (formData.get('subject') || `Portfolio inquiry from ${name}`).toString().trim();
-        const message = (formData.get('message') || '').toString().trim();
+        const name = payload.get('name') || '';
+        const email = payload.get('email') || '';
+        const focus = payload.get('project_focus') || `Portfolio inquiry (${activeService})`;
+        const message = payload.get('message') || '';
         if (statusEl) {
           statusEl.textContent = 'Opening your email app as fallback...';
         }
-        window.location.href = `mailto:s.engrimrantareen@gmail.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`)}`;
+        window.location.href = `mailto:s.engrimrantareen@gmail.com?subject=${encodeURIComponent(focus)}&body=${encodeURIComponent(`Service: ${activeService}\nTimeline: ${activeTimeline}\n\n${message}\n\nFrom: ${name}\nEmail: ${email}`)}`;
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
