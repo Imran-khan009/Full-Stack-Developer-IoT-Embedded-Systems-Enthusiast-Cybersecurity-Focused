@@ -64,8 +64,8 @@
     }
   </script>
   <link rel="preload" as="image" href="frames/frame_0001.webp" fetchpriority="high">
-  <link rel="preload" as="style" href="style.min.css?v=studio9">
-  <link rel="stylesheet" href="style.min.css?v=studio9">
+  <link rel="preload" as="style" href="style.min.css?v=studio10">
+  <link rel="stylesheet" href="style.min.css?v=studio10">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style"
@@ -1930,6 +1930,21 @@
                 <span class="contact-info-value">PKT (UTC+5)</span>
               </div>
             </div>
+
+            <div class="contact-call-cta-wrap">
+              <a href="https://cal.com/imran-khan-tareen-r2ofrh/15min" target="_blank" rel="noopener noreferrer"
+                class="btn-book-call" id="btn-book-call">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2.5"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Book a 15-min Call</span>
+                <span class="call-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </aside>
         </div>
 
@@ -2150,7 +2165,13 @@
     </div>
   </div>
 
-  <script src="script.min.js?v=studio9" defer></script>
+  <!-- Subtle Contact Form Confirmation Toast -->
+  <div class="contact-toast" id="contact-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span class="contact-toast-dot" aria-hidden="true"></span>
+    <span class="contact-toast-text" id="contact-toast-text">Brief received — I'll reply within 24 hours.</span>
+  </div>
+
+  <script src="script.min.js?v=studio10" defer></script>
 </body>
 
 </html>

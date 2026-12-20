@@ -2022,7 +2022,29 @@
     });
   });
 
-  // Netlify Form submission with clean inline status feedback
+  let contactToastTimer = null;
+  function showContactToast(message) {
+    const toast = document.getElementById('contact-toast');
+    const toastText = document.getElementById('contact-toast-text');
+    if (!toast) return;
+    if (toastText && message) toastText.textContent = message;
+    if (contactToastTimer) {
+      clearTimeout(contactToastTimer);
+      contactToastTimer = null;
+    }
+    toast.hidden = false;
+    void toast.offsetWidth;
+    toast.classList.add('is-visible');
+    contactToastTimer = window.setTimeout(() => {
+      toast.classList.remove('is-visible');
+      contactToastTimer = window.setTimeout(() => {
+        toast.hidden = true;
+        contactToastTimer = null;
+      }, 340);
+    }, 5200);
+  }
+
+  // Netlify Form submission with clean inline status + confirmation toast
   if (contactForm) {
     const statusEl = document.getElementById('contact-form-status');
     const submitBtn = document.getElementById('contact-submit-btn');
@@ -2047,7 +2069,9 @@
 
         if (res.ok) {
           contactForm.reset();
-          if (statusEl) statusEl.textContent = 'Message sent — I will reply within 24 hours.';
+          const confirmMsg = "Brief received — I'll reply within 24 hours.";
+          if (statusEl) statusEl.textContent = confirmMsg;
+          showContactToast(confirmMsg);
         } else {
           throw new Error(`HTTP ${res.status}`);
         }
