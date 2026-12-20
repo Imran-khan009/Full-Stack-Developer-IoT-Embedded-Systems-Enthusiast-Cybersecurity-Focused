@@ -1147,11 +1147,130 @@
     simSlot.appendChild(iframe);
   }
 
-  function openProjectDetail(projectId, trigger) {
+  // --- Interconnected Case Study Order, Shareable Deep-Link Slugs & Related Work ---
+  const FLAGSHIP_PROJECT_ORDER = [
+    'shakir-hotel',
+    'sabzi-hisab',
+    'gbhs-school-system',
+    'smart-irrigation',
+    'home-automation',
+    'rc-robot-car',
+    'custom-websites',
+    'ecommerce-projects',
+    'modular-arduino-esp32'
+  ];
+
+  const PROJECT_SHORT_TITLES = {
+    'shakir-hotel': 'Shakir Hotel POS',
+    'sabzi-hisab': 'Sabzi Hisab ERP',
+    'gbhs-school-system': 'GBHS School System',
+    'smart-irrigation': 'Smart Agriculture IoT',
+    'home-automation': 'Smart Home Automation',
+    'rc-robot-car': 'RF Robot Car',
+    'custom-websites': 'Noorbal Web Platform',
+    'ecommerce-projects': 'Bizora Storefront',
+    'modular-arduino-esp32': 'Modular IoT Labs'
+  };
+
+  const PROJECT_SLUGS = {
+    'shakir-hotel': 'shakir-hotel',
+    'sabzi-hisab': 'sabzi-hisab',
+    'gbhs-school-system': 'school-system',
+    'custom-websites': 'noorbal',
+    'ecommerce-projects': 'bizora',
+    'smart-irrigation': 'smart-irrigation',
+    'home-automation': 'home-automation',
+    'rc-robot-car': 'rc-robot-car',
+    'modular-arduino-esp32': 'modular-arduino-esp32'
+  };
+
+  const SLUG_TO_PROJECT_ID = {};
+  Object.keys(PROJECTS_DATA).forEach(id => {
+    SLUG_TO_PROJECT_ID[id.toLowerCase()] = id;
+    if (PROJECT_SLUGS[id]) {
+      SLUG_TO_PROJECT_ID[PROJECT_SLUGS[id].toLowerCase()] = id;
+    }
+  });
+
+  const RELATED_PROJECTS_MAP = {
+    'shakir-hotel': ['sabzi-hisab', 'gbhs-school-system'],
+    'sabzi-hisab': ['shakir-hotel', 'ecommerce-projects'],
+    'gbhs-school-system': ['shakir-hotel', 'modular-arduino-esp32'],
+    'smart-irrigation': ['home-automation', 'modular-arduino-esp32'],
+    'home-automation': ['smart-irrigation', 'rc-robot-car'],
+    'rc-robot-car': ['smart-irrigation', 'home-automation'],
+    'custom-websites': ['ecommerce-projects', 'shakir-hotel'],
+    'ecommerce-projects': ['custom-websites', 'sabzi-hisab'],
+    'modular-arduino-esp32': ['smart-irrigation', 'gbhs-school-system']
+  };
+
+  let activeProjectId = '';
+
+  function getProjectSlug(projectId) {
+    return PROJECT_SLUGS[projectId] || projectId;
+  }
+
+  function inferProjectInquiry(projectId, data) {
+    if (data.inquirySystem) {
+      return {
+        system: data.inquirySystem,
+        service: data.inquiryService || 'Business App / POS'
+      };
+    }
+    const cat = (data.category || '').toUpperCase();
+    let service = 'Business App / POS';
+    if (cat.includes('IOT') || cat.includes('ROBOTICS') || cat.includes('AUTOMATION') || cat.includes('EDUCATION')) {
+      service = 'IoT Prototype';
+    } else if (cat.includes('WEB') || cat.includes('E-COMMERCE')) {
+      service = 'Web Platform';
+    } else if (cat.includes('BRAND') || cat.includes('MARKETING') || cat.includes('DESIGN') || cat.includes('VIDEO')) {
+      service = 'Branding & Growth';
+    }
+    return {
+      system: `Similar to ${PROJECT_SHORT_TITLES[projectId] || data.title}`,
+      service
+    };
+  }
+
+  function getAdjacentProjects(projectId) {
+    const list = FLAGSHIP_PROJECT_ORDER.includes(projectId)
+      ? FLAGSHIP_PROJECT_ORDER
+      : Object.keys(PROJECTS_DATA);
+    const idx = list.indexOf(projectId);
+    if (idx === -1) return { prevId: list[0], nextId: list[1] || list[0] };
+    const prevId = list[(idx - 1 + list.length) % list.length];
+    const nextId = list[(idx + 1) % list.length];
+    return { prevId, nextId };
+  }
+
+  function getRelatedProjects(projectId) {
+    const mapped = RELATED_PROJECTS_MAP[projectId];
+    if (Array.isArray(mapped) && mapped.length >= 2) {
+      return mapped.filter(id => Boolean(PROJECTS_DATA[id]) && id !== projectId).slice(0, 2);
+    }
+    const { prevId, nextId } = getAdjacentProjects(projectId);
+    return [nextId, prevId].filter((id, idx, arr) => id !== projectId && arr.indexOf(id) === idx).slice(0, 2);
+  }
+
+  function syncModalHash(projectId) {
+    const targetHash = projectId ? `#work/${getProjectSlug(projectId)}` : (activeView && activeView.id ? `#${activeView.id}` : '');
+    if (window.location.hash !== targetHash) {
+      try {
+        window.history.replaceState(null, '', targetHash || window.location.pathname + window.location.search);
+      } catch {
+        if (targetHash) window.location.hash = targetHash;
+      }
+    }
+  }
+
+  function openProjectDetail(projectId, trigger, options = {}) {
     const data = PROJECTS_DATA[projectId];
     if (!data || !projectDetailModal) return;
 
-    activeProjectModalTrigger = trigger || document.activeElement;
+    activeProjectId = projectId;
+    if (!options.preserveTrigger) {
+      activeProjectModalTrigger = trigger || document.activeElement;
+    }
 
     // Populate Case Study Drawer fields
     const modalCategory = document.getElementById('modal-project-category');
@@ -1178,15 +1297,13 @@
     if (modalRoleDesc) modalRoleDesc.textContent = data.roleDescription;
     if (modalMediaFilename) modalMediaFilename.textContent = data.mediaFilename;
     if (modalMediaInfo) modalMediaInfo.textContent = data.mediaInfo;
+
     const modalBuildSimilarBtn = document.getElementById('modal-build-similar-btn');
     if (modalBuildSimilarBtn) {
-      if (data.inquirySystem) {
-        modalBuildSimilarBtn.style.display = 'inline-flex';
-        modalBuildSimilarBtn.dataset.prefillSystem = data.inquirySystem;
-        modalBuildSimilarBtn.dataset.prefillService = data.inquiryService || 'Business App / POS';
-      } else {
-        modalBuildSimilarBtn.style.display = 'none';
-      }
+      const inquiry = inferProjectInquiry(projectId, data);
+      modalBuildSimilarBtn.style.display = 'inline-flex';
+      modalBuildSimilarBtn.dataset.prefillSystem = inquiry.system;
+      modalBuildSimilarBtn.dataset.prefillService = inquiry.service;
     }
 
     if (modalGithubLink) {
@@ -1389,29 +1506,99 @@
       if (modalPanePlaceholder) modalPanePlaceholder.style.display = 'flex';
     }
 
+    // Populate Related Work (2 relevant sibling projects)
+    const modalRelatedGrid = document.getElementById('modal-related-grid');
+    if (modalRelatedGrid) {
+      modalRelatedGrid.innerHTML = '';
+      const relatedIds = getRelatedProjects(projectId);
+      relatedIds.forEach(relId => {
+        const rel = PROJECTS_DATA[relId];
+        if (!rel) return;
+        const cardBtn = document.createElement('button');
+        cardBtn.type = 'button';
+        cardBtn.className = 'modal-related-card';
+        cardBtn.dataset.relatedProject = relId;
+        cardBtn.innerHTML = `
+          <span class="modal-related-kicker">${rel.category}</span>
+          <span class="modal-related-title">${PROJECT_SHORT_TITLES[relId] || rel.title}</span>
+          <span class="modal-related-cta"><span>View Case Study</span><span class="cta-arrow" aria-hidden="true">→</span></span>
+        `;
+        cardBtn.addEventListener('click', () => {
+          openProjectDetail(relId, null, { preserveTrigger: true });
+        });
+        modalRelatedGrid.appendChild(cardBtn);
+      });
+    }
+
+    // Populate Previous / Next Case Study Footer Navigation
+    const { prevId, nextId } = getAdjacentProjects(projectId);
+    const navPrevBtn = document.getElementById('modal-nav-prev');
+    const navNextBtn = document.getElementById('modal-nav-next');
+    const navNextTitle = document.getElementById('modal-nav-next-title');
+    if (navPrevBtn) {
+      navPrevBtn.dataset.targetProject = prevId;
+      navPrevBtn.title = `Previous: ${PROJECT_SHORT_TITLES[prevId] || PROJECTS_DATA[prevId]?.title || ''}`;
+    }
+    if (navNextBtn) {
+      navNextBtn.dataset.targetProject = nextId;
+    }
+    if (navNextTitle) {
+      navNextTitle.textContent = PROJECT_SHORT_TITLES[nextId] || PROJECTS_DATA[nextId]?.title || 'Next';
+    }
+
     projectDetailModal.classList.add('active');
     projectDetailModal.setAttribute('aria-hidden', 'false');
-    if (projectModalClose) projectModalClose.focus();
+
+    // Scroll modal back to top when cycling between case studies
+    const modalPanel = projectDetailModal.querySelector('.case-study-panel');
+    if (modalPanel) modalPanel.scrollTop = 0;
+
+    if (!options.skipHash) {
+      syncModalHash(projectId);
+    }
+
+    if (projectModalClose && !options.skipFocus) projectModalClose.focus({ preventScroll: true });
   }
 
-  function closeProjectDetail() {
+  function closeProjectDetail(options = {}) {
     if (!projectDetailModal || !projectDetailModal.classList.contains('active')) return;
     const vid = projectDetailModal.querySelector('video');
     if (vid) vid.pause();
+    activeProjectId = '';
     activeSimulationUrl = '';
     activeSimulationTitle = '';
     resetSimulationPane();
     projectDetailModal.classList.remove('active');
     projectDetailModal.setAttribute('aria-hidden', 'true');
-    if (activeProjectModalTrigger && activeProjectModalTrigger.isConnected) {
+    if (!options.skipHash) {
+      syncModalHash('');
+    }
+    if (!options.skipFocus && activeProjectModalTrigger && activeProjectModalTrigger.isConnected) {
       activeProjectModalTrigger.focus({ preventScroll: true });
     }
     activeProjectModalTrigger = null;
   }
 
-  if (projectModalClose) projectModalClose.addEventListener('click', closeProjectDetail);
-  if (projectModalBackdrop) projectModalBackdrop.addEventListener('click', closeProjectDetail);
-  if (projectModalDismiss) projectModalDismiss.addEventListener('click', closeProjectDetail);
+  const modalNavPrevBtn = document.getElementById('modal-nav-prev');
+  const modalNavNextBtn = document.getElementById('modal-nav-next');
+  if (modalNavPrevBtn) {
+    modalNavPrevBtn.addEventListener('click', () => {
+      if (modalNavPrevBtn.dataset.targetProject) {
+        openProjectDetail(modalNavPrevBtn.dataset.targetProject, null, { preserveTrigger: true });
+      }
+    });
+  }
+  if (modalNavNextBtn) {
+    modalNavNextBtn.addEventListener('click', () => {
+      if (modalNavNextBtn.dataset.targetProject) {
+        openProjectDetail(modalNavNextBtn.dataset.targetProject, null, { preserveTrigger: true });
+      }
+    });
+  }
+
+  if (projectModalClose) projectModalClose.addEventListener('click', () => closeProjectDetail());
+  if (projectModalBackdrop) projectModalBackdrop.addEventListener('click', () => closeProjectDetail());
+  if (projectModalDismiss) projectModalDismiss.addEventListener('click', () => closeProjectDetail());
 
   // Wire capsule switcher tab toggling in Modal Section 05 card
   const modalCapsuleTabs = document.querySelectorAll('#modal-capsule-switcher .capsule-tab-btn');
@@ -1962,8 +2149,25 @@
     if (el) el.addEventListener('input', syncWhatsAppBriefUrl);
   });
 
+  let contactHighlightTimer = null;
+
+  function triggerContactHighlight() {
+    if (!contactForm) return;
+    if (contactHighlightTimer) {
+      clearTimeout(contactHighlightTimer);
+      contactHighlightTimer = null;
+    }
+    contactForm.classList.remove('is-highlighted');
+    void contactForm.offsetWidth;
+    contactForm.classList.add('is-highlighted');
+    contactHighlightTimer = window.setTimeout(() => {
+      contactForm.classList.remove('is-highlighted');
+      contactHighlightTimer = null;
+    }, 1050);
+  }
+
   function openContactWithPrefill(systemLabel, serviceLabel = 'Business App / POS') {
-    closeProjectDetail();
+    closeProjectDetail({ skipHash: true, skipFocus: true });
     selectContactServicePill(serviceLabel);
     if (contactSubjectInput && systemLabel) {
       contactSubjectInput.value = systemLabel;
@@ -1973,6 +2177,7 @@
     }
     syncWhatsAppBriefUrl();
     openView('contact');
+    triggerContactHighlight();
     if (contactNameInput) {
       setTimeout(() => contactNameInput.focus({ preventScroll: false }), 160);
     }
@@ -2001,7 +2206,7 @@
     });
   });
 
-  // --- "What Are You Building?" Interactive 4-Tab Switcher ---
+  // --- "What Are You Building?" Interactive 5-Tab Switcher ---
   const BUILDER_SCOPES = {
     restaurant: {
       title: 'Restaurant QR Ordering, Floor Map & POS System',
@@ -2014,7 +2219,10 @@
       ],
       platforms: ['Web', 'Local WiFi', 'Android APK'],
       timeline: '2–3 Weeks',
-      prefill: 'Restaurant QR Ordering & POS System'
+      prefill: 'Restaurant QR Ordering & POS System',
+      service: 'Business App / POS',
+      exampleProject: 'shakir-hotel',
+      exampleLabel: 'See Matching Example'
     },
     wholesale: {
       title: 'Wholesale Shop Ledger, Quick Billing & Cash App',
@@ -2027,7 +2235,10 @@
       ],
       platforms: ['Mobile Web', 'Offline-Ready', 'Android APK'],
       timeline: '1–2 Weeks',
-      prefill: 'Wholesale Shop Ledger & Billing App'
+      prefill: 'Wholesale Shop Ledger & Billing App',
+      service: 'Business App / POS',
+      exampleProject: 'sabzi-hisab',
+      exampleLabel: 'See Matching Example'
     },
     school: {
       title: 'School Student Record, Attendance & Staff Admin Portal',
@@ -2040,7 +2251,10 @@
       ],
       platforms: ['Web', 'Mobile Web', 'Cloud + Offline Sync'],
       timeline: '3–4 Weeks',
-      prefill: 'School Record & Attendance Management System'
+      prefill: 'School Record & Attendance Management System',
+      service: 'Business App / POS',
+      exampleProject: 'gbhs-school-system',
+      exampleLabel: 'See Matching Example'
     },
     gym: {
       title: 'Gym Membership, Monthly Fee & Attendance Manager',
@@ -2053,7 +2267,26 @@
       ],
       platforms: ['Web', 'Local WiFi', 'Android APK'],
       timeline: '1–2 Weeks',
-      prefill: 'Gym Membership & Fee Manager'
+      prefill: 'Gym Membership & Fee Manager',
+      service: 'Business App / POS',
+      exampleProject: '',
+      exampleLabel: 'See Matching Example'
+    },
+    website: {
+      title: 'Business Website, Landing Page & E-Commerce Storefront',
+      summary: 'Fast, mobile-first commercial websites and online storefronts built for clean brand positioning, strong SEO visibility, and direct WhatsApp or cart conversions.',
+      deliverables: [
+        'Custom responsive UI aligned with your brand identity & mobile buyers',
+        'Product catalog, category filters & 1-tap WhatsApp or checkout order flow',
+        'Technical SEO, Open Graph social preview cards & fast Core Web Vitals',
+        'Cloud/Netlify deployment, contact forms & clean content handover'
+      ],
+      platforms: ['Responsive Web', 'SEO & OG Ready', 'WhatsApp / Store'],
+      timeline: '1–2 Weeks',
+      prefill: 'Business Website / Online Storefront',
+      service: 'Web Platform',
+      exampleProject: 'custom-websites',
+      exampleLabel: 'See Matching Example'
     }
   };
 
@@ -2064,6 +2297,8 @@
   const builderPlatforms = document.getElementById('builder-platforms');
   const builderTimeline = document.getElementById('builder-timeline');
   const builderQuoteBtn = document.getElementById('builder-quote-btn');
+  const builderExampleBtn = document.getElementById('builder-example-btn');
+  const builderExampleLabel = document.getElementById('builder-example-label');
 
   function setBuilderTab(key) {
     const scope = BUILDER_SCOPES[key];
@@ -2086,13 +2321,64 @@
     if (builderTimeline) builderTimeline.textContent = scope.timeline;
     if (builderQuoteBtn) {
       builderQuoteBtn.dataset.prefillSystem = scope.prefill;
-      builderQuoteBtn.dataset.prefillService = 'Business App / POS';
+      builderQuoteBtn.dataset.prefillService = scope.service || 'Business App / POS';
+    }
+    if (builderExampleBtn) {
+      builderExampleBtn.dataset.exampleProject = scope.exampleProject || '';
+      builderExampleBtn.dataset.exampleDemoPrefill = scope.exampleProject ? '' : `${scope.prefill} (Live Demo Request)`;
+      if (builderExampleLabel) builderExampleLabel.textContent = scope.exampleLabel || 'See Matching Example';
     }
   }
 
   builderTabs.forEach(tab => {
     tab.addEventListener('click', () => setBuilderTab(tab.dataset.builderTab));
   });
+
+  if (builderExampleBtn) {
+    builderExampleBtn.addEventListener('click', () => {
+      const targetProj = builderExampleBtn.dataset.exampleProject || '';
+      if (targetProj && PROJECTS_DATA[targetProj]) {
+        const isSystem = ['shakir-hotel', 'sabzi-hisab', 'gbhs-school-system'].includes(targetProj);
+        setProjectFilter(isSystem ? 'systems' : 'all');
+        openView('work', builderExampleBtn);
+        openProjectDetail(targetProj, builderExampleBtn);
+      } else {
+        openContactWithPrefill(
+          builderExampleBtn.dataset.exampleDemoPrefill || 'Gym Membership & Fee Manager (Live Demo Request)',
+          'Business App / POS'
+        );
+      }
+    });
+  }
+
+  // --- Shareable Deep-Link URL Hash Router (#work/<slug> & Section Views) ---
+  function handleDeepLinkHash() {
+    const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+    if (!rawHash) return;
+
+    const workMatch = rawHash.match(/^work\/([a-z0-9-]+)$/i);
+    if (workMatch) {
+      const slug = workMatch[1].toLowerCase();
+      const projectId = SLUG_TO_PROJECT_ID[slug];
+      if (projectId && PROJECTS_DATA[projectId]) {
+        const isSystem = ['shakir-hotel', 'sabzi-hisab', 'gbhs-school-system'].includes(projectId);
+        setProjectFilter(isSystem ? 'systems' : 'all');
+        openView('work');
+        openProjectDetail(projectId, null, { skipHash: true });
+      }
+      return;
+    }
+
+    const sectionId = rawHash.toLowerCase();
+    if (['about', 'work', 'skills', 'experience', 'contact'].includes(sectionId)) {
+      if (projectDetailModal && projectDetailModal.classList.contains('active')) {
+        closeProjectDetail({ skipHash: true });
+      }
+      openView(sectionId);
+    }
+  }
+
+  window.addEventListener('hashchange', handleDeepLinkHash);
 
   // Mobile drawer
   if (menuToggle && mobileDrawer) {
@@ -2108,13 +2394,25 @@
     });
   }
 
-  // Keyboard accessibility
+  // Keyboard accessibility (Escape + Left/Right arrow navigation in Case Study Modal)
   window.addEventListener('keydown', (e) => {
+    const modalOpen = Boolean(projectDetailModal && projectDetailModal.classList.contains('active'));
+    const isTypingTarget = Boolean(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
+
     if (e.key === 'Escape') {
-      closeProjectDetail();
-      closeView();
+      if (modalOpen) {
+        closeProjectDetail();
+      } else {
+        closeView();
+      }
       if (mobileDrawer) mobileDrawer.classList.remove('open');
       if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+    } else if (modalOpen && !isTypingTarget && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      e.preventDefault();
+      if (activeProjectId) {
+        const { prevId, nextId } = getAdjacentProjects(activeProjectId);
+        openProjectDetail(e.key === 'ArrowRight' ? nextId : prevId, null, { preserveTrigger: true });
+      }
     } else if (e.key === 'Tab' && activeView) {
       const focusable = [...activeView.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
       if (!focusable.length) {
@@ -2141,6 +2439,7 @@
     setProjectFilter('systems'); // Default Work tab: Business Systems & Apps
     syncWhatsAppBriefUrl();
     dismissLoader(); // Instantly dismiss any blocking overlay so LCP paints under 1.5s
+    handleDeepLinkHash(); // Support direct shareable links like #work/shakir-hotel
   });
 
   window.addEventListener('load', () => {
