@@ -8973,3 +8973,285 @@ button.stat-card:focus-visible .stat-cue-arrow {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   Senior Dark-Amber Studio Aesthetic Refinement (Visual-Only Layer)
+   - 60-30-10 espresso surfaces (#080605 / #100C0A-#14100D) & 1px hairlines
+   - Subtle 2.5% fixed film-grain overlay & soft amber ::selection
+   - Clean dark bezel modal stage, 1px vertical meta dividers & 24px bento cards
+   - Zero #ECE7DF cream mats on circuit cards
+   - Generous vertical breathing room (96px+ desktop, 64px mobile) & #F5F2EE / #B5ADA5 type
+   ========================================================================== */
+
+::selection {
+  background: rgba(236, 109, 58, 0.28);
+  color: #F5F2EE;
+}
+
+::-moz-selection {
+  background: rgba(236, 109, 58, 0.28);
+  color: #F5F2EE;
+}
+
+/* Subtle 2.5% fixed film-grain noise overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* 1. Deep Espresso Surfaces & Crisp 1px Hairline Borders (60-30-10 Restraint) */
+html,
+body,
+.content-section.view-panel {
+  background-color: #080605;
+}
+
+.flagship-card,
+.system-flagship-card,
+.service-card,
+.experience-card,
+.builder-switcher-card,
+.process-strip,
+.skill-filter-bar,
+.demo-available-row,
+.contact-form,
+.contact-info-card,
+.about-summary,
+.about-entry,
+.institution-panel,
+.student-privacy-notice,
+.modal-related-card {
+  background: #110D0B !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+.flagship-card:hover,
+.system-flagship-card:hover,
+.service-card:hover,
+.experience-card:hover,
+.demo-available-row:hover,
+.modal-related-card:hover {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.builder-preview-aside,
+.archive-list-shell,
+.contact-info-card .contact-info-row {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.archive-demo-row {
+  background: #14100D;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.archive-demo-row:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Restrain heavy orange glows across secondary surfaces */
+.brand-mark {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+.brand-logo:hover .brand-mark {
+  border-color: rgba(236, 109, 58, 0.55);
+  box-shadow: none;
+}
+
+.project-filter.active,
+.experience-filter.active,
+.contact-pill.active,
+.builder-tab.active {
+  box-shadow: none !important;
+}
+
+.btn-primary,
+.builder-quote-btn,
+.contact-submit-btn,
+.cs-cta-primary:not(.cs-cta-secondary) {
+  background: #ec6d3a !important;
+  border: 1px solid rgba(255, 224, 200, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.builder-quote-btn:hover,
+.contact-submit-btn:hover,
+.cs-cta-primary:not(.cs-cta-secondary):hover {
+  background: #f27a49 !important;
+  border-color: rgba(255, 224, 200, 0.36) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+/* 2. Case Study Modal / Drawer Frame Refinement */
+.cs-editorial-panel {
+  background: #0B0807 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 32px 84px rgba(0, 0, 0, 0.82) !important;
+}
+
+.cs-modal-topbar {
+  background: rgba(11, 8, 7, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Clean Dark Bezel Preview Container (zero cropping, subtle inner hairline, generous padding) */
+.cs-hero-viewer {
+  background: #080605 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+  border-radius: 16px !important;
+  padding: 22px !important;
+}
+
+.cs-hero-viewer .media-showcase-img {
+  object-fit: contain !important;
+  border-radius: 10px;
+}
+
+/* Slim Single-Row Metadata Bar with crisp 1px Vertical Dividers */
+.cs-meta-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cs-meta-sep {
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  color: transparent;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cs-meta-key {
+  color: rgba(181, 173, 165, 0.68);
+}
+
+.cs-meta-val {
+  color: #F5F2EE;
+}
+
+/* Balanced 2-Column Bento Cards (24px padding, equal height, crisp hierarchy) */
+.cs-bento-grid {
+  align-items: stretch;
+  gap: 18px;
+}
+
+.cs-bento-card {
+  background: #120E0C !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  border-radius: 16px;
+  padding: 24px !important;
+  height: 100%;
+}
+
+.cs-bento-heading {
+  color: #F5F2EE;
+  font-size: 0.94rem;
+  letter-spacing: -0.01em;
+}
+
+.cs-built-list li,
+.cs-stack-note {
+  color: #B5ADA5;
+}
+
+.cs-stack-tags .component-chip {
+  background: #16110E;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #E2DCD6;
+}
+
+/* 3. Remove Cream Background (#ECE7DF) & 10px Padding on All Remaining Circuit Cards */
+.circuit-frame-dark,
+.flagship-media.circuit-frame-dark {
+  background: #0A0807 !important;
+}
+
+.circuit-frame-dark img,
+.flagship-media.circuit-frame-dark > img,
+.cs-hero-viewer .media-tab-pane.circuit-frame-dark .media-showcase-img {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 10px;
+  filter: brightness(0.94) contrast(1.04);
+}
+
+/* 4. Generous Vertical Breathing Room & Off-White (#F5F2EE) / Warm Muted Gray (#B5ADA5) Type */
+.content-section.view-panel {
+  padding-top: 116px !important;
+  padding-bottom: 104px !important;
+}
+
+.section-heading,
+.contact-intro {
+  margin-bottom: 36px;
+}
+
+.section-heading h2,
+.contact-intro h2,
+.archive-section-title,
+.flagship-title,
+.service-card h3,
+.experience-card h3,
+.about-entry h3,
+.builder-heading,
+.builder-preview-title,
+.process-copy h4,
+.demo-row-copy h4,
+.institution-panel h4,
+.cs-hero-title {
+  color: #F5F2EE !important;
+}
+
+.hero-description,
+.about-summary p,
+.flagship-desc,
+.service-description,
+.experience-card > p:not(.experience-organization),
+.builder-preview-summary,
+.builder-deliverables li,
+.process-strip-sub,
+.process-copy p,
+.demo-row-copy p,
+.archive-demo-desc,
+.contact-intro p,
+.institution-panel p,
+.cs-hero-subtitle {
+  color: #B5ADA5 !important;
+}
+
+@media (max-width: 768px) {
+  .content-section.view-panel {
+    padding-top: 84px !important;
+    padding-bottom: 64px !important;
+  }
+
+  .cs-hero-viewer {
+    padding: 14px !important;
+  }
+
+  .cs-bento-card {
+    padding: 20px !important;
+  }
+}
