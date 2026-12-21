@@ -7820,3 +7820,698 @@ button.tech-icon-pill:focus-visible {
     justify-content: center;
   }
 }
+
+/* Targeted fix: prevent horizontal clipping on Shakir Hotel QR menu overlay */
+[data-project-id="shakir-hotel"] .device-phone-overlay {
+  width: 46%;
+  max-width: 240px;
+  min-width: 148px;
+}
+
+[data-project-id="shakir-hotel"] .device-phone-overlay img {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: center;
+  background: #0A0807;
+}
+
+@media (max-width: 768px) {
+  [data-project-id="shakir-hotel"] .device-phone-overlay {
+    width: 48%;
+    max-width: 190px;
+    min-width: 124px;
+  }
+}
+
+/* ==========================================================================
+   Navigation & Motion Upgrade:
+   1. Sliding Nav Pill Indicator
+   2. 2px GPU Scroll Progress Line & Section Entrance / 70ms Child Staggers
+   3. Directional Horizontal Slides (Tabs & Case Study Modal)
+   4. GPU-Only Performance & Reduced Motion Accessibility
+   ========================================================================== */
+
+/* 2px Subtle Amber Top Scroll Progress Line (GPU transform: scaleX) */
+.scroll-progress-line {
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(236, 109, 58, 0.72), #ec6d3a 55%, #ffd5a8);
+  box-shadow: 0 0 8px rgba(236, 109, 58, 0.35);
+  z-index: 340;
+  will-change: transform;
+  transition: transform 90ms linear;
+}
+
+/* Shared Sliding Nav Pill Indicator + Bottom Amber Dot (text-clean navbar) */
+.nav-center {
+  position: relative;
+}
+
+.nav-pill-indicator {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: calc(100% - 10px);
+  width: 0;
+  border-radius: var(--radius-full);
+  background: rgba(236, 109, 58, 0.2);
+  border: 1px solid rgba(236, 109, 58, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 213, 168, 0.14);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, width, opacity;
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.nav-pill-indicator.is-visible {
+  opacity: 1;
+}
+
+.nav-pill-indicator.no-transition {
+  transition: none !important;
+}
+
+.nav-pill-dot {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-orange-bright);
+  transform: translate3d(-50%, 0, 0);
+  box-shadow: 0 0 6px rgba(255, 139, 53, 0.55);
+}
+
+nav#nav-menu > a.nav-link {
+  position: relative;
+  z-index: 1;
+}
+
+nav#nav-menu > a.nav-link.active {
+  color: #ffffff;
+  background: transparent;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+nav#nav-menu > a.nav-link.active:hover {
+  background: transparent;
+}
+
+/* Smooth Section Entrance (~450ms, translateY 24px -> 0) & 70ms Child Staggers */
+.content-section.view-panel {
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.content-section.view-panel.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes sectionContentEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sectionIconReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.content-section.view-panel.is-open .section-heading,
+.content-section.view-panel.is-open .contact-intro {
+  animation: sectionContentEnter 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.content-section.view-panel.is-open .project-filters,
+.content-section.view-panel.is-open .experience-filters,
+.content-section.view-panel.is-open .skill-filter-bar,
+.content-section.view-panel.is-open .builder-switcher-card {
+  animation: sectionContentEnter 450ms 60ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* JS-assigned 70ms stagger cadence for section child items */
+.motion-stagger-enter {
+  animation: sectionContentEnter 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger-index, 0) * 70ms);
+  will-change: transform, opacity;
+}
+
+/* Subtle scale/fade reveal ONLY for existing section icons (never top navbar) */
+.content-section.view-panel.is-open .social-mark,
+.content-section.view-panel.is-open .process-num,
+.content-section.view-panel.is-open .btn-book-call svg,
+.content-section.view-panel.is-open .contact-submit-btn svg,
+.content-section.view-panel.is-open .about-cv-link svg {
+  animation: sectionIconReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(90ms + var(--stagger-index, 0) * 50ms);
+}
+
+/* Directional Horizontal Slides (Tabs & Case Study Modal, ±36px, ~300ms) */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.slide-enter-right {
+  animation: slideInFromRight 300ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation-delay: calc(var(--slide-stagger, 0) * 35ms) !important;
+  will-change: transform, opacity;
+}
+
+.slide-enter-left {
+  animation: slideInFromLeft 300ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation-delay: calc(var(--slide-stagger, 0) * 35ms) !important;
+  will-change: transform, opacity;
+}
+
+.builder-switcher-card,
+.case-study-panel {
+  overflow-x: hidden;
+}
+
+.flagship-card[hidden],
+.archive-item[hidden],
+.archive-experiments-section[hidden] {
+  display: none !important;
+}
+
+/* Reduced Motion Accessibility Override */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-progress-line {
+    transition: none !important;
+  }
+
+  .nav-pill-indicator {
+    transition-duration: 0.01ms !important;
+  }
+
+  .content-section.view-panel {
+    transform: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .content-section.view-panel.is-open .section-heading,
+  .content-section.view-panel.is-open .contact-intro,
+  .content-section.view-panel.is-open .project-filters,
+  .content-section.view-panel.is-open .experience-filters,
+  .content-section.view-panel.is-open .skill-filter-bar,
+  .content-section.view-panel.is-open .builder-switcher-card,
+  .content-section.view-panel.is-open .project-showcase-card,
+  .content-section.view-panel.is-open .experience-card,
+  .content-section.view-panel.is-open .service-card,
+  .content-section.view-panel.is-open .about-entry,
+  .content-section.view-panel.is-open .institution-panel,
+  .content-section.view-panel.is-open .social-link,
+  .content-section.view-panel.is-open .social-mark,
+  .content-section.view-panel.is-open .process-num,
+  .content-section.view-panel.is-open .btn-book-call svg,
+  .content-section.view-panel.is-open .contact-submit-btn svg,
+  .content-section.view-panel.is-open .about-cv-link svg,
+  .motion-stagger-enter,
+  .slide-enter-right,
+  .slide-enter-left,
+  .mouse-scroll-wheel,
+  .amber-pulse-target {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ==========================================================================
+   4. Interactive Hero Stats, Core Stack Tooltips & Scroll Button
+   ========================================================================== */
+button.stat-card {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding-right: 26px;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+button.stat-card:hover,
+button.stat-card:focus-visible {
+  background: rgba(236, 109, 58, 0.1);
+  border-color: rgba(255, 213, 168, 0.22);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+  outline: none;
+}
+
+button.stat-card:focus-visible {
+  box-shadow: 0 0 0 2px rgba(236, 109, 58, 0.6), 0 6px 20px rgba(0, 0, 0, 0.34);
+}
+
+.stat-cue-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-orange-bright);
+  opacity: 0;
+  transform: translate3d(0, -65%, 0);
+  pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button.stat-card:hover .stat-cue-arrow,
+button.stat-card:focus-visible .stat-cue-arrow {
+  opacity: 0.9;
+  transform: translate3d(0, -42%, 0);
+}
+
+/* 1.2s Soft Amber Glow Pulse for Stat & Core Stack Jump Targets */
+@keyframes amberTargetPulse {
+  0% {
+    border-color: rgba(236, 109, 58, 0.75);
+    box-shadow: 0 0 0 1px rgba(236, 109, 58, 0.55), 0 0 26px rgba(236, 109, 58, 0.24);
+  }
+  55% {
+    border-color: rgba(255, 213, 168, 0.45);
+    box-shadow: 0 0 0 1px rgba(236, 109, 58, 0.3), 0 0 18px rgba(236, 109, 58, 0.14);
+  }
+  100% {
+    border-color: rgba(255, 245, 235, 0.08);
+    box-shadow: none;
+  }
+}
+
+.amber-pulse-target {
+  border-radius: 16px;
+  animation: amberTargetPulse 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.experience-grid.amber-pulse-target {
+  padding: 6px;
+  margin: -6px;
+  border: 1px solid rgba(236, 109, 58, 0.55);
+}
+
+/* Clickable "Scroll to explore" Button */
+.scroll-explore-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  padding: 5px 10px 5px 6px;
+  margin-left: -6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.scroll-explore-btn:hover,
+.scroll-explore-btn:focus-visible {
+  background: rgba(255, 245, 235, 0.05);
+  border-color: rgba(255, 213, 168, 0.2);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.scroll-explore-btn:hover .scroll-explore-text,
+.scroll-explore-btn:focus-visible .scroll-explore-text {
+  color: #ffffff;
+}
+
+.scroll-explore-btn:hover .scroll-mouse-icon,
+.scroll-explore-btn:focus-visible .scroll-mouse-icon {
+  border-color: rgba(255, 213, 168, 0.72);
+}
+
+/* Crisp Core Stack Hover / Focus Tooltips */
+.tech-icon-pill[data-tooltip] {
+  position: relative;
+}
+
+.tech-icon-pill[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translate3d(-50%, 6px, 0);
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: #14100d;
+  border: 1px solid rgba(255, 213, 168, 0.24);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.62);
+  color: #faf6f1;
+  font-family: var(--font-main);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 60;
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tech-icon-pill[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #14100d;
+  border-right: 1px solid rgba(255, 213, 168, 0.24);
+  border-bottom: 1px solid rgba(255, 213, 168, 0.24);
+  transform: translate3d(-50%, 4px, 0) rotate(45deg);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 59;
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Right-align rightmost tooltips so they never clip viewport edge */
+.tech-icons-row .tech-icon-pill:nth-last-child(1)[data-tooltip]::after,
+.tech-icons-row .tech-icon-pill:nth-last-child(2)[data-tooltip]::after {
+  left: auto;
+  right: 0;
+  transform: translate3d(0, 6px, 0);
+}
+
+.tech-icon-pill[data-tooltip]:hover::after,
+.tech-icon-pill[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.tech-icons-row .tech-icon-pill:nth-last-child(1)[data-tooltip]:hover::after,
+.tech-icons-row .tech-icon-pill:nth-last-child(1)[data-tooltip]:focus-visible::after,
+.tech-icons-row .tech-icon-pill:nth-last-child(2)[data-tooltip]:hover::after,
+.tech-icons-row .tech-icon-pill:nth-last-child(2)[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.tech-icon-pill[data-tooltip]:hover::before,
+.tech-icon-pill[data-tooltip]:focus-visible::before {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) rotate(45deg);
+}
+
+/* Archive Row Highlight when navigating from Python / Git Core Stack */
+.archive-item.archive-row-highlight {
+  background: rgba(236, 109, 58, 0.08);
+  border-color: rgba(236, 109, 58, 0.42);
+}
+
+/* ==========================================================================
+   5. Live Website Proof (NOORBAL + S • ENGR + Builder Proof Buttons)
+   ========================================================================== */
+.flagship-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.34);
+  color: #86efac;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.7);
+}
+
+.live-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(236, 109, 58, 0.14);
+  border: 1px solid rgba(236, 109, 58, 0.38);
+  color: #ffd5a8;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.flagship-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.flagship-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(236, 109, 58, 0.12);
+  border: 1px solid rgba(236, 109, 58, 0.38);
+  color: #ffd5a8;
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flagship-live-link:hover,
+.flagship-live-link:focus-visible {
+  background: rgba(236, 109, 58, 0.24);
+  border-color: rgba(255, 213, 168, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.media-btn-live {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: rgba(236, 109, 58, 0.16);
+  border: 1px solid rgba(236, 109, 58, 0.48);
+  color: #ffd5a8;
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-btn-live:hover,
+.media-btn-live:focus-visible {
+  background: rgba(236, 109, 58, 0.28);
+  border-color: rgba(255, 213, 168, 0.65);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* S • ENGR Live Demo Row inside Archive List */
+@media (min-width: 769px) {
+  .archive-list-head,
+  .archive-item {
+    grid-template-columns: 74px minmax(0, 1.8fr) minmax(130px, 0.85fr) minmax(154px, auto);
+  }
+}
+
+.archive-demo-row {
+  align-items: start;
+  background: rgba(236, 109, 58, 0.04);
+  border-color: rgba(236, 109, 58, 0.2);
+}
+
+.archive-demo-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.archive-demo-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.archive-demo-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(250, 246, 241, 0.66);
+}
+
+.archive-demo-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(236, 109, 58, 0.12);
+  border: 1px solid rgba(236, 109, 58, 0.36);
+  color: #ffd5a8 !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.archive-demo-cta:hover {
+  background: rgba(236, 109, 58, 0.24);
+  border-color: rgba(255, 213, 168, 0.58);
+  color: #ffffff !important;
+}
+
+/* "What Are You Building?" -> "Website / Store" Side-by-Side Live Proof Buttons */
+.builder-proof-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 245, 235, 0.08);
+}
+
+.builder-proof-links[hidden] {
+  display: none !important;
+}
+
+.builder-proof-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: #14100d;
+  border: 1px solid rgba(236, 109, 58, 0.34);
+  color: #ffd5a8;
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.builder-proof-btn:hover,
+.builder-proof-btn:focus-visible {
+  background: rgba(236, 109, 58, 0.16);
+  border-color: rgba(255, 213, 168, 0.58);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .tech-icon-pill[data-tooltip]::after,
+  .tech-icon-pill[data-tooltip]::before {
+    display: none;
+  }
+
+  .builder-proof-links {
+    flex-direction: column;
+  }
+
+  .builder-proof-btn {
+    justify-content: center;
+  }
+}

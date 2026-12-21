@@ -37,7 +37,10 @@
   const mobileDrawer = document.getElementById('mobile-drawer');
   const drawerClose = document.getElementById('drawer-close');
   const navLinks = document.querySelectorAll('.nav-link');
+  const navPillIndicator = document.getElementById('nav-pill-indicator');
   const mobileLinks = document.querySelectorAll('.mobile-link');
+  const prefersReducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const prefersReducedMotion = () => Boolean(prefersReducedMotionQuery && prefersReducedMotionQuery.matches);
   const tiltBadges = document.querySelectorAll('[data-tilt]');
   const experienceFilters = document.querySelectorAll('[data-experience-filter]');
   const experienceCards = document.querySelectorAll('[data-experience-category]');
@@ -470,26 +473,166 @@
 
     if (progressPercent !== lastPercentString) {
       lastPercentString = progressPercent;
-      if (progressLine) progressLine.style.width = progressPercent;
+      if (!activeView) {
+        setScrollProgress(progress);
+      }
       if (bottomScrubBar) bottomScrubBar.style.width = progressPercent;
     }
 
     updateOrbitAngle(frameIndex);
   }
 
-  function updateActiveNavLink(activeSection = null) {
+  let lastProgressScale = -1;
+  function setScrollProgress(fraction) {
+    if (!progressLine) return;
+    const clamped = Math.max(0, Math.min(1, Number.isFinite(fraction) ? fraction : 0));
+    if (Math.abs(clamped - lastProgressScale) < 0.0005) return;
+    lastProgressScale = clamped;
+    progressLine.style.transform = `scaleX(${clamped.toFixed(4)})`;
+  }
+
+  function positionNavPill(activeLink, options = {}) {
+    if (!navPillIndicator) return;
+    if (!activeLink || !activeLink.offsetWidth) {
+      navPillIndicator.classList.remove('is-visible');
+      return;
+    }
+
+    const x = activeLink.offsetLeft;
+    const w = activeLink.offsetWidth;
+    const wasVisible = navPillIndicator.classList.contains('is-visible');
+    const shouldSnap = Boolean(options.immediate || !wasVisible || prefersReducedMotion());
+
+    if (shouldSnap) {
+      navPillIndicator.classList.add('no-transition');
+      navPillIndicator.style.transform = `translate3d(${x}px, 0, 0)`;
+      navPillIndicator.style.width = `${w}px`;
+      void navPillIndicator.offsetWidth;
+      navPillIndicator.classList.remove('no-transition');
+      navPillIndicator.classList.add('is-visible');
+    } else {
+      navPillIndicator.style.transform = `translate3d(${x}px, 0, 0)`;
+      navPillIndicator.style.width = `${w}px`;
+      navPillIndicator.classList.add('is-visible');
+    }
+  }
+
+  function updateActiveNavLink(activeSection = null, options = {}) {
+    let activeDesktopLink = null;
     [...navLinks, ...mobileLinks].forEach(link => {
       const isTarget = link.getAttribute('data-section') === activeSection;
       link.classList.toggle('active', isTarget);
-      const dot = link.querySelector('.active-dot');
-      if (isTarget && !dot && link.classList.contains('nav-link')) {
-        const newDot = document.createElement('span');
-        newDot.className = 'active-dot';
-        link.appendChild(newDot);
-      } else if (!isTarget && dot) {
-        dot.remove();
+      if (isTarget && link.classList.contains('nav-link')) {
+        activeDesktopLink = link;
       }
+      const legacyDot = link.querySelector('.active-dot');
+      if (legacyDot) legacyDot.remove();
     });
+    positionNavPill(activeDesktopLink, options);
+  }
+
+  function triggerDirectionalSlide(targets, direction, options = {}) {
+    if (!direction || prefersReducedMotion()) return;
+    const list = (Array.isArray(targets) ? targets : [targets]).filter(el => el && el.isConnected);
+    if (!list.length) return;
+    const cls = (direction === 'left' || direction === 'prev') ? 'slide-enter-left' : 'slide-enter-right';
+
+    list.forEach(el => {
+      el.classList.remove('slide-enter-left', 'slide-enter-right', 'motion-stagger-enter');
+      el.style.removeProperty('--slide-stagger');
+    });
+    void list[0].offsetWidth;
+
+    list.forEach((el, idx) => {
+      if (options.stagger) {
+        el.style.setProperty('--slide-stagger', String(Math.min(idx, 6)));
+      }
+      el.classList.add(cls);
+      el.addEventListener('animationend', () => {
+        el.classList.remove('slide-enter-left', 'slide-enter-right');
+        el.style.removeProperty('--slide-stagger');
+      }, { once: true });
+    });
+  }
+
+  const SECTION_STAGGER_SELECTOR = [
+    '.about-summary',
+    '.about-entry',
+    '.cert-chip',
+    '.institution-panel',
+    '.flagship-card:not([hidden])',
+    '.gym-demo-note',
+    '.archive-item:not([hidden])',
+    '.service-card',
+    '.process-step',
+    '.experience-card:not([hidden])',
+    '.contact-form',
+    '.contact-info-card',
+    '.social-link'
+  ].join(', ');
+
+  function triggerSectionEntrance(panel) {
+    if (!panel || prefersReducedMotion()) return;
+    const items = [...panel.querySelectorAll(SECTION_STAGGER_SELECTOR)];
+    if (!items.length) return;
+
+    items.forEach(el => {
+      el.classList.remove('motion-stagger-enter', 'slide-enter-left', 'slide-enter-right');
+    });
+    void panel.offsetWidth;
+
+    items.forEach((el, idx) => {
+      el.style.setProperty('--stagger-index', String(Math.min(idx, 10)));
+      el.classList.add('motion-stagger-enter');
+      el.addEventListener('animationend', () => {
+        el.classList.remove('motion-stagger-enter');
+      }, { once: true });
+    });
+  }
+
+  function initSectionScrollAndObservers() {
+    // Sync 2px GPU progress line while scrolling inside any open section view
+    viewPanels.forEach(panel => {
+      let panelScrollTicking = false;
+      panel.addEventListener('scroll', () => {
+        if (panel !== activeView || panelScrollTicking) return;
+        panelScrollTicking = true;
+        requestAnimationFrame(() => {
+          const maxScroll = Math.max(1, panel.scrollHeight - panel.clientHeight);
+          setScrollProgress(panel.scrollTop / maxScroll);
+          panelScrollTicking = false;
+        });
+      }, { passive: true });
+    });
+
+    // IntersectionObserver sync for active section nav pill indicator
+    if ('IntersectionObserver' in window && viewPanels.length) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        let bestEntry = null;
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !entry.target.hidden) {
+            if (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio) {
+              bestEntry = entry;
+            }
+          }
+        });
+        if (bestEntry && bestEntry.target.id) {
+          const currentActive = document.querySelector('#nav-menu .nav-link.active')?.getAttribute('data-section');
+          if (currentActive !== bestEntry.target.id) {
+            updateActiveNavLink(bestEntry.target.id);
+          }
+        }
+      }, { threshold: [0.15, 0.4] });
+
+      viewPanels.forEach(panel => sectionObserver.observe(panel));
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        const currentActive = document.querySelector('#nav-menu .nav-link.active');
+        if (currentActive) positionNavPill(currentActive, { immediate: true });
+      });
+    }
   }
 
   // --- 3. Ultra-Smooth On-Demand RAF Animation & Scroll Scrubbing ---
@@ -641,6 +784,8 @@
 
   window.addEventListener('resize', () => {
     resizeCanvas();
+    const currentActive = document.querySelector('#nav-menu .nav-link.active');
+    if (currentActive) positionNavPill(currentActive, { immediate: true });
   }, { passive: true });
 
   // --- UI Views & Interactions ---
@@ -668,8 +813,38 @@
   const workSkillBannerText = document.getElementById('work-skill-banner-text');
   const workSkillClearBtn = document.getElementById('work-skill-clear');
 
+  const projectFilterOrder = [...projectFilters].map(btn => btn.dataset.projectFilter);
+  let activeProjectFilterIndex = 0;
+
+  function pulseTarget(targets, duration = 1250) {
+    if (prefersReducedMotion()) return;
+    const list = (Array.isArray(targets) ? targets : [targets]).filter(el => el && el.isConnected);
+    if (!list.length) return;
+    list.forEach(el => {
+      el.classList.remove('amber-pulse-target');
+    });
+    void list[0].offsetWidth;
+    list.forEach(el => {
+      el.classList.add('amber-pulse-target');
+      setTimeout(() => {
+        el.classList.remove('amber-pulse-target');
+      }, duration);
+    });
+  }
+
   function setProjectFilter(filter, options = {}) {
-    const { skillTag = '', skillLabel = '' } = options;
+    const { skillTag = '', skillLabel = '', animate = true, includeIds = [] } = options;
+    const extraIds = Array.isArray(includeIds) ? includeIds : [];
+    const nextIdx = projectFilterOrder.indexOf(filter);
+    const shouldSlide = Boolean(
+      animate &&
+      activeView &&
+      activeView.id === 'work' &&
+      nextIdx !== -1 &&
+      nextIdx !== activeProjectFilterIndex
+    );
+    const slideDir = nextIdx > activeProjectFilterIndex ? 'right' : 'left';
+    if (nextIdx !== -1) activeProjectFilterIndex = nextIdx;
 
     projectFilters.forEach(button => {
       const selected = button.dataset.projectFilter === filter;
@@ -679,11 +854,13 @@
 
     projectCards.forEach(card => {
       const categories = (card.dataset.projectCategory || '').trim().split(/\s+/);
-      const matchesCategory = filter === 'all' || categories.includes(filter);
+      const pid = card.dataset.projectId || '';
+      const matchesCategory = filter === 'all' || categories.includes(filter) || extraIds.includes(pid);
       card.hidden = !matchesCategory;
+      card.classList.remove('archive-row-highlight');
 
       const cardSkillTags = (card.dataset.skillTags || card.dataset.projectCategory || '').trim().split(/\s+/);
-      const isHighlighted = Boolean(skillLabel) && matchesCategory && (!skillTag || cardSkillTags.includes(skillTag));
+      const isHighlighted = Boolean(skillLabel) && matchesCategory && (!skillTag || cardSkillTags.includes(skillTag) || extraIds.includes(pid));
       card.classList.toggle('skill-highlight-match', isHighlighted);
     });
 
@@ -699,6 +876,15 @@
       } else {
         workSkillBanner.hidden = true;
       }
+    }
+
+    if (shouldSlide) {
+      const workSection = document.getElementById('work');
+      const visibleCards = workSection
+        ? [...workSection.querySelectorAll('.flagship-card:not([hidden]), .gym-demo-note:not([hidden])')]
+        : [];
+      if (archiveSection && !archiveSection.hidden) visibleCards.push(archiveSection);
+      triggerDirectionalSlide(visibleCards, slideDir, { stagger: true });
     }
   }
 
@@ -931,7 +1117,6 @@
       roleBadge: 'Lead Instructor',
       roleClass: 'role-badge-lab',
       status: '500+ Students Mentored',
-      darkFrame: true,
       objective: 'Built a practical vocational electronics curriculum for 500+ students across UNICEF and EU-supported programs covering PIR triggers, DHT11 climate sensing, I2C OLED readouts, and PWM control.',
       challenge: 'Translating embedded C++ and circuit theory into structured, low-cost breadboard labs that first-time learners can debug independently.',
       components: ['ESP32 DevKit', 'Arduino Uno & Nano', 'DHT11 Sensor', '0.96" I2C OLED Display', 'PIR Motion Sensor', 'Lab Worksheets'],
@@ -947,22 +1132,45 @@
     },
     'custom-websites': {
       title: 'Noorbal Web Platform & Business Presence',
-      category: '04 / WEB PLATFORM',
-      roleBadge: 'Personally Developed',
+      category: '04 / WEB PLATFORM · LIVE',
+      roleBadge: 'Live Production Site',
       roleClass: 'role-badge-personal',
-      status: 'Completed & Deployed',
-      objective: 'Designed and built a fast, responsive commercial website for Noorbal with clean navigation hierarchy, mobile-first layout, and dependable SEO metadata.',
-      challenge: 'Delivering crisp visual storytelling and fast mobile load times on regional 3G/4G connections without heavy third-party framework bloat.',
-      components: ['HTML5 Semantic Markup', 'Modern CSS3 Grid', 'Vanilla JavaScript (ES6+)', 'Mobile-First Layout', 'SEO & OpenGraph'],
-      roleDescription: 'Architected the responsive frontend layout, tuned asset loading and typography hierarchy, and shipped cross-browser tested production code.',
+      status: 'LIVE · noorbal.netlify.app',
+      liveUrl: 'https://noorbal.netlify.app/',
+      liveLabel: 'Live Site ↗',
+      objective: 'Live Balochi heritage e-commerce storefront featuring an 8-product catalog, Ready-Stock & Bespoke filters, category tabs, price sorting, interactive cart/wishlist UI, and frictionless WhatsApp ordering for COD & Bank Transfer.',
+      challenge: 'Delivering crisp heritage storytelling, instant client-side catalog filtering, and fast mobile load times on regional 3G/4G connections with zero framework bloat.',
+      components: ['8-Product Balochi Catalog', 'Ready-Stock & Bespoke Filters', 'Category Tabs & Price Sort', 'Cart & Wishlist UI', 'WhatsApp COD & Bank Order', 'HTML5 / CSS3 / ES6+ JS'],
+      roleDescription: 'Architected the storefront UI, catalog filter & sort state, cart/wishlist drawer, and WhatsApp order message generator, deployed live on Netlify.',
       mediaFilename: 'assets/projects/noorbal-hero.jpg',
-      mediaInfo: 'Noorbal responsive hero showcase and full-page landing layout.',
-      systemArchitecture: 'Semantic HTML5 + Modern CSS3 + Vanilla ES6+ JavaScript',
+      mediaInfo: 'Noorbal live heritage storefront hero and full-page catalog layout.',
+      systemArchitecture: 'Semantic HTML5 + Modern CSS3 + Vanilla ES6+ Catalog & WhatsApp Checkout',
       circuitDiagram: 'assets/projects/noorbal-hero.jpg',
-      diagramCaption: 'Noorbal Web Platform Hero Interface',
+      diagramCaption: 'Noorbal Balochi Heritage Storefront — Live Production Build',
       videoUrl: 'assets/projects/noorbal-landing.png',
-      videoCaption: 'Noorbal full-page responsive landing architecture',
+      videoCaption: 'Noorbal full-page responsive storefront architecture',
       githubUrl: 'https://github.com/Imran-khan009/NOORBAL-WEB'
+    },
+    'sengr-demo': {
+      title: 'S • ENGR — Agency & Portfolio Site',
+      category: 'LIVE WEBSITE DEMO · WEB PLATFORM',
+      roleBadge: 'Live Website Demo',
+      roleClass: 'role-badge-personal',
+      status: 'LIVE DEMO · sengr.netlify.app',
+      liveUrl: 'https://sengr.netlify.app/',
+      liveLabel: 'View Live Demo ↗',
+      hideGithubLink: true,
+      objective: 'Interactive multi-section personal brand site with a filterable skills ecosystem, review tabs, methodology timeline, FAQ accordion, and WhatsApp quote form.',
+      challenge: 'Designing a conversion-focused agency and personal brand showcase where clients can filter capabilities, inspect process steps, read client reviews, and send structured WhatsApp briefs in one fast static build.',
+      components: ['Filterable Skills Ecosystem', 'Interactive Review Tabs', 'Methodology Timeline', 'FAQ Accordion', 'WhatsApp Quote Form', 'Responsive HTML5 / CSS3 / JS'],
+      roleDescription: 'Designed and deployed the complete multi-section brand demo UI, interactive tab/accordion states, and pre-filled WhatsApp quote workflow.',
+      mediaFilename: 'assets/projects/noorbal-landing.png',
+      mediaInfo: 'Live interactive agency & personal brand website demo hosted on Netlify.',
+      systemArchitecture: 'Multi-Section Static Web App + Filterable UI Modules + WhatsApp Quote Flow',
+      circuitDiagram: 'assets/projects/noorbal-landing.png',
+      diagramCaption: 'S • ENGR — Agency & Portfolio Live Website Demo',
+      inquirySystem: 'Agency / Personal Brand Website (like S • ENGR)',
+      inquiryService: 'Web Platform'
     },
     'portfolio-website': {
       title: 'Interactive Motion Portfolio Platform',
@@ -1168,6 +1376,7 @@
     'home-automation': 'Smart Home Automation',
     'rc-robot-car': 'RF Robot Car',
     'custom-websites': 'Noorbal Web Platform',
+    'sengr-demo': 'S • ENGR Live Demo',
     'ecommerce-projects': 'Bizora Storefront',
     'modular-arduino-esp32': 'Modular IoT Labs'
   };
@@ -1177,6 +1386,7 @@
     'sabzi-hisab': 'sabzi-hisab',
     'gbhs-school-system': 'school-system',
     'custom-websites': 'noorbal',
+    'sengr-demo': 'sengr-demo',
     'ecommerce-projects': 'bizora',
     'smart-irrigation': 'smart-irrigation',
     'home-automation': 'home-automation',
@@ -1199,7 +1409,8 @@
     'smart-irrigation': ['home-automation', 'modular-arduino-esp32'],
     'home-automation': ['smart-irrigation', 'rc-robot-car'],
     'rc-robot-car': ['smart-irrigation', 'home-automation'],
-    'custom-websites': ['ecommerce-projects', 'shakir-hotel'],
+    'custom-websites': ['sengr-demo', 'ecommerce-projects'],
+    'sengr-demo': ['custom-websites', 'ecommerce-projects'],
     'ecommerce-projects': ['custom-websites', 'sabzi-hisab'],
     'modular-arduino-esp32': ['smart-irrigation', 'gbhs-school-system']
   };
@@ -1304,6 +1515,18 @@
       modalBuildSimilarBtn.style.display = 'inline-flex';
       modalBuildSimilarBtn.dataset.prefillSystem = inquiry.system;
       modalBuildSimilarBtn.dataset.prefillService = inquiry.service;
+    }
+
+    const modalLiveLink = document.getElementById('modal-live-link');
+    if (modalLiveLink) {
+      if (data.liveUrl) {
+        modalLiveLink.href = data.liveUrl;
+        modalLiveLink.style.display = 'inline-flex';
+        const liveLabel = modalLiveLink.querySelector('span');
+        if (liveLabel) liveLabel.textContent = data.liveLabel || 'Live Site ↗';
+      } else {
+        modalLiveLink.style.display = 'none';
+      }
     }
 
     if (modalGithubLink) {
@@ -1524,7 +1747,7 @@
           <span class="modal-related-cta"><span>View Case Study</span><span class="cta-arrow" aria-hidden="true">→</span></span>
         `;
         cardBtn.addEventListener('click', () => {
-          openProjectDetail(relId, null, { preserveTrigger: true });
+          openProjectDetail(relId, null, { preserveTrigger: true, direction: 'next' });
         });
         modalRelatedGrid.appendChild(cardBtn);
       });
@@ -1546,12 +1769,19 @@
       navNextTitle.textContent = PROJECT_SHORT_TITLES[nextId] || PROJECTS_DATA[nextId]?.title || 'Next';
     }
 
+    const wasAlreadyOpen = projectDetailModal.classList.contains('active');
     projectDetailModal.classList.add('active');
     projectDetailModal.setAttribute('aria-hidden', 'false');
 
     // Scroll modal back to top when cycling between case studies
     const modalPanel = projectDetailModal.querySelector('.case-study-panel');
     if (modalPanel) modalPanel.scrollTop = 0;
+
+    if (wasAlreadyOpen && options.direction) {
+      const modalHeaderBlock = projectDetailModal.querySelector('.modal-header > div');
+      const modalBodyBlock = projectDetailModal.querySelector('.project-detail-content');
+      triggerDirectionalSlide([modalHeaderBlock, modalBodyBlock], options.direction);
+    }
 
     if (!options.skipHash) {
       syncModalHash(projectId);
@@ -1584,14 +1814,14 @@
   if (modalNavPrevBtn) {
     modalNavPrevBtn.addEventListener('click', () => {
       if (modalNavPrevBtn.dataset.targetProject) {
-        openProjectDetail(modalNavPrevBtn.dataset.targetProject, null, { preserveTrigger: true });
+        openProjectDetail(modalNavPrevBtn.dataset.targetProject, null, { preserveTrigger: true, direction: 'prev' });
       }
     });
   }
   if (modalNavNextBtn) {
     modalNavNextBtn.addEventListener('click', () => {
       if (modalNavNextBtn.dataset.targetProject) {
-        openProjectDetail(modalNavNextBtn.dataset.targetProject, null, { preserveTrigger: true });
+        openProjectDetail(modalNavNextBtn.dataset.targetProject, null, { preserveTrigger: true, direction: 'next' });
       }
     });
   }
@@ -1759,9 +1989,10 @@
     if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
     if (archivePreviewBox) archivePreviewBox.classList.remove('is-visible');
 
-    // If same view is already open, scroll smoothly to top
+    // If same view is already open, smooth-scroll to top and replay subtle entrance
     if (activeView === panel) {
-      panel.scrollTo({ top: 0, behavior: 'smooth' });
+      panel.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      if (panel.scrollTop <= 8) triggerSectionEntrance(panel);
       return;
     }
 
@@ -1795,10 +2026,12 @@
     panel.setAttribute('aria-hidden', 'false');
     panel.setAttribute('tabindex', '-1');
     panel.scrollTop = 0;
+    setScrollProgress(0);
 
     updateActiveNavLink(viewId);
     void panel.offsetWidth;
     panel.classList.add('is-open');
+    triggerSectionEntrance(panel);
   }
 
   function closeView() {
@@ -1810,6 +2043,7 @@
     panel.classList.remove('is-open');
     panel.setAttribute('aria-hidden', 'true');
     updateActiveNavLink();
+    setScrollProgress(currentFrame / Math.max(1, TOTAL_FRAMES - 1));
 
     const finishClose = () => {
       if (finished) return;
@@ -1996,14 +2230,98 @@
     }
   }
 
-  // --- Stats Counter: keep instant final values on first paint for 100/100 Speed Index ---
+  // --- Stats Counter: Smooth one-time load count-up (respects reduced motion) ---
+  let hasAnimatedStats = false;
   function initStatsCounter() {
-    const statNumbers = document.querySelectorAll('.stat-number[data-counter-target]');
-    statNumbers.forEach(el => {
-      const target = el.getAttribute('data-counter-target') || '';
-      const suffix = el.getAttribute('data-counter-suffix') || '';
-      if (target) el.textContent = `${target}${suffix}`;
+    const statNumbers = [...document.querySelectorAll('.stat-number[data-counter-target]')];
+    if (!statNumbers.length) return;
+
+    if (hasAnimatedStats || prefersReducedMotion()) {
+      statNumbers.forEach(el => {
+        const target = el.getAttribute('data-counter-target') || '';
+        const suffix = el.getAttribute('data-counter-suffix') || '';
+        if (target) el.textContent = `${target}${suffix}`;
+      });
+      hasAnimatedStats = true;
+      return;
+    }
+
+    hasAnimatedStats = true;
+    const duration = 850;
+    const startTime = performance.now();
+    const entries = statNumbers.map(el => ({
+      el,
+      target: parseInt(el.getAttribute('data-counter-target') || '0', 10) || 0,
+      suffix: el.getAttribute('data-counter-suffix') || ''
+    }));
+
+    function tick(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      entries.forEach(({ el, target, suffix }) => {
+        const current = Math.max(progress >= 1 ? target : 1, Math.round(target * eased));
+        el.textContent = `${current}${suffix}`;
+      });
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // --- Interactive Hero Stats Cards & "Scroll to explore" Button ---
+  function initHeroInteractiveControls() {
+    const scrollBehavior = () => (prefersReducedMotion() ? 'auto' : 'smooth');
+
+    document.querySelectorAll('.stat-card[data-stat-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.statAction;
+        if (action === 'experience') {
+          setExperienceFilter('all');
+          openView('experience', btn);
+          const expPanel = document.getElementById('experience');
+          const expGrid = expPanel?.querySelector('.experience-grid');
+          if (expPanel && expGrid) {
+            setTimeout(() => {
+              const targetTop = Math.max(0, expGrid.offsetTop - 120);
+              expPanel.scrollTo({ top: targetTop, behavior: scrollBehavior() });
+              pulseTarget(expGrid, 1200);
+            }, 140);
+          }
+        } else if (action === 'teaching') {
+          setExperienceFilter('all');
+          openView('experience', btn);
+          const expPanel = document.getElementById('experience');
+          const teachingCards = expPanel ? [...expPanel.querySelectorAll('.experience-card[data-experience-category="technical"]')] : [];
+          if (expPanel && teachingCards.length) {
+            setTimeout(() => {
+              const targetTop = Math.max(0, teachingCards[0].offsetTop - 120);
+              expPanel.scrollTo({ top: targetTop, behavior: scrollBehavior() });
+              pulseTarget(teachingCards, 1200);
+            }, 140);
+          }
+        } else if (action === 'work') {
+          openView('work', btn);
+        } else if (action === 'process') {
+          openView('skills', btn);
+          const skillsPanel = document.getElementById('skills');
+          const howIWork = document.getElementById('how-i-work');
+          if (skillsPanel && howIWork) {
+            setTimeout(() => {
+              const targetTop = Math.max(0, howIWork.offsetTop - 110);
+              skillsPanel.scrollTo({ top: targetTop, behavior: scrollBehavior() });
+              pulseTarget(howIWork, 1200);
+            }, 160);
+          }
+        }
+      });
     });
+
+    const scrollExploreBtn = document.getElementById('scroll-explore-btn');
+    if (scrollExploreBtn) {
+      scrollExploreBtn.addEventListener('click', () => {
+        openView('about', scrollExploreBtn);
+      });
+    }
   }
 
   viewTriggers.forEach(trigger => {
@@ -2239,9 +2557,61 @@
   // --- Interactive Core Skill Pills (Services & Hero Core Stack -> Filter/Highlight #work) ---
   document.querySelectorAll('[data-skill-filter]').forEach(pill => {
     pill.addEventListener('click', () => {
+      const stackMode = pill.dataset.stackMode || '';
+      const stackTech = pill.dataset.stackTech || '';
       const filter = pill.dataset.skillFilter || 'all';
       const skillTag = pill.dataset.skillTag || '';
       const skillLabel = pill.dataset.skillLabel || pill.textContent.trim();
+      const scrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
+
+      if (stackMode === 'systems-web') {
+        setProjectFilter('systems', {
+          skillLabel,
+          includeIds: ['custom-websites']
+        });
+        openView('work', pill);
+        const workPanel = document.getElementById('work');
+        const highlighted = workPanel ? [...workPanel.querySelectorAll('.flagship-card:not([hidden])')] : [];
+        setTimeout(() => pulseTarget(highlighted, 1200), 180);
+        return;
+      }
+
+      if (stackMode === 'iot') {
+        setProjectFilter('iot', { skillLabel });
+        openView('work', pill);
+        const workPanel = document.getElementById('work');
+        const highlighted = workPanel ? [...workPanel.querySelectorAll('.flagship-card:not([hidden])')] : [];
+        setTimeout(() => pulseTarget(highlighted, 1200), 180);
+        return;
+      }
+
+      if (stackMode === 'archive') {
+        setProjectFilter('all', { skillLabel });
+        openView('work', pill);
+        const workPanel = document.getElementById('work');
+        const archiveEl = workPanel?.querySelector('.archive-experiments-section');
+        if (workPanel && archiveEl) {
+          setTimeout(() => {
+            const targetTop = Math.max(0, archiveEl.offsetTop - 108);
+            workPanel.scrollTo({ top: targetTop, behavior: scrollBehavior });
+            const allRows = [...archiveEl.querySelectorAll('.archive-item:not([hidden])')];
+            const matchingRows = stackTech === 'python'
+              ? allRows.filter(row => {
+                  const id = row.dataset.projectId || '';
+                  return ['blind-stick', 'flame-gas-detector', 'radar-system', 'obstacle-car', 'portfolio-website'].includes(id);
+                })
+              : allRows.filter(row => Boolean(row.querySelector('a[href*="github.com"], a[href*="netlify.app"]')));
+            const rowsToHighlight = matchingRows.length ? matchingRows : allRows;
+            rowsToHighlight.forEach(row => row.classList.add('archive-row-highlight'));
+            pulseTarget(rowsToHighlight, 1200);
+            setTimeout(() => {
+              rowsToHighlight.forEach(row => row.classList.remove('archive-row-highlight'));
+            }, 2200);
+          }, 180);
+        }
+        return;
+      }
+
       setProjectFilter(filter, { skillTag, skillLabel });
       openView('work', pill);
     });
@@ -2327,23 +2697,36 @@
       prefill: 'Business Website / Online Storefront',
       service: 'Web Platform',
       exampleProject: 'custom-websites',
-      exampleLabel: 'See Matching Example'
+      exampleLabel: 'See Matching Example',
+      proofLinks: [
+        { label: 'Live Example: NOORBAL Storefront ↗', href: 'https://noorbal.netlify.app/' },
+        { label: 'Live Demo: Portfolio / Agency UI ↗', href: 'https://sengr.netlify.app/' }
+      ]
     }
   };
 
   const builderTabs = document.querySelectorAll('[data-builder-tab]');
+  const builderPreviewBody = document.getElementById('builder-preview-body');
   const builderTitle = document.getElementById('builder-preview-title');
   const builderSummary = document.getElementById('builder-preview-summary');
   const builderDeliverables = document.getElementById('builder-deliverables');
+  const builderProofLinks = document.getElementById('builder-proof-links');
   const builderPlatforms = document.getElementById('builder-platforms');
   const builderTimeline = document.getElementById('builder-timeline');
   const builderQuoteBtn = document.getElementById('builder-quote-btn');
   const builderExampleBtn = document.getElementById('builder-example-btn');
   const builderExampleLabel = document.getElementById('builder-example-label');
+  const builderTabOrder = [...builderTabs].map(tab => tab.dataset.builderTab);
+  let activeBuilderTabIndex = 0;
 
   function setBuilderTab(key) {
     const scope = BUILDER_SCOPES[key];
     if (!scope) return;
+
+    const nextIdx = builderTabOrder.indexOf(key);
+    const shouldSlide = nextIdx !== -1 && nextIdx !== activeBuilderTabIndex;
+    const slideDir = nextIdx > activeBuilderTabIndex ? 'right' : 'left';
+    if (nextIdx !== -1) activeBuilderTabIndex = nextIdx;
 
     builderTabs.forEach(tab => {
       const active = tab.dataset.builderTab === key;
@@ -2355,6 +2738,17 @@
     if (builderSummary) builderSummary.textContent = scope.summary;
     if (builderDeliverables) {
       builderDeliverables.innerHTML = scope.deliverables.map(item => `<li>${item}</li>`).join('');
+    }
+    if (builderProofLinks) {
+      if (Array.isArray(scope.proofLinks) && scope.proofLinks.length) {
+        builderProofLinks.innerHTML = scope.proofLinks.map(link =>
+          `<a href="${link.href}" target="_blank" rel="noopener noreferrer" class="builder-proof-btn">${link.label}</a>`
+        ).join('');
+        builderProofLinks.hidden = false;
+      } else {
+        builderProofLinks.innerHTML = '';
+        builderProofLinks.hidden = true;
+      }
     }
     if (builderPlatforms) {
       builderPlatforms.innerHTML = scope.platforms.map(p => `<span>${p}</span>`).join('');
@@ -2368,6 +2762,10 @@
       builderExampleBtn.dataset.exampleProject = scope.exampleProject || '';
       builderExampleBtn.dataset.exampleDemoPrefill = scope.exampleProject ? '' : `${scope.prefill} (Live Demo Request)`;
       if (builderExampleLabel) builderExampleLabel.textContent = scope.exampleLabel || 'See Matching Example';
+    }
+
+    if (shouldSlide && builderPreviewBody) {
+      triggerDirectionalSlide(builderPreviewBody, slideDir);
     }
   }
 
@@ -2452,7 +2850,8 @@
       e.preventDefault();
       if (activeProjectId) {
         const { prevId, nextId } = getAdjacentProjects(activeProjectId);
-        openProjectDetail(e.key === 'ArrowRight' ? nextId : prevId, null, { preserveTrigger: true });
+        const dir = e.key === 'ArrowRight' ? 'next' : 'prev';
+        openProjectDetail(dir === 'next' ? nextId : prevId, null, { preserveTrigger: true, direction: dir });
       }
     } else if (e.key === 'Tab' && activeView) {
       const focusable = [...activeView.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
@@ -2477,7 +2876,9 @@
     initTiltEffects();
     initHeroParallax();
     initStatsCounter();
-    setProjectFilter('systems'); // Default Work tab: Business Systems & Apps
+    initHeroInteractiveControls();
+    setProjectFilter('systems', { animate: false }); // Default Work tab: Business Systems & Apps
+    initSectionScrollAndObservers();
     syncWhatsAppBriefUrl();
     dismissLoader(); // Instantly dismiss any blocking overlay so LCP paints under 1.5s
     handleDeepLinkHash(); // Support direct shareable links like #work/shakir-hotel
