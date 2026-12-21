@@ -899,20 +899,26 @@
   // --- Detailed Project Specifications Data Repository ---
   const PROJECTS_DATA = {
     'shakir-hotel': {
-      title: 'Shakir Hotel — Smart Baithak QR Ordering & Restaurant OS',
-      category: '01 / HOSPITALITY & POS · LOCAL WIFI & WEB',
-      roleBadge: 'Part of 3 Restaurant Deployments · Web & APK',
-      roleClass: 'role-badge-personal',
-      status: 'Production Deployment',
-      objective: 'Real-time 4-role restaurant operations system built for a 50-baithak dining hall running over local WiFi with zero app download required for guests.',
-      challenge: 'Synchronizing live baithak occupancy, bilingual English/Urdu customer QR orders, 1-tap service calls (Pani, Safai, Cutlery, Waiter), Kitchen Display (KDS), Waiter phone alerts, and Cash/EasyPaisa/JazzCash counter billing over a local WiFi router with sub-second reliability.',
-      components: ['Local WiFi LAN Server', '50-Baithak Floor Map (A/B/C)', 'Bilingual EN/Urdu QR Menu', '1-Tap Service Calls', 'Dark-Mode KDS', 'Mobile Waiter App', '50 Printable QR Cards', 'Cash / EasyPaisa / JazzCash POS'],
-      roleDescription: 'Architected and deployed the 4-role web & APK platform (Hub Launcher, Admin Counter, Kitchen KDS, Waiter App, and Guest QR Menu), printable QR cards, and daily PKR billing reports as part of 3 restaurant rollouts.',
+      title: 'Shakir Hotel — Smart Baithak OS',
+      subtitle: 'QR menu ordering and POS workflow for local restaurant tables and staff.',
+      category: 'Hospitality & POS · Local WiFi',
+      status: 'DEPLOYED',
+      statusKind: 'deployed',
+      metaRole: 'Solo Developer',
+      metaType: 'Local WiFi POS & Web App',
+      metaStack: 'Local WiFi · Web · Android APK',
+      whatWasBuilt: [
+        '50-baithak floor map grouped by sections (A, B, C) so counter staff see live table status at a glance.',
+        'English and Urdu QR menu that opens in any guest phone browser with zero app install.',
+        'One-tap table service calls (Pani, Safai, Cutlery, Waiter) plus dedicated Kitchen Display (KDS) and Waiter phone screens.',
+        'Printable QR table cards and fast counter billing for Cash, EasyPaisa, and JazzCash.'
+      ],
+      components: ['Local WiFi LAN Server', '50-Baithak Floor Map', 'EN / Urdu QR Menu', '1-Tap Service Calls', 'Dark-Mode KDS', 'Mobile Waiter App', 'Printable QR Cards', 'Cash / EasyPaisa / JazzCash'],
+      stackNote: 'Built to run directly over the restaurant’s local WiFi router so orders keep flowing even when mobile internet drops, and staff can learn the counter screen in minutes.',
       mediaFilename: 'assets/projects/systems/shakir-floor-map.png',
-      mediaInfo: 'Live 50-Baithak Floor Map, Customer QR Menu, and 4-role Hub Launcher.',
-      systemArchitecture: 'Local WiFi Server + Real-Time 4-Role Web & APK OS + Printable QR Cards + PKR Billing',
+      mediaInfo: '50-Baithak Floor Map, Customer QR Menu, and 4-role Hub Launcher.',
       circuitDiagram: 'assets/projects/systems/shakir-floor-map.png',
-      diagramCaption: 'Shakir Hotel — Live 50-Baithak Section Floor Map & Counter Dashboard',
+      diagramCaption: 'Shakir Hotel — 50-Baithak Floor Map & Counter Screen',
       gallery: [
         { src: 'assets/projects/systems/shakir-floor-map.png', label: '50-Baithak Floor Map' },
         { src: 'assets/projects/systems/shakir-qr-menu.png', label: 'Customer QR Menu' },
@@ -923,20 +929,26 @@
       hideGithubLink: true
     },
     'sabzi-hisab': {
-      title: 'Sabzi Hisab — Wholesale Produce Ledger, Billing & Cash App',
-      category: '02 / RETAIL & WHOLESALE ERP · MOBILE WEB & BILINGUAL',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'Production Business App',
-      objective: 'Mobile-first accounting and daily billing app replacing fragile paper registers for wholesale vegetable merchants with fast counter entry and clear party balances.',
-      challenge: 'Designing one-handed speed for busy mandi hours — parsing shorthand quick-text (e.g., "10 kg tamatar 120"), switching wholesale units (kg, crate, bori, gaddi), reconciling daily Subah Cash + Wasooli − Invest, and generating shareable PDF statements with an instant Urdu/English toggle.',
-      components: ['Shorthand Quick-Text Entry', 'Wholesale Units (kg/crate/bori/gaddi)', 'Hotel/Loan vs Naqd Gahak Billing', 'Party-Wise Udhaar & Wasooli PDF', 'Kiraya / Mazdoori / Packing Expenses', 'Daily Cash Reconciliation', 'PDF & Excel Exports', 'Backup/Restore + Urdu/EN Toggle'],
-      roleDescription: 'Built the mobile-first bilingual web/APK app end-to-end including shorthand parser, party-wise credit ledger, PDF/Excel statement exporter, expense tracker, and local Backup/Restore.',
+      title: 'Sabzi Hisab — Wholesale Produce Ledger',
+      subtitle: 'Daily ledger and credit tracking app for wholesale vegetable merchants.',
+      category: 'Wholesale Ledger · Mobile Web & APK',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Solo Developer',
+      metaType: 'Mobile Billing & Ledger App',
+      metaStack: 'Mobile Web · Android APK · Urdu/EN',
+      whatWasBuilt: [
+        'Quick shorthand bill entry (e.g. "10 kg tamatar 120") with wholesale units like kg, crate, bori, and gaddi.',
+        'Separate Hotel/Loan and Naqd Gahak billing plus party-wise Udhaar and Wasooli balances.',
+        'Daily expense log (Kiraya, Mazdoori, Packing) and automatic end-of-day cash tally.',
+        'Shareable PDF party statements, Excel export, local backup/restore, and one-tap Urdu/English switch.'
+      ],
+      components: ['Quick-Text Entry', 'kg / Crate / Bori / Gaddi', 'Hotel/Loan vs Naqd Billing', 'Udhaar & Wasooli Ledger', 'Expense Tracking', 'Daily Cash Tally', 'PDF & Excel Export', 'Urdu / English Toggle'],
+      stackNote: 'Designed for one-handed phone use during busy early-morning mandi hours—replacing paper notebooks without slowing the counter down.',
       mediaFilename: 'assets/projects/systems/sabzi-dashboard.png',
       mediaInfo: 'Daily Dashboard, New Wholesale Bill, and Party-Wise Loan/Udhaar Ledger.',
-      systemArchitecture: 'Mobile-First Web / APK + Bilingual Urdu/English Engine + PDF/Excel & JSON Backup',
       circuitDiagram: 'assets/projects/systems/sabzi-dashboard.png',
-      diagramCaption: 'Sabzi Hisab — Daily Sales, Cash Reconciliation & Quick-Text Dashboard',
+      diagramCaption: 'Sabzi Hisab — Daily Cash, Sales & Quick-Text Dashboard',
       gallery: [
         { src: 'assets/projects/systems/sabzi-dashboard.png', label: 'Daily Dashboard' },
         { src: 'assets/projects/systems/sabzi-new-bill.png', label: 'New Wholesale Bill' },
@@ -947,20 +959,26 @@
       hideGithubLink: true
     },
     'gbhs-school-system': {
-      title: 'GBHS Jam Yousuf Colony — School Record & Attendance Management System',
-      category: '03 / EDTECH & ADMIN SAAS · WEB & MOBILE',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'Active School Platform',
-      objective: 'Responsive school administration platform digitizing Classes 1–10 student directories, daily attendance registers, and guardian absentee follow-up workflows for GBHS Jam Yousuf Colony.',
-      challenge: 'Keeping attendance and student updates reliable during intermittent school internet via offline persistence and a conflict-safe Sync Center, while enforcing role-based staff permissions with Supabase Auth.',
-      components: ['Classes 1–10 Master Directory', '1-Tap P/A/L/T Attendance', 'Historical Backfill & Excel Import', 'Absentee Guardian Follow-up', 'Headmaster Referrals', 'Offline Persistence & Sync Center', 'Supabase Auth & Staff RBAC', 'Full Light & Dark Modes'],
-      roleDescription: 'Engineered the responsive desktop & mobile console, bulk Excel importer/exporter, absentee outreach tracker, Supabase authentication, granular Staff Access Control, and adaptive Light/Dark UI.',
+      title: 'GBHS Jam Yousuf Colony — School System',
+      subtitle: 'School management system for student records, fees, and daily admin.',
+      category: 'School Admin · Web & Mobile',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Solo Developer',
+      metaType: 'School Admin Web App',
+      metaStack: 'Web · Mobile · Supabase · Offline Sync',
+      whatWasBuilt: [
+        'Central student directory for Classes 1–10 with Excel bulk import and export to cut down manual paperwork.',
+        'One-tap daily attendance (P/A/L/T) with backfill for missed days and quick class summaries.',
+        'Absentee guardian follow-up log and headmaster referral tracking on both desktop and mobile.',
+        'Role-based staff login (Supabase Auth), offline storage with Sync Center, and Light/Dark modes.'
+      ],
+      components: ['Classes 1–10 Directory', '1-Tap P/A/L/T Attendance', 'Excel Import & Export', 'Guardian Follow-Up Log', 'Offline Sync Center', 'Supabase Auth & RBAC', 'Light & Dark Mode'],
+      stackNote: 'Saves data locally when school WiFi cuts out and syncs cleanly once back online, so office staff never lose a day’s attendance or student edits.',
       mediaFilename: 'assets/projects/systems/school-dashboard.jpg',
-      mediaInfo: 'Desktop + Mobile Dashboard, Daily Attendance, Absentee Follow-up (Desktop & Mobile), and Dark Mode Staff RBAC.',
-      systemArchitecture: 'Responsive Web & Mobile SaaS + Offline Sync Center + Supabase Auth & RBAC + Excel I/O',
+      mediaInfo: 'Desktop & Mobile Dashboard, Daily Attendance, Follow-up Workflows, and Dark Mode.',
       circuitDiagram: 'assets/projects/systems/school-dashboard.jpg',
-      diagramCaption: 'GBHS School System — Responsive Desktop & Mobile Dashboard Overview',
+      diagramCaption: 'GBHS School System — Desktop & Mobile Admin Dashboard',
       gallery: [
         { src: 'assets/projects/systems/school-dashboard.jpg', label: 'Dashboard + Mobile' },
         { src: 'assets/projects/systems/school-attendance.jpg', label: 'Daily Attendance' },
@@ -974,328 +992,423 @@
     },
     'smart-irrigation': {
       title: 'Smart Agriculture Water Management System',
-      category: '01 / IOT & EMBEDDED',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'Hardware Prototype',
+      subtitle: 'Automated ultrasonic tank-level controller that switches irrigation pumps on and off.',
+      category: 'IoT & Embedded Hardware',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Hardware & Firmware',
+      metaType: 'IoT Prototype',
+      metaStack: 'Arduino / ESP32 · HC-SR04 · 5V Relay',
+      whatWasBuilt: [
+        'Reads water depth continuously with an HC-SR04 ultrasonic sensor to stop tanks overflowing or pumps running dry.',
+        'Uses hysteresis thresholds around 20 cm so water ripples do not make the relay click repeatedly.',
+        'Separates 5V logic from the submersible pump load through an optocoupled relay board.',
+        'Tested in vocational lab sessions with a wiring diagram, C++ firmware, and live demo video.'
+      ],
+      components: ['Arduino Uno / ESP32', 'HC-SR04 Ultrasonic Sensor', '5V Optocoupled Relay', 'Submersible Pump', 'Embedded C++'],
+      stackNote: 'Uses low-cost, locally available parts in Balochistan so farmers and students can repair or replace any component easily.',
       darkFrame: true,
-      objective: 'Manual farm irrigation across arid areas of Balochistan wastes significant water and pump energy. This closed-loop ultrasonic controller monitors reservoir levels in real time and triggers irrigation pumps automatically.',
-      challenge: 'Preventing false relay chatter caused by water-surface ripples and ultrasonic echo noise while isolating 5V microcontroller logic from inductive submersible pump spikes.',
-      components: ['Arduino Uno / ESP32', 'Ultrasonic HC-SR04 Sensor', '5V Optocoupled Relay Module', 'Water Submersible Pump', 'Embedded C++', 'Hysteresis Switching Logic'],
-      roleDescription: 'Designed the wiring architecture, implemented hysteresis echo filtering around the 20cm threshold, and validated repeatable dry-run protection in vocational lab demos.',
       mediaFilename: 'assets/water-management-circuit.png',
-      mediaInfo: 'Schematic wiring diagram and authentic hardware lab demonstration video.',
+      mediaInfo: 'Wiring schematic and hardware lab demonstration video.',
       githubUrl: 'https://github.com/Imran-khan009/arduino-ultrasonic-water-control-system',
       circuitDiagram: 'assets/water-management-circuit.png',
-      diagramCaption: 'Circuit Wiring Schematic (Arduino Uno + Ultrasonic Sensor + 5V Relay + Submersible Pump)',
-      systemArchitecture: 'ESP32 / Arduino + HC-SR04 Ultrasonic Sensor + 5V Optocoupled Relay + Submersible Pump',
+      diagramCaption: 'Circuit Wiring Schematic (Arduino Uno + Ultrasonic Sensor + 5V Relay + Pump)',
       videoUrl: 'assets/water-management-video.mp4',
-      videoCaption: 'Hardware lab demonstration: Ultrasonic Water Control & Irrigation System',
+      videoCaption: 'Hardware lab demo: Ultrasonic Water Control System',
       simulationUrl: 'https://wokwi.com/'
     },
     'blind-stick': {
       title: 'Smart Blind Stick with Obstacle Detection',
-      category: 'ARCHIVE / IOT & ASSISTIVE',
-      roleBadge: 'Guided Student Build',
-      roleClass: 'role-badge-guided',
-      status: 'Curriculum Build',
-      objective: 'Assistive walking aid built with vocational students at ALP Centre Hub to detect obstacles within 50cm using ultrasonic ranging and alert users via buzzer and vibration feedback.',
-      challenge: 'Balancing compact 9V battery endurance and lightweight cane ergonomics with fast, low-latency distance polling in noisy outdoor environments.',
-      components: ['Arduino Nano', 'HC-SR04 Ultrasonic Sensor', 'Piezo Buzzer (5V)', 'Vibration Coin Motor', '9V Power Pack', 'Compact Enclosure'],
-      roleDescription: 'Guided students through breadboard assembly, echo-to-distance timing calibration, and soldering compact components onto a lightweight cane frame.',
+      subtitle: 'Ultrasonic walking aid that alerts users to nearby obstacles with sound and vibration.',
+      category: 'Assistive Hardware · Student Lab',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Lead Instructor',
+      metaType: 'Guided Student Build',
+      metaStack: 'Arduino Nano · HC-SR04 · Buzzer · Motor',
+      whatWasBuilt: [
+        'Scans ahead for obstacles within 50 cm using a front-mounted ultrasonic sensor.',
+        'Triggers both a piezo buzzer and a vibration motor so alerts work in noisy streets.',
+        'Runs from a compact 9V battery pack mounted onto a lightweight walking cane.',
+        'Built and walk-tested with vocational students at ALP Centre Hub.'
+      ],
+      components: ['Arduino Nano', 'HC-SR04 Sensor', '5V Piezo Buzzer', 'Vibration Motor', '9V Power Pack'],
+      stackNote: 'Kept the circuit light, low-power, and simple to solder so first-time electronics students could assemble and test a working aid.',
       mediaFilename: 'assets/projects/blind-stick-photo.jpg',
-      mediaInfo: 'Student prototype photo and walk-test demonstration video.',
-      systemArchitecture: 'Arduino Nano + HC-SR04 Sensor + Piezo Buzzer + Vibration Motor',
+      mediaInfo: 'Student prototype photo and walk-test video.',
       circuitDiagram: 'assets/projects/blind-stick-photo.jpg',
-      diagramCaption: 'Smart Blind Stick Prototype & Hardware Build',
+      diagramCaption: 'Smart Blind Stick Prototype Build',
       videoUrl: 'assets/projects/blind-stick-video.mp4',
-      videoCaption: 'Walk-test demonstration: Smart Blind Stick with Obstacle Detection',
+      videoCaption: 'Walk-test demo: Smart Blind Stick',
       githubUrl: 'https://github.com/Imran-khan009/Smart-Blind-Stick-with-Obstacle-Detection'
     },
     'rc-robot-car': {
       title: 'RF Wireless Remote-Controlled Robot Car',
-      category: '03 / ROBOTICS & SENSORS',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'Hardware Prototype',
+      subtitle: '4WD Arduino rover steered wirelessly over 2.4GHz RF.',
+      category: 'Robotics & Hardware',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Hardware & Firmware',
+      metaType: 'Robotics Prototype',
+      metaStack: 'Arduino · L298N · 2.4GHz RF',
+      whatWasBuilt: [
+        '4WD geared chassis driven by an L298N dual H-bridge for forward, reverse, and tight turns.',
+        'Wireless 2.4GHz RF transmitter and receiver link for direct remote control.',
+        'Split power rails between the motors and microcontroller to stop resets during hard turns.',
+        'Includes full circuit wiring diagram and assembled chassis photos.'
+      ],
+      components: ['Arduino', 'L298N H-Bridge', '4x Geared TT Motors', '2.4GHz RF Module', '4WD Chassis'],
+      stackNote: 'Isolated motor power from the control board so battery dips under load never drop the RF signal.',
       darkFrame: true,
-      objective: 'Built a 4WD robotic ground vehicle controlled wirelessly over 2.4GHz RF, featuring bidirectional dual H-bridge motor drivers and responsive differential steering.',
-      challenge: 'Separating high-current DC motor transients from the microcontroller and RF transceiver supply rail to prevent brownouts and packet drops during sharp turns.',
-      components: ['Arduino Microcontroller', 'L298N Dual H-Bridge Driver', '4x DC Geared TT Motors', '2.4GHz RF Transceiver', '4WD Chassis', 'High-Drain Battery Pack'],
-      roleDescription: 'Completed mechanical chassis assembly, wired isolated motor power rails, and authored the wireless transmitter/receiver command packet firmware.',
       mediaFilename: 'assets/projects/rc-car-circuit.png',
-      mediaInfo: 'Robot car circuit schematic and assembled hardware photos.',
-      systemArchitecture: 'Arduino + L298N Dual H-Bridge + 2.4GHz RF Transceiver + 4WD Chassis',
+      mediaInfo: 'Robot car schematic and assembled hardware photos.',
       circuitDiagram: 'assets/projects/rc-car-circuit.png',
-      diagramCaption: 'RF Wireless Remote-Controlled Robot Car Circuit Schematic',
+      diagramCaption: 'RF Wireless Robot Car Schematic',
       videoUrl: 'assets/projects/rc-car-hardware.jpg',
-      videoCaption: 'Assembled 4WD Arduino robot chassis and wiring',
+      videoCaption: 'Assembled 4WD Arduino robot chassis',
       githubUrl: 'https://github.com/Imran-khan009/rf-wireless-remote-controlled-robot-car'
     },
     'home-automation': {
       title: 'Multi-Channel Smart Home Automation',
-      category: '02 / SMART AUTOMATION',
-      roleBadge: 'Guided Student Build',
-      roleClass: 'role-badge-guided',
-      status: 'Lab Demonstration',
+      subtitle: 'Local WiFi controller switching 4 appliances safely with an ESP32.',
+      category: 'Smart Automation · Student Lab',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Lead Instructor',
+      metaType: 'Guided Student Build',
+      metaStack: 'ESP32 WiFi · 4-Ch Relay · C++',
+      whatWasBuilt: [
+        'Hosts a small local web dashboard right on the ESP32—no paid cloud app required.',
+        'Controls 4 separate appliance channels through optocoupled relays for safe electrical isolation.',
+        'Configures safe boot-time GPIO states so relays never flicker on power-up.',
+        'Built and demonstrated in vocational lab sessions with schematic and switching video.'
+      ],
+      components: ['ESP32 WiFi', '4-Channel Optocoupled Relay', 'Local Web Dashboard', 'Embedded C++'],
+      stackNote: 'Running the control page directly on the ESP32 keeps switching fast on home WiFi with zero monthly fees or external servers.',
       darkFrame: true,
-      objective: 'Wireless multi-channel appliance controller built to teach optocoupler relay isolation and reliable local Wi-Fi switching without external cloud lock-in.',
-      challenge: 'Enforcing strict low-voltage/AC electrical isolation and preventing boot-time GPIO floating pins from momentarily firing connected relays.',
-      components: ['ESP32 Dual-Core Wi-Fi', '4-Channel Optocoupled Relay Board', 'Simulated 220V/12V Loads', 'Local Web Dashboard', 'C++ Firmware'],
-      roleDescription: 'Supervised students in electrical isolation standards, safe GPIO pull-up configuration, local Wi-Fi web server routing, and state persistence.',
       mediaFilename: 'assets/projects/home-automation-circuit.png',
-      mediaInfo: 'Relay schematic and live laboratory switching demonstration video.',
-      systemArchitecture: 'ESP32 Wi-Fi + Optocoupler Isolation + 4-Channel Relays + Local Web UI',
+      mediaInfo: 'Relay schematic and lab switching video.',
       circuitDiagram: 'assets/projects/home-automation-circuit.png',
       diagramCaption: '4-Channel Optocoupled Relay Smart Home Schematic',
       videoUrl: 'assets/projects/home-automation-video.mp4',
-      videoCaption: 'Lab demonstration: Multi-Channel Smart Home Relay Switching',
-      // simulationUrl: 'https://wokwi.com/projects/YOUR_PROJECT_ID',
+      videoCaption: 'Lab demo: Multi-Channel Smart Home Switching',
       githubUrl: 'https://github.com/Imran-khan009/multi-channel-smart-home-automation'
     },
     'flame-gas-detector': {
       title: 'Hazard Flame & Combustible Gas Detection System',
-      category: 'ARCHIVE / IOT & SAFETY',
-      roleBadge: 'Guided Student Build',
-      roleClass: 'role-badge-guided',
-      status: 'Safety Lab Prototype',
+      subtitle: 'Lab safety alarm that detects LPG/smoke leaks and open flames.',
+      category: 'Safety Hardware · Student Lab',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Lead Instructor',
+      metaType: 'Guided Student Build',
+      metaStack: 'Arduino Uno · MQ-2 · IR Flame Sensor',
+      whatWasBuilt: [
+        'Monitors combustible gas/smoke levels with an MQ-2 sensor and open flames with an IR detector.',
+        'Sounds an active piezo siren and lights warning LEDs immediately when thresholds trip.',
+        'Calibrates warm-up drift and ambient light so normal room conditions do not trigger false alarms.',
+        'Mounted inside an enclosed test rig for live classroom demonstrations.'
+      ],
+      components: ['MQ-2 Gas Sensor', 'IR Flame Sensor', 'Arduino Uno', 'Piezo Siren', 'Status LEDs'],
+      stackNote: 'Simple threshold tuning in C++ lets students test gas and flame responses safely on a benchtop power supply.',
       darkFrame: true,
-      objective: 'Early-warning laboratory safety prototype built to detect LPG, butane leaks, and open infrared flames with immediate audible/visual alarms.',
-      challenge: 'Accounting for MQ-2 sensor warm-up drift and ambient light interference on the IR flame sensor to keep false alarms near zero.',
-      components: ['MQ-2 Gas / Smoke Sensor', 'IR Flame Sensor Module', 'Arduino Uno', 'Active Piezo Siren', 'Status LEDs', 'Analog Threshold Logic'],
-      roleDescription: 'Guided students through gas sensor preheat cycles, analog PPM calibration, and non-blocking alarm trigger routines.',
       mediaFilename: 'assets/projects/gas-detector-circuit.png',
-      mediaInfo: 'Safety circuit schematic and enclosed sensor test rig.',
-      systemArchitecture: 'MQ-2 Gas + IR Flame Sensor + Arduino Uno + Active Siren Alarm',
+      mediaInfo: 'Safety schematic and enclosed sensor rig.',
       circuitDiagram: 'assets/projects/gas-detector-circuit.png',
-      diagramCaption: 'MQ-2 Gas & IR Flame Detection Circuit Schematic',
+      diagramCaption: 'MQ-2 Gas & IR Flame Detection Schematic',
       videoUrl: 'assets/projects/gas-detector-device.jpg',
-      videoCaption: 'Gas & Flame Detector Hardware Enclosure & Sensor Rig',
+      videoCaption: 'Gas & Flame Detector Enclosure Rig',
       githubUrl: 'https://github.com/Imran-khan009/Gas-Detection'
     },
     'radar-system': {
       title: '180° Ultrasonic Servo Radar Mapping System',
-      category: 'ARCHIVE / ROBOTICS & SENSORS',
-      roleBadge: 'Guided Student Build',
-      roleClass: 'role-badge-guided',
-      status: 'Laboratory Project',
+      subtitle: 'Sweeping ultrasonic scanner that draws nearby objects live on a desktop radar screen.',
+      category: 'Sensors · Student Lab',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Lead Instructor',
+      metaType: 'Guided Student Build',
+      metaStack: 'Arduino Uno · SG90 Servo · Processing',
+      whatWasBuilt: [
+        'Rotates an HC-SR04 sensor from 15° to 165° on a micro servo to measure distance at each angle.',
+        'Sends angle and distance readings over USB serial to a live Processing radar display.',
+        'Times servo movement with ultrasonic pulses so the radar sweep stays smooth and readable.',
+        'Includes Fritzing wiring diagram and recorded lab sweep video.'
+      ],
+      components: ['Arduino Uno', 'SG90 Servo', 'HC-SR04 Ultrasonic', 'Processing IDE', 'Serial UART'],
+      stackNote: 'Visualizing raw sensor numbers as a live radar sweep helps new students understand serial data and timing quickly.',
       darkFrame: true,
-      objective: 'Acoustic sweep scanner rotating 15° to 165° to detect nearby objects and stream real-time polar distance telemetry to a Processing desktop radar screen.',
-      challenge: 'Synchronizing servo settle intervals with HC-SR04 pulse echo reads over serial UART without stalling the live polar sweep animation.',
-      components: ['Arduino Uno', 'SG90 Micro Servo Motor', 'HC-SR04 Ultrasonic Sensor', 'Processing IDE UI', 'Serial UART Link', 'Breadboard Mount'],
-      roleDescription: 'Mentored students on degree-by-degree servo stepping, structured serial telemetry packets, and polar-coordinate radar visualization.',
       mediaFilename: 'assets/circuit-diagram.png',
-      mediaInfo: 'Fritzing wiring diagram and recorded lab sweep demonstration video.',
+      mediaInfo: 'Wiring schematic and lab sweep demonstration video.',
       githubUrl: 'https://github.com/Imran-khan009/arduino-ultrasonic-radar-system',
       circuitDiagram: 'assets/circuit-diagram.png',
-      diagramCaption: 'Fritzing Wiring Schematic (Arduino Uno + HC-SR04 + SG90 Servo)',
-      systemArchitecture: 'Arduino Uno + HC-SR04 Ultrasonic Sensor + SG90 Servo + Processing UI',
+      diagramCaption: 'Wiring Schematic (Arduino Uno + HC-SR04 + SG90 Servo)',
       videoUrl: 'assets/radar-demo-video.mp4',
-      videoCaption: 'Lab demo: 180° Ultrasonic Servo Radar System'
+      videoCaption: 'Lab demo: 180° Ultrasonic Servo Radar'
     },
     'obstacle-car': {
       title: 'Ultrasonic Motion Detection Alarm System',
-      category: 'ARCHIVE / IOT & SENSORS',
-      roleBadge: 'Guided Student Build',
-      roleClass: 'role-badge-guided',
-      status: 'Sensor Lab Build',
+      subtitle: 'Doorway and bench motion alarm built with ultrasonic distance sensing.',
+      category: 'Sensors · Student Lab',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Lead Instructor',
+      metaType: 'Guided Student Build',
+      metaStack: 'Arduino Uno · HC-SR04 · Buzzer',
+      whatWasBuilt: [
+        'Measures baseline doorway or bench distance and sounds a buzzer when someone crosses the zone.',
+        'Averages short distance readings to ignore random single-pulse echo glitches.',
+        'Flashes a status LED alongside the buzzer and prints readings to the serial monitor for testing.'
+      ],
+      components: ['Arduino Uno', 'HC-SR04 Sensor', 'Piezo Buzzer', 'LED Indicator', 'Embedded C++'],
+      stackNote: 'A clean starter lab that teaches students sensor calibration, noise filtering, and threshold logic in one session.',
       darkFrame: true,
-      objective: 'Perimeter intrusion and motion alert system using HC-SR04 ultrasonic ranging to detect movement across a monitored doorway or bench zone and sound an immediate buzzer/LED alert.',
-      challenge: 'Filtering stray single-sample echo spikes with rolling distance readings so stationary objects never trigger false alarms.',
-      components: ['Arduino Uno', 'HC-SR04 Ultrasonic Sensor', 'Active Piezo Buzzer', 'LED Alert Indicator', 'Breadboard Wiring', 'Embedded C++'],
-      roleDescription: 'Guided students through baseline distance calibration, threshold hysteresis logic, and real-time serial monitoring.',
       mediaFilename: 'assets/projects/motion-alarm-circuit.png',
-      mediaInfo: 'Ultrasonic motion detection alarm circuit schematic.',
-      systemArchitecture: 'Arduino Uno + HC-SR04 Ultrasonic Sensor + Piezo Buzzer + Status LED',
+      mediaInfo: 'Ultrasonic motion alarm schematic.',
       circuitDiagram: 'assets/projects/motion-alarm-circuit.png',
-      diagramCaption: 'Ultrasonic Motion Detection Alarm Circuit Schematic',
+      diagramCaption: 'Ultrasonic Motion Detection Alarm Schematic',
       githubUrl: 'https://github.com/Imran-khan009/arduino-ultrasonic-motion-detection-alarm'
     },
     'modular-arduino-esp32': {
       title: 'Modular Arduino & ESP32 Vocational Labs',
-      category: '06 / TECH EDUCATION',
-      roleBadge: 'Lead Instructor',
-      roleClass: 'role-badge-lab',
-      status: '500+ Students Mentored',
-      objective: 'Built a practical vocational electronics curriculum for 500+ students across UNICEF and EU-supported programs covering PIR triggers, DHT11 climate sensing, I2C OLED readouts, and PWM control.',
-      challenge: 'Translating embedded C++ and circuit theory into structured, low-cost breadboard labs that first-time learners can debug independently.',
-      components: ['ESP32 DevKit', 'Arduino Uno & Nano', 'DHT11 Sensor', '0.96" I2C OLED Display', 'PIR Motion Sensor', 'Lab Worksheets'],
-      roleDescription: 'Authored progressive lab sheets, taught multimeter fault-finding and serial debugging, and mentored student teams from schematic to working prototype.',
+      subtitle: 'Hands-on electronics curriculum taught to 500+ students in UNICEF and EU-supported programs.',
+      category: 'Tech Education · 500+ Students',
+      status: 'DEPLOYED',
+      statusKind: 'deployed',
+      metaRole: 'Lead Instructor',
+      metaType: 'Vocational Lab Curriculum',
+      metaStack: 'ESP32 · Arduino · Sensors · OLED',
+      whatWasBuilt: [
+        'Step-by-step breadboard labs covering PIR motion triggers, DHT11 temperature/humidity, OLED displays, and PWM.',
+        'Plain lab worksheets written so first-time learners can wire circuits and debug serial output on their own.',
+        'Practical multimeter fault-finding and soldering exercises leading to student-built working prototypes.',
+        'Delivered across vocational cohorts in Hub Chowki under UNICEF and EU-supported initiatives.'
+      ],
+      components: ['ESP32 DevKit', 'Arduino Uno & Nano', 'DHT11 Sensor', '0.96" OLED Display', 'PIR Motion Sensor', 'Lab Worksheets'],
+      stackNote: 'Structured around affordable, reusable modules so every student bench gets real hardware time instead of watching slides.',
       mediaFilename: 'assets/projects/modular-labs-diagram.png',
-      mediaInfo: 'Interfacing schematic and recorded student laboratory demonstration.',
-      systemArchitecture: 'ESP32 / Arduino + I2C OLED Display + DHT11 + PIR Motion Sensor',
+      mediaInfo: 'Workbench setup and recorded student lab video.',
       circuitDiagram: 'assets/projects/modular-labs-diagram.png',
-      diagramCaption: 'Modular Arduino & ESP32 Embedded Labs Interfacing Schematic',
+      diagramCaption: 'Modular Arduino & ESP32 Workbench Setup',
       videoUrl: 'assets/projects/modular-labs-video.mp4',
-      videoCaption: 'Student laboratory hardware demonstration',
+      videoCaption: 'Student lab hardware demonstration',
       githubUrl: 'https://github.com/Imran-khan009/modular-arduino-esp32-embedded-labs'
     },
     'custom-websites': {
-      title: 'Noorbal Web Platform & Business Presence',
-      category: '04 / WEB PLATFORM · LIVE',
-      roleBadge: 'Live Production Site',
-      roleClass: 'role-badge-personal',
-      status: 'LIVE · noorbal.netlify.app',
+      title: 'NOORBAL — Balochi Heritage Storefront',
+      subtitle: 'E-commerce website for hand-embroidered Balochi wear, fragrances, and accessories.',
+      category: 'E-Commerce Storefront · Live',
+      status: 'LIVE',
+      statusKind: 'live',
+      metaRole: 'Developer & Designer',
+      metaType: 'E-Commerce Website',
+      metaStack: 'HTML · CSS · JavaScript · Netlify',
       liveUrl: 'https://noorbal.netlify.app/',
-      liveLabel: 'Live Site ↗',
-      objective: 'Live Balochi heritage e-commerce storefront featuring an 8-product catalog, Ready-Stock & Bespoke filters, category tabs, price sorting, interactive cart/wishlist UI, and frictionless WhatsApp ordering for COD & Bank Transfer.',
-      challenge: 'Delivering crisp heritage storytelling, instant client-side catalog filtering, and fast mobile load times on regional 3G/4G connections with zero framework bloat.',
-      components: ['8-Product Balochi Catalog', 'Ready-Stock & Bespoke Filters', 'Category Tabs & Price Sort', 'Cart & Wishlist UI', 'WhatsApp COD & Bank Order', 'HTML5 / CSS3 / ES6+ JS'],
-      roleDescription: 'Architected the storefront UI, catalog filter & sort state, cart/wishlist drawer, and WhatsApp order message generator, deployed live on Netlify.',
+      liveLabel: 'Visit Live Site ↗',
+      whatWasBuilt: [
+        '8-product catalog with category tabs (Balochi Heritage, Men’s Wear, Fragrances, Accessories).',
+        'Ready-Stock vs. Made-to-Order (Bespoke) filters and PKR price sorting.',
+        'Cart, wishlist, and quick-view drawers with sizing details.',
+        'Direct WhatsApp ordering supporting Cash on Delivery (COD) and bank transfer.'
+      ],
+      components: ['8-Product Catalog', 'Ready-Stock & Bespoke Filters', 'PKR Price Sort', 'Cart & Wishlist Drawers', 'WhatsApp COD & Bank Transfer', 'HTML · CSS · JS'],
+      stackNote: 'Plain HTML, CSS, and JavaScript (no heavy frameworks) so product photos load quickly on mobile 3G/4G connections.',
       mediaFilename: 'assets/projects/noorbal-hero.jpg',
-      mediaInfo: 'Noorbal live heritage storefront hero and full-page catalog layout.',
-      systemArchitecture: 'Semantic HTML5 + Modern CSS3 + Vanilla ES6+ Catalog & WhatsApp Checkout',
+      mediaInfo: 'NOORBAL live storefront hero and full-page layout.',
       circuitDiagram: 'assets/projects/noorbal-hero.jpg',
-      diagramCaption: 'Noorbal Balochi Heritage Storefront — Live Production Build',
+      diagramCaption: 'NOORBAL — Balochi Heritage Storefront',
       videoUrl: 'assets/projects/noorbal-landing.png',
-      videoCaption: 'Noorbal full-page responsive storefront architecture',
+      videoCaption: 'NOORBAL full storefront layout',
       githubUrl: 'https://github.com/Imran-khan009/NOORBAL-WEB'
     },
     'sengr-demo': {
-      title: 'S • ENGR — Agency & Portfolio Site',
-      category: 'LIVE WEBSITE DEMO · WEB PLATFORM',
-      roleBadge: 'Live Website Demo',
-      roleClass: 'role-badge-personal',
-      status: 'LIVE DEMO · sengr.netlify.app',
+      title: 'S • ENGR — Portfolio & Services Website Demo',
+      subtitle: 'Alternate multi-section personal brand and services site built as a live UI demo.',
+      category: 'Web UI Demo · Live',
+      status: 'LIVE DEMO',
+      statusKind: 'demo',
+      metaRole: 'Developer & Designer',
+      metaType: 'Personal Brand UI Demo',
+      metaStack: 'React · TypeScript · Tailwind · Netlify',
       liveUrl: 'https://sengr.netlify.app/',
       liveLabel: 'View Live Demo ↗',
       hideGithubLink: true,
-      objective: 'Interactive multi-section personal brand site with a filterable skills ecosystem, review tabs, methodology timeline, FAQ accordion, and WhatsApp quote form.',
-      challenge: 'Designing a conversion-focused agency and personal brand showcase where clients can filter capabilities, inspect process steps, read client reviews, and send structured WhatsApp briefs in one fast static build.',
-      components: ['Filterable Skills Ecosystem', 'Interactive Review Tabs', 'Methodology Timeline', 'FAQ Accordion', 'WhatsApp Quote Form', 'Responsive HTML5 / CSS3 / JS'],
-      roleDescription: 'Designed and deployed the complete multi-section brand demo UI, interactive tab/accordion states, and pre-filled WhatsApp quote workflow.',
+      whatWasBuilt: [
+        'Filterable skills ecosystem across tech, IoT, design, marketing, and CAD.',
+        'Filterable client review tabs and step-by-step workflow timeline.',
+        'FAQ accordion and instant WhatsApp project quote form.'
+      ],
+      components: ['Filterable Skills Ecosystem', 'Client Review Tabs', 'Workflow Timeline', 'FAQ Accordion', 'WhatsApp Quote Form', 'Responsive UI'],
+      stackNote: 'Built as a live reference demo so clients looking for an agency or personal-brand website can click through a working multi-section layout.',
       mediaFilename: 'assets/projects/noorbal-landing.png',
-      mediaInfo: 'Live interactive agency & personal brand website demo hosted on Netlify.',
-      systemArchitecture: 'Multi-Section Static Web App + Filterable UI Modules + WhatsApp Quote Flow',
+      mediaInfo: 'Live interactive portfolio & services UI demo on Netlify.',
       circuitDiagram: 'assets/projects/noorbal-landing.png',
-      diagramCaption: 'S • ENGR — Agency & Portfolio Live Website Demo',
-      inquirySystem: 'Agency / Personal Brand Website (like S • ENGR)',
+      diagramCaption: 'S • ENGR — Live Website UI Demo',
+      inquirySystem: 'Portfolio / Services Website (like S • ENGR Demo)',
       inquiryService: 'Web Platform'
     },
     'portfolio-website': {
       title: 'Interactive Motion Portfolio Platform',
-      category: 'ARCHIVE / WEB ENGINEERING',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'Live & Deployed',
-      objective: 'High-performance personal portfolio combining a 240-frame interactive canvas portrait, solid-dark view navigation, case study drawer, and print-ready resume.',
-      challenge: 'Balancing a 240-frame scroll-scrubbed canvas experience with 100/100 Lighthouse performance through interaction-gated streaming and zero-CLS layout locking.',
-      components: ['HTML5 Canvas 2D', 'Delta-Time Lerp Engine', 'Minified CSS / JS', 'WebP Frame Streaming', 'Netlify Forms & Headers'],
-      roleDescription: 'Built the entire rendering pipeline, frame-priority queue, responsive 6-pill orbit stage, Netlify contact workflow, and A4 print stylesheet.',
+      subtitle: 'Personal freelance site pairing a scroll-driven portrait with fast case study modals.',
+      category: 'Web Engineering · Live',
+      status: 'LIVE',
+      statusKind: 'live',
+      metaRole: 'Solo Developer',
+      metaType: 'Portfolio Web App',
+      metaStack: 'HTML5 Canvas · Vanilla JS · Netlify',
+      liveUrl: 'https://s-engrik.netlify.app/',
+      liveLabel: 'Visit Live Site ↗',
+      whatWasBuilt: [
+        'Scroll-driven 240-frame WebP portrait that streams frames only after first user interaction.',
+        'Sliding pill navigation, filterable project gallery, and shareable #work/... case study URLs.',
+        'Netlify Forms contact flow with pre-filled WhatsApp brief and Cal.com booking link.',
+        'Dedicated print-ready A4 resume route (/resume).'
+      ],
+      components: ['HTML5 Canvas 2D', 'WebP Frame Streaming', 'Vanilla CSS & JS', 'Netlify Forms', 'Print A4 Resume'],
+      stackNote: 'Built with plain HTML, CSS, and minified JavaScript so initial paint stays fast without shipping a heavy bundle.',
       mediaFilename: 'frames/frame_0001.webp',
-      mediaInfo: 'Interactive 240-frame motion canvas hero stage.',
-      systemArchitecture: 'HTML5 Canvas 2D + Priority Frame Streamer + Netlify Edge Caching',
+      mediaInfo: 'Interactive motion portrait hero stage.',
       circuitDiagram: 'frames/frame_0001.webp',
       diagramCaption: 'Interactive Motion Canvas Hero Portrait',
       githubUrl: 'https://github.com/Imran-khan009/Portfolio-S.Engr'
     },
     'verified-web-projects': {
       title: 'Tailored Landing Pages & Business Presence',
-      category: 'ARCHIVE / WEB PLATFORM',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'Completed',
-      objective: 'Conversion-focused business landing pages structured for clear value propositions, fast mobile loading, and direct client inquiries.',
-      challenge: 'Structuring concise sections and form flows that turn mobile visitors into WhatsApp and email leads without clutter.',
-      components: ['Semantic HTML5', 'Responsive CSS3', 'Contact Form Flows', 'Performance Optimization'],
-      roleDescription: 'Built reusable landing page patterns for commercial and educational clients with instant mobile first-paint performance.',
+      subtitle: 'Clean, mobile-friendly business pages built to turn visitors into WhatsApp and email leads.',
+      category: 'Web Pages · Archive',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Web Developer',
+      metaType: 'Business Landing Pages',
+      metaStack: 'HTML5 · CSS3 · JavaScript',
+      whatWasBuilt: [
+        'Clear service sections and pricing/scope blocks structured for quick reading on phones.',
+        'Direct WhatsApp inquiry buttons and lightweight contact forms with no clutter.',
+        'Compressed images and clean meta tags so pages open quickly on local mobile data.'
+      ],
+      components: ['HTML5', 'Responsive CSS3', 'WhatsApp Lead Flows', 'Fast Mobile Loading'],
+      stackNote: 'Kept markup simple and dependency-free so small business owners can host on free tiers and update copy easily.',
       mediaFilename: 'assets/projects/noorbal-landing.png',
-      mediaInfo: 'Responsive landing page layout and UI composition.',
-      systemArchitecture: 'Semantic HTML5 + Responsive Grid + Accessible Inquiry Flows',
+      mediaInfo: 'Responsive landing page layout.',
       circuitDiagram: 'assets/projects/noorbal-landing.png',
-      diagramCaption: 'Tailored Business Landing Page Architecture',
+      diagramCaption: 'Tailored Business Landing Page Layout',
       githubUrl: 'https://github.com/Imran-khan009/tailored-landing-pages-business-presence'
     },
     'resume-design': {
       title: 'Professional CV & Resume Editorial Design',
-      category: 'ARCHIVE / EDITORIAL DESIGN',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'Professional Service',
-      objective: 'Clean, ATS-scannable curriculum vitae and resume templates built for engineering, IT, and vocational job seekers.',
-      challenge: 'Combining refined editorial typographic hierarchy with strict single-column machine readability for applicant tracking systems.',
-      components: ['Adobe Illustrator', 'Typography Systems', 'ATS-Friendly Structure', 'Print & Digital PDF'],
-      roleDescription: 'Created reusable resume layouts, typographic grids, and high-resolution print-ready PDF exports for technical candidates.',
+      subtitle: 'Single-column ATS-friendly CV templates designed for tech and engineering applicants.',
+      category: 'Editorial Design · Archive',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Designer',
+      metaType: 'Print & PDF Templates',
+      metaStack: 'Illustrator · Print PDF · ATS Layout',
+      whatWasBuilt: [
+        'Clean single-column resume layouts that applicant tracking systems read without scrambling text.',
+        'Consistent spacing, readable type sizes, and clear section breaks for quick recruiter scanning.',
+        'Exported in both sharp digital PDF and clean A4 print formats.'
+      ],
+      components: ['Adobe Illustrator', 'ATS-Friendly Layout', 'A4 Print PDF', 'Typography Grid'],
+      stackNote: 'Prioritized clean text flow and plain hierarchy over heavy graphics so CVs pass online job portals cleanly.',
       mediaFilename: 'assets/brand-avatar.webp',
-      mediaInfo: 'Editorial CV typography and print layout architecture.',
-      systemArchitecture: 'Editorial Typography Grid + ATS Structure + Print PDF Spec',
+      mediaInfo: 'CV typography and print layout.',
       circuitDiagram: 'assets/brand-avatar.webp',
-      diagramCaption: 'Editorial CV & Resume Layout System',
+      diagramCaption: 'CV & Resume Print Layout',
       githubUrl: 'https://github.com/Imran-khan009/professional-cv-resume-editorial-design'
     },
     'graphic-design': {
       title: 'Bizora Shoes Brand Identity System',
-      category: 'ARCHIVE / BRAND IDENTITY',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'NFTP / Radius Certified',
-      objective: 'End-to-end visual identity for Bizora Shoes including logo marks, color palette, social creative templates, and promotional sheets.',
-      challenge: 'Building a cohesive visual language that stays sharp across small mobile social ads, product packaging, and web banners.',
-      components: ['Adobe Photoshop', 'Adobe Illustrator', 'Brand Guidelines', 'Vector Logo Marks', 'Social Creatives'],
-      roleDescription: 'Designed the logo suite, commercial portfolio sheet, and campaign graphic kit with consistent color and type hierarchy.',
+      subtitle: 'Logo suite, colors, and social ad graphics created for the Bizora footwear brand.',
+      category: 'Brand Identity · Archive',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Brand Designer',
+      metaType: 'Visual Identity Kit',
+      metaStack: 'Illustrator · Photoshop',
+      whatWasBuilt: [
+        'Primary logo mark and clean wordmark built for packaging, store headers, and watermarks.',
+        'Dark gold-and-black color palette with reusable product post and banner templates.',
+        'Commercial brand presentation sheet matching the Bizora online catalog.'
+      ],
+      components: ['Adobe Illustrator', 'Adobe Photoshop', 'Vector Logos', 'Social Post Templates'],
+      stackNote: 'Kept letterforms bold and high-contrast so logos stay sharp on small mobile ad thumbnails and shoe boxes.',
       mediaFilename: 'assets/projects/bizora-cover.png',
-      mediaInfo: 'Bizora brand identity cover and commercial design sheet.',
-      systemArchitecture: 'Adobe Illustrator + Photoshop + Brand Identity Kit',
+      mediaInfo: 'Bizora brand cover and design sheet.',
       circuitDiagram: 'assets/projects/bizora-cover.png',
       diagramCaption: 'Bizora Shoes Brand Identity Cover',
       videoUrl: 'assets/projects/bizora-portfolio.png',
-      videoCaption: 'Bizora Shoes Commercial Design Portfolio Sheet',
+      videoCaption: 'Bizora Commercial Brand Sheet',
       githubUrl: 'https://github.com/Imran-khan009/bizora-shoes-brand-identity'
     },
     'video-editing': {
       title: 'Video Editing & Short-Form Social Content',
-      category: 'ARCHIVE / VIDEO PRODUCTION',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'Client & Education',
-      objective: 'Promotional brand reels and instructional hardware walkthroughs paced cleanly for social retention and clear product storytelling.',
-      challenge: 'Tightening multi-camera footage, voiceover leveling, and motion titles into crisp sub-60-second promotional cuts.',
-      components: ['Video Post-Production', 'Audio Sync & Leveling', 'Motion Titles', '9:16 Social Reels'],
-      roleDescription: 'Edited client promotional videos and lab demonstrations with clean pacing, balanced audio, and readable title overlays.',
+      subtitle: 'Short promotional reels and product demo cuts edited for mobile feeds.',
+      category: 'Video Production · Archive',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Video Editor',
+      metaType: 'Social & Promo Videos',
+      metaStack: '9:16 Reels · Audio Sync · Titles',
+      whatWasBuilt: [
+        'Tight sub-60-second promotional reels cut for Facebook, Instagram, and WhatsApp sharing.',
+        'Clean voiceover leveling, synced music beats, and readable on-screen captions.',
+        'Clear lab walkthrough clips showing working hardware projects step by step.'
+      ],
+      components: ['Short-Form Reels', 'Audio Leveling', 'On-Screen Captions', 'Hardware Walkthroughs'],
+      stackNote: 'Kept cuts fast and captions clear so viewers understand the product even when watching muted on mobile.',
       mediaFilename: 'assets/projects/client-video-thumb.jpg',
-      mediaInfo: 'Promotional video artwork and recorded campaign cut.',
-      systemArchitecture: 'Multi-Track Timeline + Audio Mastering + Motion Graphics',
+      mediaInfo: 'Promotional video thumbnail and recorded cut.',
       circuitDiagram: 'assets/projects/client-video-thumb.jpg',
       diagramCaption: 'Client Promotional Video Thumbnail',
       videoUrl: 'assets/projects/client-video.mp4',
-      videoCaption: 'Client Promotional Video Showcase',
+      videoCaption: 'Client Promotional Video',
       githubUrl: 'https://github.com/Imran-khan009/client-promotional-video-editing'
     },
     'digital-marketing': {
       title: 'Digital Marketing & Meta Ads Campaigns',
-      category: 'ARCHIVE / GROWTH MARKETING',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'Radius Group Certified',
-      objective: 'Targeted Facebook, Instagram, and search advertising campaigns focused on audience segmentation, creative split-testing, and measurable lead generation.',
-      challenge: 'Lowering cost-per-lead on modest regional ad budgets through tight demographic targeting and rapid creative iteration.',
-      components: ['Meta Ads Manager', 'Google Search Ads', 'Audience Segmentation', 'A/B Creative Testing', 'Conversion Tracking'],
-      roleDescription: 'Planned ad funnels, produced creative variations, tracked CTR and lead cost, and iterated campaigns for commercial clients.',
+      subtitle: 'Targeted Facebook, Instagram, and search ads set up to bring local buyer inquiries.',
+      category: 'Digital Marketing · Archive',
+      status: 'BUILT',
+      statusKind: 'built',
+      metaRole: 'Campaign Manager',
+      metaType: 'Paid Ads & Creative Testing',
+      metaStack: 'Meta Ads · Google Search · Creative Tests',
+      whatWasBuilt: [
+        'Local audience setup and ad-set structure tailored for modest small-business budgets.',
+        'Multiple ad creative variations tested side by side to keep click and message costs down.',
+        'Direct click-to-WhatsApp ad flows so buyers can message and order right away.'
+      ],
+      components: ['Meta Ads Manager', 'Google Search Ads', 'Click-to-WhatsApp Ads', 'Creative A/B Tests'],
+      stackNote: 'Focused on direct WhatsApp message campaigns rather than vanity likes so small shops see real inquiries.',
       mediaFilename: 'assets/projects/bizora-portfolio.png',
-      mediaInfo: 'Campaign creative sheet and growth strategy assets.',
-      systemArchitecture: 'Audience Research + Creative A/B Testing + Conversion Funnel',
+      mediaInfo: 'Campaign creative sheet and visual assets.',
       circuitDiagram: 'assets/projects/bizora-portfolio.png',
-      diagramCaption: 'Commercial Campaign Visuals & Funnel Assets',
+      diagramCaption: 'Commercial Campaign Creatives',
       actionType: 'contact',
-      linkLabel: 'Discuss a Campaign ↗'
+      linkLabel: 'Discuss a Campaign →'
     },
     'ecommerce-projects': {
       title: 'Bizora Storefront & WhatsApp Order Flow',
-      category: '05 / BRAND & E-COMMERCE',
-      roleBadge: 'Personally Developed',
-      roleClass: 'role-badge-personal',
-      status: 'Commercial Storefront',
-      objective: 'Mobile-first footwear storefront for Bizora pairing clean product discovery with frictionless one-tap WhatsApp order checkout for regional buyers.',
-      challenge: 'Eliminating multi-step checkout drop-off where customers prefer cash-on-delivery confirmation over WhatsApp.',
-      components: ['Product Catalog Grid', 'Pre-Filled WhatsApp Order API', 'Mobile-First UI', 'Brand System'],
-      roleDescription: 'Built the responsive catalog UI, connected dynamic pre-filled WhatsApp order links per product, and aligned visual assets with the Bizora brand kit.',
+      subtitle: 'Mobile footwear catalog with product photos and direct one-tap WhatsApp ordering.',
+      category: 'Brand & E-Commerce',
+      status: 'DEMO',
+      statusKind: 'demo',
+      metaRole: 'Developer & Designer',
+      metaType: 'Storefront UI',
+      metaStack: 'HTML · CSS · JavaScript · WhatsApp',
+      whatWasBuilt: [
+        'Clean product grid showing footwear, watches, perfumes, and accessories on mobile screens.',
+        'Pre-filled WhatsApp order buttons on each item so buyers skip long checkout forms.',
+        'Visual styling matched directly to the Bizora dark-and-gold brand kit.'
+      ],
+      components: ['Product Catalog Grid', 'One-Tap WhatsApp Orders', 'Mobile-First Layout', 'Brand Visual Kit'],
+      stackNote: 'Built around WhatsApp checkout because most local shoppers prefer confirming sizes and cash-on-delivery in chat.',
       mediaFilename: 'assets/projects/bizora-product.png',
-      mediaInfo: 'Bizora storefront product catalog and brand identity showcase.',
-      systemArchitecture: 'Responsive Product Grid + Direct WhatsApp Order API + Brand Identity',
+      mediaInfo: 'Bizora storefront product catalog and brand cover.',
       circuitDiagram: 'assets/projects/bizora-product.png',
       diagramCaption: 'Bizora Storefront Product Catalog',
       videoUrl: 'assets/projects/bizora-cover.png',
-      videoCaption: 'Bizora Brand Identity & Storefront Visual System',
+      videoCaption: 'Bizora Brand Identity Cover',
       githubUrl: 'https://github.com/Imran-khan009/bizora-website'
     }
   };
@@ -1483,31 +1596,62 @@
       activeProjectModalTrigger = trigger || document.activeElement;
     }
 
-    // Populate Case Study Drawer fields
+    // Populate Dribbble-Grade Case Study Modal fields
     const modalCategory = document.getElementById('modal-project-category');
     const modalTitle = document.getElementById('modal-project-title');
-    const modalRole = document.getElementById('modal-role-badge');
+    const modalSubtitle = document.getElementById('modal-project-subtitle');
     const modalStatus = document.getElementById('modal-status-badge');
-    const modalObjective = document.getElementById('modal-project-objective');
-    const modalChallenge = document.getElementById('modal-project-challenge');
+    const modalMetaRole = document.getElementById('modal-meta-role');
+    const modalMetaType = document.getElementById('modal-meta-type');
+    const modalMetaStatus = document.getElementById('modal-meta-status');
+    const modalMetaStack = document.getElementById('modal-meta-stack');
+    const modalBuiltList = document.getElementById('modal-built-list');
     const modalComponents = document.getElementById('modal-project-components');
-    const modalRoleDesc = document.getElementById('modal-project-role');
+    const modalStackNote = document.getElementById('modal-stack-note');
     const modalMediaFilename = document.getElementById('modal-media-filename');
     const modalMediaInfo = document.getElementById('modal-media-info');
     const modalGithubLink = document.getElementById('modal-github-link');
 
     if (modalCategory) modalCategory.textContent = data.category;
     if (modalTitle) modalTitle.textContent = data.title;
-    if (modalRole) {
-      modalRole.textContent = data.roleBadge;
-      modalRole.className = `role-badge ${data.roleClass}`;
+    if (modalSubtitle) modalSubtitle.textContent = data.subtitle || '';
+    if (modalStatus) {
+      modalStatus.textContent = data.status || 'BUILT';
+      modalStatus.className = 'cs-status-pill';
+      if (data.statusKind === 'live') modalStatus.classList.add('status-live');
+      else if (data.statusKind === 'demo') modalStatus.classList.add('status-demo');
     }
-    if (modalStatus) modalStatus.textContent = data.status;
-    if (modalObjective) modalObjective.textContent = data.objective;
-    if (modalChallenge) modalChallenge.textContent = data.challenge || data.roleDescription;
-    if (modalRoleDesc) modalRoleDesc.textContent = data.roleDescription;
-    if (modalMediaFilename) modalMediaFilename.textContent = data.mediaFilename;
-    if (modalMediaInfo) modalMediaInfo.textContent = data.mediaInfo;
+
+    if (modalMetaRole) modalMetaRole.textContent = data.metaRole || 'Developer';
+    if (modalMetaType) modalMetaType.textContent = data.metaType || 'Web App';
+    if (modalMetaStatus) modalMetaStatus.textContent = data.status || 'Built';
+    if (modalMetaStack) modalMetaStack.textContent = data.metaStack || '';
+
+    if (modalBuiltList) {
+      modalBuiltList.innerHTML = '';
+      (data.whatWasBuilt || []).forEach(line => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        modalBuiltList.appendChild(li);
+      });
+    }
+
+    if (modalStackNote) modalStackNote.textContent = data.stackNote || '';
+    if (modalMediaFilename) modalMediaFilename.textContent = data.mediaFilename || '';
+    if (modalMediaInfo) modalMediaInfo.textContent = data.mediaInfo || '';
+
+    const modalLiveLink = document.getElementById('modal-live-link');
+    const hasLiveUrl = Boolean(data.liveUrl);
+    if (modalLiveLink) {
+      if (hasLiveUrl) {
+        modalLiveLink.href = data.liveUrl;
+        modalLiveLink.style.display = 'inline-flex';
+        const liveLabel = modalLiveLink.querySelector('span');
+        if (liveLabel) liveLabel.textContent = data.liveLabel || 'Visit Live Site ↗';
+      } else {
+        modalLiveLink.style.display = 'none';
+      }
+    }
 
     const modalBuildSimilarBtn = document.getElementById('modal-build-similar-btn');
     if (modalBuildSimilarBtn) {
@@ -1515,18 +1659,8 @@
       modalBuildSimilarBtn.style.display = 'inline-flex';
       modalBuildSimilarBtn.dataset.prefillSystem = inquiry.system;
       modalBuildSimilarBtn.dataset.prefillService = inquiry.service;
-    }
-
-    const modalLiveLink = document.getElementById('modal-live-link');
-    if (modalLiveLink) {
-      if (data.liveUrl) {
-        modalLiveLink.href = data.liveUrl;
-        modalLiveLink.style.display = 'inline-flex';
-        const liveLabel = modalLiveLink.querySelector('span');
-        if (liveLabel) liveLabel.textContent = data.liveLabel || 'Live Site ↗';
-      } else {
-        modalLiveLink.style.display = 'none';
-      }
+      modalBuildSimilarBtn.textContent = 'Build Something Similar →';
+      modalBuildSimilarBtn.classList.toggle('cs-cta-secondary', hasLiveUrl);
     }
 
     if (modalGithubLink) {
@@ -1540,30 +1674,25 @@
           modalGithubLink.removeAttribute('target');
           modalGithubLink.removeAttribute('rel');
           modalGithubLink.dataset.drawerContactAction = 'true';
-          if (ghLabel) ghLabel.textContent = data.linkLabel || 'Discuss Project ↗';
+          if (ghLabel) ghLabel.textContent = data.linkLabel || 'Discuss Project →';
         } else {
           modalGithubLink.href = data.githubUrl || 'https://github.com/Imran-khan009';
           modalGithubLink.setAttribute('target', '_blank');
           modalGithubLink.setAttribute('rel', 'noopener noreferrer');
           delete modalGithubLink.dataset.drawerContactAction;
-          if (ghLabel) ghLabel.textContent = data.linkLabel || 'View GitHub Repository ↗';
+          if (ghLabel) ghLabel.textContent = data.linkLabel || 'GitHub ↗';
         }
       }
     }
 
     if (modalComponents) {
       modalComponents.innerHTML = '';
-      data.components.forEach(comp => {
+      (data.components || []).forEach(comp => {
         const chip = document.createElement('span');
         chip.className = 'component-chip';
         chip.textContent = comp;
         modalComponents.appendChild(chip);
       });
-    }
-
-    const modalSystemArch = document.getElementById('modal-system-architecture');
-    if (modalSystemArch) {
-      modalSystemArch.textContent = data.systemArchitecture || '';
     }
 
     const modalExpandBadge = document.getElementById('modal-expand-badge');
@@ -1595,7 +1724,8 @@
 
     if (data.circuitDiagram || data.videoUrl || hasSimulation) {
       if (modalPanePlaceholder) modalPanePlaceholder.style.display = 'none';
-      if (modalCapsuleSwitcher) modalCapsuleSwitcher.style.display = 'inline-flex';
+      const hasMultipleTabs = Boolean((data.circuitDiagram ? 1 : 0) + (data.videoUrl ? 1 : 0) + (hasSimulation ? 1 : 0) > 1);
+      if (modalCapsuleSwitcher) modalCapsuleSwitcher.style.display = hasMultipleTabs ? 'inline-flex' : 'none';
 
       if (data.circuitDiagram) {
         if (modalDiagramImg) {
@@ -2620,13 +2750,13 @@
   // --- "What Are You Building?" Interactive 5-Tab Switcher ---
   const BUILDER_SCOPES = {
     restaurant: {
-      title: 'Restaurant QR Ordering, Floor Map & POS System',
-      summary: 'Zero-download QR table/baithak ordering over local WiFi with real-time KDS, waiter phone alerts, printable QR cards, and Cash/EasyPaisa/JazzCash billing.',
+      title: 'Restaurant QR Ordering & Table POS',
+      summary: 'Guests scan a QR code at their table to order over local WiFi—cutting wait times, missed orders, and billing mistakes.',
       deliverables: [
-        'Live section-wise table/baithak floor map & counter dashboard',
-        'Bilingual English/Urdu customer QR menu + 1-tap service calls',
-        'Dark-mode Kitchen Display (KDS) & Waiter mobile interface',
-        'Printable QR table cards, daily PKR reports & receipt billing'
+        'Live table/baithak floor map and counter billing dashboard',
+        'English/Urdu QR menu with 1-tap waiter, water, and cleaning calls',
+        'Kitchen display screen (KDS) and mobile waiter order view',
+        'Printable QR cards plus Cash, EasyPaisa, and JazzCash totals'
       ],
       platforms: ['Web', 'Local WiFi', 'Android APK'],
       timeline: '2–3 Weeks',
@@ -2636,13 +2766,13 @@
       exampleLabel: 'See Matching Example'
     },
     wholesale: {
-      title: 'Wholesale Shop Ledger, Quick Billing & Cash App',
-      summary: 'Mobile-first accounting and credit ledger replacing paper registers with shorthand item entry, wholesale units, party Udhaar statements, and daily cash reconciliation.',
+      title: 'Wholesale Shop Ledger & Cash App',
+      summary: 'Replace paper registers with fast phone billing, party Udhaar balances, and automatic daily cash totals.',
       deliverables: [
-        'Quick-text & tap billing (kg, crate, bori, gaddi, dozen)',
-        'Party-wise Udhaar / Wasooli ledger with 1-tap PDF statements',
-        'Daily expense tracking (Kiraya, Mazdoori, Packing) & cash tally',
-        'Instant Urdu/English toggle, Excel export & JSON backup/restore'
+        'Quick shorthand bill entry using kg, crate, bori, gaddi, or dozen',
+        'Party-wise Udhaar / Wasooli accounts with 1-tap PDF statements',
+        'Daily expense log (Kiraya, Mazdoori, Packing) and cash tally',
+        'Urdu/English switch, Excel export, and local backup/restore'
       ],
       platforms: ['Mobile Web', 'Offline-Ready', 'Android APK'],
       timeline: '1–2 Weeks',
@@ -2652,13 +2782,13 @@
       exampleLabel: 'See Matching Example'
     },
     school: {
-      title: 'School Student Record, Attendance & Staff Admin Portal',
-      summary: 'Responsive multi-class administration platform with 1-tap daily attendance, guardian absentee follow-up, offline sync, and role-based teacher/operator access.',
+      title: 'School Records & Attendance System',
+      summary: 'Keep student directories, daily attendance, and parent follow-ups organized—even when school internet drops.',
       deliverables: [
-        'Classes 1–10 student master directory with Excel bulk import/export',
-        '1-tap daily attendance (P/A/L/T) with historical backfill & reports',
-        'Absentee guardian follow-up log & headmaster referral workflow',
-        'Offline persistence, Sync Center, Supabase Auth RBAC & Dark Mode'
+        'Classes 1–10 student master list with Excel bulk import and export',
+        '1-tap daily attendance (P/A/L/T) with backfill for missed days',
+        'Absentee guardian follow-up log and headmaster referral notes',
+        'Offline storage with Sync Center, staff login roles, and Dark Mode'
       ],
       platforms: ['Web', 'Mobile Web', 'Cloud + Offline Sync'],
       timeline: '3–4 Weeks',
@@ -2668,31 +2798,31 @@
       exampleLabel: 'See Matching Example'
     },
     gym: {
-      title: 'Gym Membership, Monthly Fee & Attendance Manager',
-      summary: 'Streamlined front-desk system tracking active members, fee due dates, payment history, attendance check-ins, and WhatsApp renewal reminders.',
+      title: 'Gym Membership & Fee Manager (Demo)',
+      summary: 'Track active members, monthly fee due dates, check-ins, and renewal receipts without paper cards.',
       deliverables: [
-        'Member directory with plan tiers, joining dates & status badges',
-        'Automated monthly fee due list & 1-tap receipt generation',
-        'Daily check-in log & overdue renewal reminder shortcuts',
-        'Monthly revenue summary, Excel backup & multi-device access'
+        'Member list with active plan, join date, and due-fee status',
+        'Monthly fee due alerts and quick receipt tracking',
+        'Daily check-in log and WhatsApp renewal message shortcuts',
+        'Monthly totals, Excel backup, and phone or counter PC access'
       ],
       platforms: ['Web', 'Local WiFi', 'Android APK'],
       timeline: '1–2 Weeks',
       prefill: 'Gym Membership & Fee Manager',
       service: 'Business App / POS',
       exampleProject: '',
-      exampleLabel: 'See Matching Example'
+      exampleLabel: 'Request Demo'
     },
     website: {
-      title: 'Business Website, Landing Page & E-Commerce Storefront',
-      summary: 'Fast, mobile-first commercial websites and online storefronts built for clean brand positioning, strong SEO visibility, and direct WhatsApp or cart conversions.',
+      title: 'Business Website or Online Storefront',
+      summary: 'Fast mobile websites and product catalogs that load quickly on 3G/4G and send buyers straight to WhatsApp or your inbox.',
       deliverables: [
-        'Custom responsive UI aligned with your brand identity & mobile buyers',
-        'Product catalog, category filters & 1-tap WhatsApp or checkout order flow',
-        'Technical SEO, Open Graph social preview cards & fast Core Web Vitals',
-        'Cloud/Netlify deployment, contact forms & clean content handover'
+        'Clean mobile-first design matched to your products and brand',
+        'Category tabs, filters, price sorting, and WhatsApp COD ordering',
+        'Search indexing setup (title, meta tags, sitemap, social previews)',
+        'Hosted live on Netlify with working contact forms and handover'
       ],
-      platforms: ['Responsive Web', 'SEO & OG Ready', 'WhatsApp / Store'],
+      platforms: ['Responsive Web', 'SEO Ready', 'WhatsApp / Store'],
       timeline: '1–2 Weeks',
       prefill: 'Business Website / Online Storefront',
       service: 'Web Platform',
@@ -2700,7 +2830,7 @@
       exampleLabel: 'See Matching Example',
       proofLinks: [
         { label: 'Live Example: NOORBAL Storefront ↗', href: 'https://noorbal.netlify.app/' },
-        { label: 'Live Demo: Portfolio / Agency UI ↗', href: 'https://sengr.netlify.app/' }
+        { label: 'Live Demo: S • ENGR UI Demo ↗', href: 'https://sengr.netlify.app/' }
       ]
     }
   };
