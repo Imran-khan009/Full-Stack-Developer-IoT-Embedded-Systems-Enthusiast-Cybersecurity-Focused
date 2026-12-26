@@ -81,8 +81,8 @@
     }
   </script>
   <link rel="preload" as="image" href="frames/frame_0001.webp" fetchpriority="high">
-  <link rel="preload" as="style" href="style.min.css?v=studio18">
-  <link rel="stylesheet" href="style.min.css?v=studio18">
+  <link rel="preload" as="style" href="style.min.css?v=studio19">
+  <link rel="stylesheet" href="style.min.css?v=studio19">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style"
@@ -941,7 +941,7 @@
         aria-labelledby="skills-heading">
         <div class="section-heading">
           <span class="section-kicker">Services &amp; Capabilities</span>
-          <h2 id="skills-heading">Business apps, websites &amp; IoT,<span class="title-highlight"> built for daily use.</span></h2>
+          <h2 id="skills-heading">Business software, POS &amp; web systems,<span class="title-highlight"> built for daily use.</span></h2>
         </div>
 
         <!-- Interactive Core Skill Pills (Clicking filters/highlights matching projects in #work) -->
@@ -1012,8 +1012,42 @@
           </div>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card">
+        <div class="services-grid services-grid-core">
+          <article class="service-card service-card-primary">
+            <div class="card-bg-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="20" y="30" width="160" height="122" rx="10" />
+                <line x1="20" y1="54" x2="180" y2="54" />
+                <circle cx="34" cy="42" r="2.2" />
+                <circle cx="44" cy="42" r="2.2" />
+                <circle cx="54" cy="42" r="2.2" />
+                <rect x="32" y="68" width="42" height="32" rx="5" />
+                <rect x="82" y="68" width="42" height="32" rx="5" />
+                <rect x="132" y="68" width="36" height="32" rx="5" />
+                <rect x="32" y="108" width="92" height="32" rx="5" />
+                <line x1="42" y1="120" x2="88" y2="120" />
+                <line x1="42" y1="130" x2="72" y2="130" />
+                <rect x="132" y="104" width="52" height="76" rx="8" fill="#110E0C" />
+                <line x1="146" y1="115" x2="170" y2="115" />
+                <rect x="142" y="126" width="32" height="18" rx="3" />
+                <line x1="142" y1="156" x2="174" y2="156" />
+                <line x1="142" y1="166" x2="164" y2="166" />
+              </svg>
+            </div>
+            <span class="skill-index">01 / BUSINESS SYSTEMS &amp; POS</span>
+            <h3>Business Systems &amp; POS</h3>
+            <p class="service-description">Custom management software built for real daily operations across restaurants,
+              gyms, wholesale shops, and schools.</p>
+            <ul class="service-tags" aria-label="Business systems and POS services">
+              <li>Restaurant QR POS &amp; KDS</li>
+              <li>Gym &amp; Club Management</li>
+              <li>Wholesale Billing &amp; Ledgers</li>
+              <li>School Records &amp; Attendance</li>
+              <li>Local WiFi · Web · Windows · APK</li>
+            </ul>
+          </article>
+
+          <article class="service-card service-card-primary">
             <div class="card-bg-art" aria-hidden="true">
               <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="22" y="34" width="156" height="118" rx="10" />
@@ -1029,27 +1063,22 @@
                 <rect x="128" y="72" width="36" height="28" rx="4" />
                 <rect x="80" y="110" width="84" height="30" rx="4" />
                 <path d="M90 132 L106 122 L122 128 L142 118 L154 123" />
-                <rect x="132" y="106" width="52" height="78" rx="8" fill="#110E0C" />
-                <line x1="146" y1="116" x2="170" y2="116" />
-                <rect x="142" y="128" width="32" height="18" rx="3" />
-                <line x1="142" y1="158" x2="174" y2="158" />
-                <line x1="142" y1="168" x2="164" y2="168" />
               </svg>
             </div>
-            <span class="skill-index">01 / WEB DEVELOPMENT</span>
-            <h3>Web Development</h3>
-            <p class="service-description">Fast websites, online stores, and custom web apps that load quickly on mobile
+            <span class="skill-index">02 / WEB PLATFORMS &amp; STOREFRONTS</span>
+            <h3>Web Platforms &amp; Storefronts</h3>
+            <p class="service-description">Fast websites, online stores, and custom web apps that load cleanly on mobile
               and turn visitors into WhatsApp or form inquiries.</p>
-            <ul class="service-tags" aria-label="Web development services">
+            <ul class="service-tags" aria-label="Web platforms and storefronts services">
+              <li>E-Commerce &amp; Storefronts</li>
               <li>Business Websites &amp; Landing Pages</li>
-              <li>Responsive Frontend &amp; ES6+ JavaScript</li>
-              <li>Node.js &amp; REST API Integration</li>
-              <li>MySQL / Firebase Data Workflows</li>
-              <li>Netlify Forms, Hosting &amp; Core Web Vitals</li>
+              <li>Custom Web Apps &amp; Dashboards</li>
+              <li>Supabase · Firebase · REST APIs</li>
+              <li>Fast Mobile Load &amp; Clean SEO</li>
             </ul>
           </article>
 
-          <article class="service-card">
+          <article class="service-card service-card-primary">
             <div class="card-bg-art" aria-hidden="true">
               <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="64" y="64" width="72" height="72" rx="8" />
@@ -1071,141 +1100,44 @@
                 <circle cx="166" cy="172" r="3" />
               </svg>
             </div>
-            <span class="skill-index">02 / IOT &amp; AUTOMATION</span>
-            <h3>IoT &amp; Smart Systems</h3>
-            <p class="service-description">Working Arduino and ESP32 circuits with sensors, relays, and local WiFi
-              controls for farms, labs, and small automation projects.</p>
-            <ul class="service-tags" aria-label="IoT and smart systems services">
-              <li>ESP32 &amp; Arduino Microcontrollers</li>
-              <li>Sensor Interfacing &amp; Telemetry</li>
-              <li>Automation Circuits &amp; Relays</li>
-              <li>Embedded C++ Programming</li>
-              <li>Smart Agricultural Automation</li>
+            <span class="skill-index">03 / IOT &amp; EMBEDDED HARDWARE</span>
+            <h3>ESP32 &amp; Arduino IoT Systems</h3>
+            <p class="service-description">Working ESP32 and Arduino circuits with sensors, relays, and local WiFi
+              controls for farms, labs, and small automation builds.</p>
+            <ul class="service-tags" aria-label="ESP32 and Arduino IoT services">
+              <li>ESP32 &amp; Arduino Circuits</li>
+              <li>Sensors, Relays &amp; Telemetry</li>
+              <li>Embedded C++ Firmware</li>
+              <li>Local WiFi Control Panels</li>
+              <li>Smart Agriculture &amp; Prototypes</li>
             </ul>
           </article>
+        </div>
 
-          <article class="service-card">
-            <div class="card-bg-art" aria-hidden="true">
-              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="28" y1="164" x2="178" y2="164" />
-                <line x1="28" y1="36" x2="28" y2="164" />
-                <line x1="28" y1="132" x2="178" y2="132" stroke-dasharray="3 5" opacity="0.55" />
-                <line x1="28" y1="100" x2="178" y2="100" stroke-dasharray="3 5" opacity="0.55" />
-                <line x1="28" y1="68" x2="178" y2="68" stroke-dasharray="3 5" opacity="0.55" />
-                <line x1="66" y1="36" x2="66" y2="164" stroke-dasharray="3 5" opacity="0.45" />
-                <line x1="104" y1="36" x2="104" y2="164" stroke-dasharray="3 5" opacity="0.45" />
-                <line x1="142" y1="36" x2="142" y2="164" stroke-dasharray="3 5" opacity="0.45" />
-                <path d="M28 148 C52 146, 58 118, 82 114 C104 110, 114 82, 138 72 C152 66, 164 48, 176 42" stroke-width="1.6" />
-                <path d="M28 160 C56 154, 72 138, 102 132 C128 126, 146 108, 176 92" stroke-dasharray="4 4" opacity="0.7" />
-                <circle cx="82" cy="114" r="3.5" />
-                <circle cx="138" cy="72" r="3.5" />
-                <circle cx="176" cy="42" r="4" />
-                <path d="M164 42 H176 V54" />
-              </svg>
+        <!-- Compact Horizontal Additional Support Strip -->
+        <div class="additional-support-strip" aria-label="Additional creative and training support">
+          <div class="support-strip-head">
+            <span class="support-strip-kicker">Additional Support</span>
+            <p class="support-strip-note">Available alongside software builds or as standalone support.</p>
+          </div>
+          <div class="support-strip-grid">
+            <div class="support-item">
+              <span class="support-item-title">Digital Marketing</span>
+              <p class="support-item-desc">Targeted Meta &amp; Google Search campaigns set up to bring real local inquiries.</p>
             </div>
-            <span class="skill-index">03 / GROWTH MARKETING</span>
-            <h3>Digital Marketing</h3>
-            <p class="service-description">Targeted Facebook, Instagram, and Google Search ad campaigns set up to
-              bring real local inquiries without wasting ad spend.</p>
-            <ul class="service-tags" aria-label="Digital marketing services">
-              <li>Meta Ads Campaign Architecture</li>
-              <li>Google Search Marketing</li>
-              <li>Audience Research &amp; Segmentation</li>
-              <li>Funnel Planning &amp; Optimization</li>
-              <li>Campaign Analytics &amp; Reporting</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="card-bg-art" aria-hidden="true">
-              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="30" y="30" width="140" height="140" stroke-dasharray="4 5" opacity="0.45" />
-                <line x1="100" y1="22" x2="100" y2="178" stroke-dasharray="3 5" opacity="0.45" />
-                <line x1="22" y1="100" x2="178" y2="100" stroke-dasharray="3 5" opacity="0.45" />
-                <circle cx="100" cy="100" r="56" />
-                <circle cx="100" cy="100" r="34" opacity="0.65" />
-                <path d="M36 152 C52 72, 148 128, 164 48" stroke-width="1.6" />
-                <line x1="36" y1="152" x2="54" y2="74" opacity="0.75" />
-                <line x1="164" y1="48" x2="146" y2="126" opacity="0.75" />
-                <rect x="32" y="148" width="8" height="8" />
-                <rect x="160" y="44" width="8" height="8" />
-                <circle cx="54" cy="74" r="3.5" />
-                <circle cx="146" cy="126" r="3.5" />
-              </svg>
+            <div class="support-item">
+              <span class="support-item-title">Graphic Design</span>
+              <p class="support-item-desc">Logos, brand visuals, and social post kits for a consistent look online and in print.</p>
             </div>
-            <span class="skill-index">04 / CREATIVE DESIGN</span>
-            <h3>Graphic &amp; Creative Design</h3>
-            <p class="service-description">Clean logos, product graphics, and social post kits that give small brands
-              a consistent look online and in print.</p>
-            <ul class="service-tags" aria-label="Graphic and creative design services">
-              <li>Brand Identity &amp; Guidelines</li>
-              <li>Social Media Creatives</li>
-              <li>Adobe Photoshop &amp; Illustrator</li>
-              <li>Promotional Marketing Graphics</li>
-              <li>Visual Brand Communication</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="card-bg-art" aria-hidden="true">
-              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="26" y="34" width="148" height="82" rx="8" />
-                <line x1="75" y1="34" x2="75" y2="116" stroke-dasharray="3 5" opacity="0.45" />
-                <line x1="125" y1="34" x2="125" y2="116" stroke-dasharray="3 5" opacity="0.45" />
-                <line x1="26" y1="62" x2="174" y2="62" stroke-dasharray="3 5" opacity="0.45" />
-                <line x1="26" y1="88" x2="174" y2="88" stroke-dasharray="3 5" opacity="0.45" />
-                <polygon points="92,62 92,88 114,75" />
-                <rect x="26" y="132" width="64" height="12" rx="3" />
-                <rect x="98" y="132" width="76" height="12" rx="3" />
-                <rect x="44" y="152" width="86" height="12" rx="3" />
-                <rect x="138" y="152" width="36" height="12" rx="3" />
-                <line x1="108" y1="124" x2="108" y2="176" stroke-width="1.6" />
-                <polygon points="103,124 113,124 108,131" />
-              </svg>
+            <div class="support-item">
+              <span class="support-item-title">Video Editing</span>
+              <p class="support-item-desc">Short promo reels, product cuts, and clear walkthrough videos for mobile feeds.</p>
             </div>
-            <span class="skill-index">05 / VIDEO PRODUCTION</span>
-            <h3>Video Editing</h3>
-            <p class="service-description">Short promotional reels, product cuts, and clear walkthrough videos edited
-              for mobile feeds and social ads.</p>
-            <ul class="service-tags" aria-label="Video editing services">
-              <li>Short-Form Social Reels</li>
-              <li>Promotional &amp; Brand Videos</li>
-              <li>Educational &amp; Course Walkthroughs</li>
-              <li>Audio Sync &amp; Motion Transitions</li>
-              <li>Content Post-Production</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="card-bg-art" aria-hidden="true">
-              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="28" y="34" width="144" height="92" rx="8" />
-                <line x1="84" y1="126" x2="78" y2="146" />
-                <line x1="116" y1="126" x2="122" y2="146" />
-                <line x1="64" y1="146" x2="136" y2="146" />
-                <rect x="42" y="48" width="34" height="24" rx="4" />
-                <rect x="84" y="48" width="34" height="24" rx="4" />
-                <rect x="126" y="48" width="32" height="24" rx="4" />
-                <rect x="42" y="84" width="54" height="28" rx="4" />
-                <rect x="106" y="84" width="52" height="28" rx="4" />
-                <path d="M46 164 H80 M92 164 H126 M138 164 H172" />
-                <circle cx="46" cy="164" r="2.5" />
-                <circle cx="109" cy="164" r="2.5" />
-                <circle cx="172" cy="164" r="2.5" />
-              </svg>
+            <div class="support-item">
+              <span class="support-item-title">IT Training</span>
+              <p class="support-item-desc">Hands-on computer operations, digital tools, and practical Arduino/ESP32 lab training.</p>
             </div>
-            <span class="skill-index">06 / IT EDUCATION</span>
-            <h3>IT Training &amp; Technology Education</h3>
-            <p class="service-description">Hands-on computer operations and IoT lab training where students build and
-              troubleshoot real hardware and software.</p>
-            <ul class="service-tags" aria-label="IT training and education services">
-              <li>Computer Operations &amp; Troubleshooting</li>
-              <li>Hands-on IoT &amp; Electronics Workshops</li>
-              <li>Digital Tools &amp; Productivity</li>
-              <li>Student Mentorship &amp; Practical Labs</li>
-              <li>Vocational Technical Curriculum</li>
-            </ul>
-          </article>
+          </div>
         </div>
 
         <!-- Minimal 3-Step "How I Work" Strip -->
@@ -2311,7 +2243,7 @@
     <span class="contact-toast-text" id="contact-toast-text">Brief received — I'll reply within 24 hours.</span>
   </div>
 
-  <script src="script.min.js?v=studio18" defer></script>
+  <script src="script.min.js?v=studio19" defer></script>
 </body>
 
 </html>

@@ -9149,3 +9149,127 @@ html.hero-static-mode .hero-poster-img {
     visibility: visible !important;
   }
 }
+
+/* ==========================================================================
+   Services & Capabilities — 3 Core Engineering Pillars + Additional Support Strip
+   ========================================================================== */
+.services-grid.services-grid-core {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.service-card.service-card-primary {
+  padding: 28px;
+}
+
+.service-card.service-card-primary .service-tags li {
+  white-space: normal;
+}
+
+.additional-support-strip {
+  margin-top: 20px;
+  padding: 20px 24px;
+  background: #110E0C;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.support-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.support-strip-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-orange-bright);
+}
+
+.support-strip-note {
+  font-size: 0.82rem;
+  color: #B5ADA5;
+  margin: 0;
+}
+
+.support-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.support-item {
+  min-width: 0;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.support-item:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.support-item-title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #F5F2EE;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.support-item-desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #B5ADA5;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .services-grid.services-grid-core {
+    grid-template-columns: 1fr;
+  }
+
+  .support-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+  }
+
+  .support-item:nth-child(odd) {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .additional-support-strip {
+    padding: 18px;
+  }
+
+  .support-strip-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .support-item {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .support-item:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+}

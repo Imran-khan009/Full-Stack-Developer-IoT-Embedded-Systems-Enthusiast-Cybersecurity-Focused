@@ -554,6 +554,7 @@
     '.gym-demo-note',
     '.archive-item:not([hidden])',
     '.service-card',
+    '.additional-support-strip',
     '.process-step',
     '.experience-card:not([hidden])',
     '.contact-form',
