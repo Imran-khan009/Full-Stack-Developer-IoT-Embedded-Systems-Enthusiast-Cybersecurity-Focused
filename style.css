@@ -9270,8 +9270,9 @@ html.hero-static-mode .hero-poster-img {
    ========================================================================== */
 .packages-strip {
   margin-bottom: 56px;
-  padding-bottom: 48px;
+  padding-bottom: 52px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: visible;
 }
 
 .packages-strip-head {
@@ -9280,7 +9281,7 @@ html.hero-static-mode .hero-poster-img {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px 24px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .packages-heading {
@@ -9307,6 +9308,9 @@ html.hero-static-mode .hero-poster-img {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 20px;
+  padding: 12px 6px 16px;
+  margin: -12px -6px -16px;
+  overflow: visible;
 }
 
 /* Level 1: Full Smoked Dark Glass / Subtle Mirror (TIER 01–03 ONLY) */
@@ -9319,15 +9323,24 @@ html.hero-static-mode .hero-poster-img {
   min-width: 0;
   padding: 26px;
   background-color: rgba(17, 14, 12, 0.72);
-  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 38%, transparent 100%);
+  background-image:
+    linear-gradient(120deg, transparent 28%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 245, 235, 0.025) 54%, transparent 72%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 38%, transparent 100%);
+  background-size: 260% 100%, 100% 100%;
+  background-position: 120% 0, 0 0;
+  background-repeat: no-repeat;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 16px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 32px rgba(0, 0, 0, 0.28);
-  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(0) scale(1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.38s ease,
+              opacity 0.35s ease,
+              background-color 0.35s ease,
+              background-position 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Razor-thin 1px polished top-edge specular reflection */
@@ -9348,13 +9361,8 @@ html.hero-static-mode .hero-poster-img {
   );
   pointer-events: none;
   z-index: 2;
-  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.package-card:hover {
-  background-color: rgba(20, 16, 14, 0.78);
-  border-color: rgba(255, 245, 235, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 245, 235, 0.09), 0 18px 38px rgba(0, 0, 0, 0.34);
+  opacity: 0.85;
+  transition: opacity 0.35s ease, background 0.35s ease;
 }
 
 /* TIER 02 (MOST COMMON): delicate warm-amber rim + understated ambient radial glow behind card */
@@ -9389,18 +9397,68 @@ html.hero-static-mode .hero-poster-img {
     transparent 74%
   );
   pointer-events: none;
-  opacity: 0.9;
-  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.88;
+  transition: opacity 0.38s ease;
 }
 
-.package-card-featured:hover {
-  background-color: rgba(22, 17, 13, 0.82);
-  border-color: rgba(236, 109, 58, 0.5);
-  box-shadow: inset 0 1px 0 rgba(255, 213, 168, 0.14), 0 20px 42px rgba(0, 0, 0, 0.38);
+/* Luxury Desktop-Only Spotlight Lift, Zoom, Sheen Sweep & Sibling Recede */
+@media (hover: hover) and (pointer: fine) {
+  .packages-grid:has(.package-card:hover) .package-card:not(:hover) {
+    opacity: 0.72;
+    transform: scale(0.985);
+  }
+
+  .packages-grid:has(.package-card:hover) .package-card-featured:not(:hover)::after {
+    opacity: 0.32;
+  }
+
+  .package-card:hover {
+    transform: translateY(-10px) scale(1.035);
+    z-index: 10;
+    will-change: transform;
+    background-color: rgba(22, 17, 14, 0.84);
+    background-position: -35% 0, 0 0;
+    border-color: rgba(236, 109, 58, 0.55);
+    box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.88),
+                0 0 0 1px rgba(236, 109, 58, 0.16),
+                0 0 42px -12px rgba(236, 109, 58, 0.22);
+  }
+
+  .package-card:hover::before {
+    opacity: 1;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 224, 192, 0.42) 26%,
+      rgba(255, 200, 150, 0.75) 50%,
+      rgba(255, 224, 192, 0.42) 74%,
+      transparent 100%
+    );
+  }
+
+  .package-card-featured:hover::after {
+    opacity: 1;
+  }
+
+  .package-card:hover .package-cta:not(.package-cta-primary) {
+    border-color: rgba(236, 109, 58, 0.55);
+    background: rgba(236, 109, 58, 0.08);
+    color: #FFFFFF;
+  }
 }
 
-.package-card-featured:hover::after {
-  opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+  .package-card,
+  .package-card::before,
+  .package-card-featured::after {
+    transition: none !important;
+  }
+
+  .package-card:hover,
+  .packages-grid:has(.package-card:hover) .package-card:not(:hover) {
+    transform: none !important;
+    background-position: 120% 0, 0 0 !important;
+  }
 }
 
 .package-card-top {
