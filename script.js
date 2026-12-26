@@ -815,6 +815,15 @@
   const projectFilterOrder = [...projectFilters].map(btn => btn.dataset.projectFilter);
   let activeProjectFilterIndex = 0;
 
+  // Keep "All Work (N)" tab count strictly synced with actual live project items in DOM
+  const allWorkFilterBtn = document.querySelector('[data-project-filter="all"]');
+  if (allWorkFilterBtn) {
+    const liveWorkCount = document.querySelectorAll('#work [data-project-id]').length;
+    if (liveWorkCount > 0) {
+      allWorkFilterBtn.textContent = `All Work (${liveWorkCount})`;
+    }
+  }
+
   function pulseTarget(targets, duration = 1250) {
     if (prefersReducedMotion()) return;
     const list = (Array.isArray(targets) ? targets : [targets]).filter(el => el && el.isConnected);
