@@ -553,6 +553,7 @@
     '.flagship-card:not([hidden])',
     '.gym-demo-note',
     '.archive-item:not([hidden])',
+    '.walkthrough-card',
     '.service-card',
     '.additional-support-strip',
     '.process-step',
