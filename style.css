@@ -659,7 +659,8 @@ nav#nav-menu>a.active,
 
 .hero-services-bar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  white-space: nowrap;
   align-items: center;
   gap: 6px 10px;
   font-family: var(--font-mono);
@@ -668,6 +669,13 @@ nav#nav-menu>a.active,
   color: rgba(255, 217, 176, 0.86);
   margin-bottom: 22px;
   letter-spacing: 0.01em;
+}
+
+@media (max-width: 479px) {
+  .hero-services-bar {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
 }
 
 .hero-services-bar span {
