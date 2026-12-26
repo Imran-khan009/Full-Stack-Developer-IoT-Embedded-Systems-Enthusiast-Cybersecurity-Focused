@@ -81,8 +81,8 @@
     }
   </script>
   <link rel="preload" as="image" href="frames/frame_0001.webp" fetchpriority="high">
-  <link rel="preload" as="style" href="style.min.css?v=studio16">
-  <link rel="stylesheet" href="style.min.css?v=studio16">
+  <link rel="preload" as="style" href="style.min.css?v=studio18">
+  <link rel="stylesheet" href="style.min.css?v=studio18">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style"
@@ -489,35 +489,45 @@
         min-height: 48px !important;
       }
     }
+
+    @media (max-width: 767px), (prefers-reduced-motion: reduce) {
+      .hero-right-visual {
+        touch-action: pan-y !important;
+      }
+
+      .hero-right-visual #animation-canvas,
+      #animation-canvas,
+      .hero-right-visual canvas {
+        display: none !important;
+      }
+
+      .hero-right-visual img,
+      .hero-poster-img {
+        z-index: 2 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+    }
+
+    html.hero-static-mode .hero-right-visual {
+      touch-action: pan-y !important;
+    }
+
+    html.hero-static-mode .hero-right-visual #animation-canvas,
+    html.hero-static-mode #animation-canvas,
+    html.hero-static-mode .hero-right-visual canvas {
+      display: none !important;
+    }
+
+    html.hero-static-mode .hero-poster-img {
+      z-index: 2 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
   </style>
 </head>
 
 <body class="stage-locked">
-
-  <!-- Loading Screen Overlay -->
-  <div id="loader" class="loader-overlay loaded" style="display: none;">
-    <div class="loader-content">
-      <div class="loader-brand">
-        <div class="brand-badge-icon">
-          <img src="assets/brand-avatar.webp" alt="Imran Khan" class="loader-logo-avatar" width="42" height="42"
-            decoding="async">
-        </div>
-        <span class="loader-brand-name">IMRAN KHAN</span>
-      </div>
-      <div class="loader-spinner-ring"></div>
-      <div class="loader-text-group">
-        <h2 class="loader-title">LOADING PORTFOLIO</h2>
-        <p class="loader-subtitle">Preparing 240 interactive motion frames</p>
-      </div>
-      <div class="loader-progress-container">
-        <div class="loader-progress-bar" id="loader-progress-bar"></div>
-      </div>
-      <div class="loader-stats">
-        <span id="loader-percent" class="loader-percent">0%</span>
-        <span id="loader-count" class="loader-count">0 / 240</span>
-      </div>
-    </div>
-  </div>
 
   <!-- Ambient Top Scroll Progress Line -->
   <div class="scroll-progress-line" id="progress-line"></div>
@@ -2124,7 +2134,7 @@
             </a>
             <div class="media-tab-pane" id="modal-pane-diagram">
               <img src="assets/water-management-circuit.png" alt="Project preview" class="media-showcase-img"
-                id="modal-diagram-showcase-img" loading="lazy">
+                id="modal-diagram-showcase-img" loading="lazy" decoding="async">
               <div class="modal-gallery-strip" id="modal-gallery-strip" style="display: none;" role="list"
                 aria-label="Case study screen gallery"></div>
             </div>
@@ -2301,7 +2311,7 @@
     <span class="contact-toast-text" id="contact-toast-text">Brief received — I'll reply within 24 hours.</span>
   </div>
 
-  <script src="script.min.js?v=studio17" defer></script>
+  <script src="script.min.js?v=studio18" defer></script>
 </body>
 
 </html>

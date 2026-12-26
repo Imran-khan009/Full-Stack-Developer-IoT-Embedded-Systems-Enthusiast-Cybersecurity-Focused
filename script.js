@@ -1,10 +1,10 @@
 /**
  * Imran Khan Portfolio — Interactive Canvas & UI Engine
  * Features:
- * - Chunked / Async 240-Frame Preload Engine (instant first 5 frames, streaming batches of 15 via requestIdleCallback)
+ * - Instant Frame-1 Hero Render (zero blocking preloader) + 60-Frame Progressive WebP Streaming Engine
+ * - Automatic Static Hero Fallback on Mobile (< 768px), Slow Networks, and Reduced Motion
  * - High-DPI Canvas Rendering Engine with aspect-ratio cover-fit centered algorithm
- * - Passive RAF-throttled scroll driving 60fps synchronization across mobile and desktop
- * - Dead-center portal lock on mobile viewports with no transform overrides
+ * - Passive RAF-throttled scroll driving 60fps synchronization
  * - 3D card tilt & parallax micro-interactions
  * - Interactive modals (Work Showcase, Let's Connect)
  * - Dynamic scroll progress synchronization
@@ -14,19 +14,17 @@
   'use strict';
 
   // --- Configuration ---
-  const TOTAL_FRAMES = 240;
+  const TOTAL_FRAMES = 60;
+  const FRAME_SCALE = TOTAL_FRAMES / 240; // Preserve original scroll scrub feel across 60 WebP frames
   const FRAME_DIR = './frames';
   const COMPACT_BREAKPOINT = 1024;
+  const MOBILE_STATIC_BREAKPOINT = 768;
   // Smooth delta-time-normalized glide factor across 60Hz / 120Hz / 144Hz screens
   const LERP_FACTOR = 0.11;
 
   // --- DOM Elements ---
   const canvas = document.getElementById('animation-canvas');
   const ctx = canvas ? canvas.getContext('2d', { alpha: false }) : null;
-  const loader = document.getElementById('loader');
-  const loaderBar = document.getElementById('loader-progress-bar');
-  const loaderPercent = document.getElementById('loader-percent');
-  const loaderCount = document.getElementById('loader-count');
   const progressLine = document.getElementById('progress-line');
   const bottomScrubBar = document.getElementById('bottom-scrub-bar');
   const experienceOrbit = document.querySelector('.experience-orbit');
@@ -68,13 +66,10 @@
   let globalAccessCounter = 0;
 
   const loadQueue = []; // Unique queued frame indices
-  const isCompactInitial = typeof window !== 'undefined' && window.innerWidth <= COMPACT_BREAKPOINT;
-  const MAX_CONCURRENT = isCompactInitial ? 6 : 10; // Fast parallel background streaming for zero scroll stutter
-  const MAX_CACHED_FRAMES = TOTAL_FRAMES; // Keep all 240 frames permanently in memory for 0ms lag-free recall
+  const MAX_CONCURRENT = 6; // Gentle background concurrency that keeps UI interaction instantaneous
 
   let activeDownloads = 0;
   let loadedCount = 0;
-  let isLoaderDismissed = false;
   let currentFrame = 0;
   let targetFrame = 0;
   let scrollDirection = 1; // +1 = forward, -1 = backward
@@ -86,21 +81,33 @@
   let scrollTicking = false;
   let cachedMaxScroll = 0;
 
-  // Format frame URL (frame 0 uses high-priority lightweight WebP)
+  function isSlowNetwork() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return false;
+    if (conn.saveData) return true;
+    return conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g';
+  }
+
+  // Use crisp static Frame 1 hero on mobile (< 768px), reduced motion, or slow connections
+  function shouldUseStaticHero() {
+    return window.innerWidth < MOBILE_STATIC_BREAKPOINT || prefersReducedMotion() || isSlowNetwork();
+  }
+
+  function syncHeroMotionMode() {
+    const isStatic = shouldUseStaticHero();
+    document.documentElement.classList.toggle('hero-static-mode', isStatic);
+    return isStatic;
+  }
+
+  // Format lightweight WebP frame URL (frame_0001.webp .. frame_0060.webp)
   function getFrameUrl(index) {
-    if (index === 0) {
-      return `${FRAME_DIR}/frame_0001.webp`;
-    }
     const padded = String(index + 1).padStart(4, '0');
-    return `${FRAME_DIR}/frame_${padded}.jpg`;
+    return `${FRAME_DIR}/frame_${padded}.webp`;
   }
 
-  function evictFarthestFrames() {
-    // Keep all 240 frames permanently in memory for instant 0ms recall without re-fetching
-  }
-
-  // --- 1. Immediate Multi-Pass Keyframe Streaming Engine ---
+  // --- 1. Progressive 2-Pass Keyframe Streaming Engine ---
   function enqueueFrame(index) {
+    if (shouldUseStaticHero()) return;
     if (index < 0 || index >= TOTAL_FRAMES) return;
     if (frameStatus[index] === STATUS.UNREQUESTED) {
       frameStatus[index] = STATUS.QUEUED;
@@ -109,37 +116,34 @@
   }
 
   // Calculate dynamic priority score (lower score = higher urgent priority)
-  // Ensures immediate vicinity of scroll target downloads first, backed by full 360-degree stride-4 keyframes
+  // Ensures immediate vicinity of scroll target downloads first, backed by evenly spaced keyframes
   function calculateFramePriority(idx, target, dir) {
     const diff = idx - target;
     const absDiff = Math.abs(diff);
 
-    // Immediate proximity to current scroll target always has absolute highest priority:
-    if (absDiff <= 6) {
+    if (absDiff <= 3) {
       if ((dir >= 0 && diff >= 0) || (dir < 0 && diff <= 0)) {
         return absDiff;
       }
-      return 8 + absDiff;
+      return 5 + absDiff;
     }
 
-    if (absDiff <= 16) {
-      return 20 + absDiff;
+    if (absDiff <= 8) {
+      return 15 + absDiff;
     }
 
-    // Prioritize stride-4 keyframes so user gets instant 360° coverage in <300ms:
-    if (idx % 4 === 0) {
-      return 45 + Math.floor(absDiff / 4);
+    // Prioritize stride-4 keyframes (~15 key frames) for instant full-range scrub coverage:
+    if (idx % 4 === 0 || idx === TOTAL_FRAMES - 1) {
+      return 35 + Math.floor(absDiff / 4);
     }
-    // Then stride-2 keyframes:
     if (idx % 2 === 0) {
-      return 90 + Math.floor(absDiff / 2);
+      return 70 + Math.floor(absDiff / 2);
     }
-    // Then remaining odd frames:
-    return 150 + absDiff;
+    return 110 + absDiff;
   }
 
   function processQueue() {
-    if (loadQueue.length === 0) return;
+    if (shouldUseStaticHero() || loadQueue.length === 0) return;
 
     const target = Math.round(targetFrame);
     const dir = scrollDirection;
@@ -175,8 +179,6 @@
         frameStatus[idx] = STATUS.READY;
         frameLastAccess[idx] = ++globalAccessCounter;
         loadedCount++;
-
-        updateLoaderProgress();
 
         if (idx === 0 && lastDrawnFrame === -1) {
           resizeCanvas();
@@ -234,26 +236,9 @@
     img.src = url;
   }
 
-  function updateLoaderProgress() {
-    if (loader && !isLoaderDismissed) {
-      const percent = Math.min(100, Math.floor((loadedCount / TOTAL_FRAMES) * 100));
-      if (loaderBar) loaderBar.style.width = `${percent}%`;
-      if (loaderPercent) loaderPercent.textContent = `${percent}%`;
-      if (loaderCount) loaderCount.textContent = `${loadedCount} / ${TOTAL_FRAMES}`;
-    }
-  }
-
-  function dismissLoader() {
-    isLoaderDismissed = true;
-    if (loader) {
-      loader.classList.add('loaded');
-      loader.style.display = 'none';
-    }
-    requestRender();
-  }
-
   // Instant Hero Paint: Reuse the already-preloaded LCP poster image for Frame 0 (zero duplicate fetch)
   function preloadInitialFrames() {
+    if (syncHeroMotionMode()) return;
     const posterImg = document.getElementById('hero-lcp-poster');
     if (posterImg) {
       const attachPoster = () => {
@@ -278,25 +263,19 @@
 
   let isBackgroundLoadingStarted = false;
   function startDeferredFrameLoading() {
-    if (isBackgroundLoadingStarted) return;
+    if (isBackgroundLoadingStarted || shouldUseStaticHero()) return;
     isBackgroundLoadingStarted = true;
 
-    // Pass 1: Stride 8 keyframes immediately for instant 360-degree scrub coverage
-    for (let i = 8; i < TOTAL_FRAMES; i += 8) {
+    // Pass 1: 15 evenly spaced key frames (~310 KB total) for immediate full-range scrub coverage
+    for (let i = 4; i < TOTAL_FRAMES; i += 4) {
       enqueueFrame(i);
     }
+    enqueueFrame(TOTAL_FRAMES - 1);
     processQueue();
 
-    // Pass 2: Stride 4 intermediate keyframes shortly after
-    setTimeout(() => {
-      for (let i = 4; i < TOTAL_FRAMES; i += 8) {
-        enqueueFrame(i);
-      }
-      processQueue();
-    }, 250);
-
-    // Pass 3: Remaining stride 2 & odd frames for silky 60fps detail
-    setTimeout(() => {
+    // Pass 2: Silently fill remaining 44 frames in the background during idle time
+    const queueRemaining = () => {
+      if (shouldUseStaticHero()) return;
       for (let i = 2; i < TOTAL_FRAMES; i += 4) {
         enqueueFrame(i);
       }
@@ -304,14 +283,21 @@
         enqueueFrame(i);
       }
       processQueue();
-    }, 550);
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(queueRemaining, { timeout: 600 });
+    } else {
+      setTimeout(queueRemaining, 300);
+    }
   }
 
   // Contiguous direction-aware lookahead buffer when user scrolls
   function ensureFramesAround(target) {
+    if (shouldUseStaticHero()) return;
     const center = Math.round(target);
-    const lookahead = 14;
-    const lookbehind = 6;
+    const lookahead = 6;
+    const lookbehind = 3;
 
     if (scrollDirection >= 0) {
       for (let r = 0; r <= lookahead; r++) enqueueFrame(center + r);
@@ -373,6 +359,10 @@
   function resizeCanvas() {
     if (!canvas || !ctx) return;
     applyMobileHeroLock();
+    if (syncHeroMotionMode()) {
+      updateMaxScroll();
+      return;
+    }
     const isCompact = window.innerWidth <= COMPACT_BREAKPOINT;
 
     let targetW, targetH;
@@ -406,7 +396,7 @@
   }
 
   function drawFrame(frameIndex) {
-    if (!canvas || !ctx) return;
+    if (!canvas || !ctx || shouldUseStaticHero()) return;
     const clampedIndex = Math.max(0, Math.min(TOTAL_FRAMES - 1, frameIndex));
     const result = findClosestLoadedFrame(clampedIndex);
 
@@ -637,6 +627,7 @@
 
   // --- 3. Ultra-Smooth On-Demand RAF Animation & Scroll Scrubbing ---
   function scrubFrames(delta) {
+    if (shouldUseStaticHero()) return;
     const newTarget = Math.max(0, Math.min(TOTAL_FRAMES - 1, targetFrame + delta));
     if (Math.abs(newTarget - targetFrame) > 0.001) {
       scrollDirection = delta >= 0 ? 1 : -1;
@@ -695,6 +686,11 @@
       if (isCompact) {
         if (cachedMaxScroll <= 0) updateMaxScroll();
         const scrollFraction = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
+        if (shouldUseStaticHero()) {
+          if (!activeView) setScrollProgress(scrollFraction);
+          scrollTicking = false;
+          return;
+        }
         const newTarget = Math.min(TOTAL_FRAMES - 1, Math.floor(scrollFraction * (TOTAL_FRAMES - 1)));
         if (Math.abs(newTarget - targetFrame) > 0.01) {
           scrollDirection = newTarget >= targetFrame ? 1 : -1;
@@ -711,22 +707,22 @@
 
   // Desktop Mouse Wheel Listener: Butter-smooth kinetic frame glide
   window.addEventListener('wheel', event => {
-    if (activeView) return;
+    if (activeView || shouldUseStaticHero()) return;
     const isCompact = window.innerWidth <= COMPACT_BREAKPOINT;
     if (!isCompact) {
       event.preventDefault();
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-      scrubFrames(event.deltaY * unit * 0.14);
+      scrubFrames(event.deltaY * unit * 0.14 * FRAME_SCALE);
     }
   }, { passive: false });
 
-  // Touch Interactions: Direct Tactile Scrubbing on Portrait
+  // Touch Interactions: Direct Tactile Scrubbing on Portrait (tablet/desktop touch only)
   let lastTouchX = null;
   let lastTouchY = null;
   let isCanvasTouch = false;
 
   window.addEventListener('touchstart', event => {
-    if (activeView || !event.touches.length) return;
+    if (activeView || shouldUseStaticHero() || !event.touches.length) return;
     lastTouchX = event.touches[0].clientX;
     lastTouchY = event.touches[0].clientY;
 
@@ -744,7 +740,7 @@
   }, { passive: true });
 
   window.addEventListener('touchmove', event => {
-    if (activeView || lastTouchY === null || !event.touches.length) return;
+    if (activeView || shouldUseStaticHero() || lastTouchY === null || !event.touches.length) return;
     const currentX = event.touches[0].clientX;
     const currentY = event.touches[0].clientY;
     const deltaY = lastTouchY - currentY;
@@ -752,7 +748,7 @@
 
     if (isCanvasTouch) {
       if (event.cancelable) event.preventDefault();
-      scrubFrames(deltaY * 0.36 + deltaX * 0.28);
+      scrubFrames((deltaY * 0.36 + deltaX * 0.28) * FRAME_SCALE);
       lastTouchX = currentX;
       lastTouchY = currentY;
       return;
@@ -761,9 +757,9 @@
     const isCompact = window.innerWidth <= COMPACT_BREAKPOINT;
     if (!isCompact) {
       if (event.cancelable) event.preventDefault();
-      scrubFrames(deltaY * 0.25);
+      scrubFrames(deltaY * 0.25 * FRAME_SCALE);
     } else if (cachedMaxScroll <= 50) {
-      scrubFrames(deltaY * 0.28);
+      scrubFrames(deltaY * 0.28 * FRAME_SCALE);
     }
 
     lastTouchX = currentX;
@@ -3048,6 +3044,7 @@
 
   // --- Initialize ---
   window.addEventListener('DOMContentLoaded', () => {
+    syncHeroMotionMode();
     applyMobileHeroLock();
     resizeCanvas();
     preloadInitialFrames();
@@ -3058,21 +3055,21 @@
     setProjectFilter('systems', { animate: false }); // Default Work tab: Business Systems & Apps
     initSectionScrollAndObservers();
     syncWhatsAppBriefUrl();
-    dismissLoader(); // Instantly dismiss any blocking overlay so LCP paints under 1.5s
     handleDeepLinkHash(); // Support direct shareable links like #work/shakir-hotel
   });
 
   window.addEventListener('load', () => {
+    syncHeroMotionMode();
     applyMobileHeroLock();
     resizeCanvas();
     updateMaxScroll();
   });
 
-  // Stream the 239 remaining animation frames immediately on first real user interaction
-  // Keeps initial page load 100% network-idle (100/100 Lighthouse) while pre-warming frames on first mouse move/touch
+  // Stream the 59 lightweight WebP motion frames progressively on desktop after first interaction
+  // Mobile (< 768px), reduced motion, and slow connections stay on the static Frame 1 hero poster
   let hasUserInteracted = false;
   function triggerInteractiveLoading() {
-    if (hasUserInteracted) return;
+    if (hasUserInteracted || shouldUseStaticHero()) return;
     hasUserInteracted = true;
     window.removeEventListener('pointermove', triggerInteractiveLoading, { passive: true });
     window.removeEventListener('scroll', triggerInteractiveLoading, { passive: true });
