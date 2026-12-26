@@ -567,7 +567,11 @@
 
   function triggerSectionEntrance(panel) {
     if (!panel || prefersReducedMotion()) return;
-    const items = [...panel.querySelectorAll(SECTION_STAGGER_SELECTOR)];
+    const isMobileViewport = window.innerWidth <= 768;
+    const items = [...panel.querySelectorAll(SECTION_STAGGER_SELECTOR)].filter(el => {
+      if (isMobileViewport && el.classList.contains('mobile-reveal-ready')) return false;
+      return true;
+    });
     if (!items.length) return;
 
     items.forEach(el => {
@@ -594,6 +598,7 @@
         requestAnimationFrame(() => {
           const maxScroll = Math.max(1, panel.scrollHeight - panel.clientHeight);
           setScrollProgress(panel.scrollTop / maxScroll);
+          if (typeof revealVisibleMobileCards === 'function') revealVisibleMobileCards(panel);
           panelScrollTicking = false;
         });
       }, { passive: true });
@@ -1998,6 +2003,7 @@
     }
 
     if (projectModalClose && !options.skipFocus) projectModalClose.focus({ preventScroll: true });
+    if (typeof syncMobileQuickBar === 'function') syncMobileQuickBar();
   }
 
   function restoreWorkScrollPosition() {
@@ -2040,6 +2046,7 @@
       activeProjectModalTrigger.focus({ preventScroll: true });
     }
     activeProjectModalTrigger = null;
+    if (typeof syncMobileQuickBar === 'function') syncMobileQuickBar();
   }
 
   const projectModalBack = document.getElementById('project-modal-back');
@@ -2281,6 +2288,8 @@
     void panel.offsetWidth;
     panel.classList.add('is-open');
     triggerSectionEntrance(panel);
+    if (typeof revealVisibleMobileCards === 'function') revealVisibleMobileCards(panel);
+    if (typeof syncMobileQuickBar === 'function') syncMobileQuickBar();
   }
 
   function closeView() {
@@ -2293,6 +2302,7 @@
     panel.setAttribute('aria-hidden', 'true');
     updateActiveNavLink();
     setScrollProgress(currentFrame / Math.max(1, TOTAL_FRAMES - 1));
+    if (typeof syncMobileQuickBar === 'function') syncMobileQuickBar();
 
     const finishClose = () => {
       if (finished) return;
@@ -3073,14 +3083,126 @@
     menuToggle.addEventListener('click', () => {
       mobileDrawer.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(mobileDrawer.classList.contains('open')));
+      if (typeof syncMobileQuickBar === 'function') syncMobileQuickBar();
     });
   }
   if (drawerClose && mobileDrawer && menuToggle) {
     drawerClose.addEventListener('click', () => {
       mobileDrawer.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
+      if (typeof syncMobileQuickBar === 'function') syncMobileQuickBar();
     });
   }
+
+  // --- Mobile Luxury Enhancements (<= 768px ONLY): One-Time Glass Reveal & Sticky Bottom Quick Bar ---
+  const mobileQuickBar = document.getElementById('mobile-quick-bar');
+  const mobileQuickPackagesBtn = document.getElementById('mobile-quick-packages');
+  const MOBILE_GLASS_SELECTOR = '.service-card.service-card-primary, .walkthrough-card, .package-card';
+  let mobileRevealObserver = null;
+
+  function revealMobileCard(card) {
+    if (!card || card.dataset.mobileRevealed === 'true') return;
+    card.dataset.mobileRevealed = 'true';
+    card.classList.add('is-revealed');
+    if (mobileRevealObserver) mobileRevealObserver.unobserve(card);
+  }
+
+  function revealVisibleMobileCards(panel) {
+    if (!panel || window.innerWidth > 768) return;
+    const unrevealed = [...panel.querySelectorAll(`${MOBILE_GLASS_SELECTOR}.mobile-reveal-ready:not(.is-revealed)`)];
+    if (!unrevealed.length) return;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const vh = window.innerHeight || 800;
+        let visibleIdx = 0;
+        unrevealed.forEach(card => {
+          const rect = card.getBoundingClientRect();
+          if (rect.height > 0 && rect.top < vh * 0.98 && rect.bottom > 0) {
+            const delay = visibleIdx * 70;
+            visibleIdx += 1;
+            setTimeout(() => revealMobileCard(card), delay);
+          }
+        });
+      });
+    });
+  }
+
+  function initMobileGlassReveals() {
+    if (window.innerWidth > 768 || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+    const cards = [...document.querySelectorAll(MOBILE_GLASS_SELECTOR)];
+    if (!cards.length) return;
+
+    mobileRevealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          revealMobileCard(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    cards.forEach(card => {
+      if (card.dataset.mobileRevealed === 'true') return;
+      card.classList.add('mobile-reveal-ready');
+      mobileRevealObserver.observe(card);
+    });
+  }
+
+  function syncMobileQuickBar() {
+    if (!mobileQuickBar) return;
+    const isMobile = window.innerWidth <= 768;
+    const connectModalEl = document.getElementById('connect-modal');
+    const modalOpen = Boolean(
+      (projectDetailModal && projectDetailModal.classList.contains('active')) ||
+      (connectModalEl && connectModalEl.classList.contains('active'))
+    );
+    const drawerOpen = Boolean(mobileDrawer && mobileDrawer.classList.contains('open'));
+
+    let shouldShow = false;
+    if (isMobile && !modalOpen && !drawerOpen) {
+      if (activeView) {
+        shouldShow = activeView.id !== 'contact';
+      } else {
+        const heroEl = document.getElementById('stage');
+        const heroThreshold = heroEl ? Math.min(360, Math.max(220, Math.round(heroEl.offsetHeight * 0.28))) : 280;
+        shouldShow = (window.scrollY || 0) >= heroThreshold;
+      }
+    }
+
+    mobileQuickBar.classList.toggle('is-visible', shouldShow);
+    mobileQuickBar.setAttribute('aria-hidden', String(!shouldShow));
+  }
+
+  if (mobileQuickPackagesBtn) {
+    mobileQuickPackagesBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openView('contact', mobileQuickPackagesBtn);
+      const contactPanel = document.getElementById('contact');
+      if (contactPanel) {
+        requestAnimationFrame(() => {
+          contactPanel.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        });
+      }
+    });
+  }
+
+  let quickBarScrollTicking = false;
+  window.addEventListener('scroll', () => {
+    if (quickBarScrollTicking) return;
+    quickBarScrollTicking = true;
+    requestAnimationFrame(() => {
+      syncMobileQuickBar();
+      quickBarScrollTicking = false;
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    syncMobileQuickBar();
+    if (window.innerWidth > 768) {
+      document.querySelectorAll(`${MOBILE_GLASS_SELECTOR}.mobile-reveal-ready`).forEach(card => {
+        card.classList.remove('mobile-reveal-ready', 'is-revealed');
+      });
+    }
+  }, { passive: true });
 
   // Keyboard accessibility (Escape + Left/Right arrow navigation in Case Study Modal)
   window.addEventListener('keydown', (e) => {
@@ -3129,8 +3251,10 @@
     initHeroInteractiveControls();
     setProjectFilter('systems', { animate: false }); // Default Work tab: Business Systems & Apps
     initSectionScrollAndObservers();
+    initMobileGlassReveals();
     syncWhatsAppBriefUrl();
     handleDeepLinkHash(); // Support direct shareable links like #work/shakir-hotel
+    syncMobileQuickBar();
   });
 
   window.addEventListener('load', () => {

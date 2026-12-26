@@ -81,8 +81,8 @@
     }
   </script>
   <link rel="preload" as="image" href="frames/frame_0001.webp" fetchpriority="high">
-  <link rel="preload" as="style" href="style.min.css?v=studio36">
-  <link rel="stylesheet" href="style.min.css?v=studio36">
+  <link rel="preload" as="style" href="style.min.css?v=studio37">
+  <link rel="stylesheet" href="style.min.css?v=studio37">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style"
@@ -357,7 +357,7 @@
 
     @media (max-width: 768px) {
       .hero-section {
-        padding: 10px 14px 28px !important;
+        padding: 12px 18px 92px !important;
         gap: 18px !important;
       }
 
@@ -388,7 +388,7 @@
       }
 
       .hero-services-bar {
-        font-size: 0.66rem !important;
+        font-size: 0.67rem !important;
         gap: 4px 6px !important;
         white-space: nowrap !important;
       }
@@ -413,16 +413,20 @@
       }
 
       .hero-left-content {
-        padding: 22px 18px !important;
+        padding: 22px 20px !important;
       }
 
       .hero-cta-group {
         flex-direction: column !important;
+        gap: 10px !important;
       }
 
       .hero-cta-group .btn-primary,
       .hero-cta-group .btn-secondary {
         width: 100% !important;
+        min-height: 46px !important;
+        padding: 12px 18px !important;
+        font-size: 0.88rem !important;
       }
 
       .stats-glass-bar {
@@ -2448,13 +2452,26 @@
     </div>
   </div>
 
+  <!-- Sticky Mobile-Only Bottom Quick Bar (Hidden on desktop >= 769px & near Contact/Footer) -->
+  <nav class="mobile-quick-bar" id="mobile-quick-bar" aria-label="Quick mobile actions" aria-hidden="true">
+    <a href="#contact" class="mobile-quick-btn mobile-quick-packages" id="mobile-quick-packages">
+      <span>Packages</span>
+    </a>
+    <span class="mobile-quick-divider" aria-hidden="true"></span>
+    <a href="https://wa.me/923130267697?text=Hi%20Imran%2C%20I%27d%20like%20to%20discuss%20a%20project."
+      class="mobile-quick-btn mobile-quick-whatsapp" target="_blank" rel="noopener noreferrer">
+      <span>WhatsApp</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </nav>
+
   <!-- Subtle Contact Form Confirmation Toast -->
   <div class="contact-toast" id="contact-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
     <span class="contact-toast-dot" aria-hidden="true"></span>
     <span class="contact-toast-text" id="contact-toast-text">Brief received — I'll reply within 24 hours.</span>
   </div>
 
-  <script src="script.min.js?v=studio35" defer></script>
+  <script src="script.min.js?v=studio37" defer></script>
 </body>
 
 </html>
