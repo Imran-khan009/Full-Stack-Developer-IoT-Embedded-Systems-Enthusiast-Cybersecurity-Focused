@@ -9082,7 +9082,6 @@ body,
 .service-card,
 .experience-card,
 .builder-switcher-card,
-.process-strip,
 .skill-filter-bar,
 .demo-available-row,
 .contact-form,
@@ -9378,6 +9377,82 @@ html.hero-static-mode .hero-poster-img {
 
 .service-card.service-card-primary {
   padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Uniform Desktop Baselines for Services 01–03 Titles & Descriptions */
+.service-card.service-card-primary h3 {
+  min-height: 2.65em;
+  display: flex;
+  align-items: flex-start;
+  margin: 4px 0 10px;
+  font-size: 1.28rem;
+  line-height: 1.28;
+}
+
+.service-card.service-card-primary .service-description {
+  min-height: 4.8em;
+  margin-bottom: 18px;
+  font-size: 0.87rem;
+  line-height: 1.58;
+}
+
+/* Borderless Editorial Feature Lines (Matching TIER 01–03 Project Packages) */
+.service-feature-list {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.service-feature-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #B5ADA5;
+  background: transparent;
+  border: none;
+  transition: color 0.25s ease;
+}
+
+.service-feature-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: rgba(236, 109, 58, 0.58);
+  font-weight: 500;
+}
+
+.service-card.service-card-primary:hover .service-feature-list li {
+  color: #DCD4CC;
+}
+
+/* Uniform Flat Matte #110E0C Borders on All 3 "How I Work" Steps (Hover Highlight Only) */
+.process-steps-grid .process-step,
+.process-steps-grid .process-step:last-child {
+  background: #110E0C !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .process-steps-grid .process-step:hover {
+    border-color: rgba(236, 109, 58, 0.38) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 213, 168, 0.12) !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .service-card.service-card-primary h3,
+  .service-card.service-card-primary .service-description {
+    min-height: 0;
+  }
 }
 
 .service-card.service-card-primary .service-tags li {
