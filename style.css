@@ -9566,14 +9566,16 @@ html.hero-static-mode .hero-poster-img {
 .walkthrough-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: 20px;
 }
 
 .walkthrough-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   min-width: 0;
-  padding: 24px;
+  padding: 26px;
   background: #110E0C;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
@@ -9587,36 +9589,28 @@ html.hero-static-mode .hero-poster-img {
 
 .walkthrough-card-top {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+  min-height: 24px;
 }
 
-.walkthrough-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+.walkthrough-index {
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent-orange-bright);
-}
-
-.walkthrough-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #EC6D3A;
+  letter-spacing: 0.12em;
+  color: rgba(236, 109, 58, 0.85);
+  white-space: nowrap;
 }
 
 .walkthrough-platform {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: #B5ADA5;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.02);
@@ -9627,92 +9621,46 @@ html.hero-static-mode .hero-poster-img {
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.28;
   color: #F5F2EE;
   margin: 0 0 6px;
 }
 
 .walkthrough-metric {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: #E7B894;
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   line-height: 1.45;
 }
 
 .walkthrough-desc {
   font-size: 0.85rem;
-  line-height: 1.58;
+  line-height: 1.6;
   color: #B5ADA5;
-  margin: 0 0 16px;
+  margin: 0 0 22px;
   flex: 1;
 }
 
-.walkthrough-details {
-  margin-bottom: 18px;
-  padding: 10px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  background: rgba(8, 6, 5, 0.65);
-}
-
-.walkthrough-details summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: #D7CFC8;
-  user-select: none;
-}
-
-.walkthrough-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.walkthrough-details summary::after {
-  content: '+';
-  font-size: 0.9rem;
-  color: var(--accent-orange-bright);
-  line-height: 1;
-}
-
-.walkthrough-details[open] summary::after {
-  content: '−';
-}
-
-.walkthrough-details-body {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.walkthrough-details-body p {
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: #9C948C;
-  margin: 0;
-}
-
 .walkthrough-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
 }
 
 .walkthrough-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 9px 10px;
-  border-radius: 9px;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.03);
   color: #F5F2EE;
-  font-size: 0.77rem;
+  font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
