@@ -548,6 +548,7 @@
   const SECTION_STAGGER_SELECTOR = [
     '.about-summary',
     '.about-entry',
+    '.cert-card',
     '.cert-chip',
     '.institution-panel',
     '.flagship-card:not([hidden])',
