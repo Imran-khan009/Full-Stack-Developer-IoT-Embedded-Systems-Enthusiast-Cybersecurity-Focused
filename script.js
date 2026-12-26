@@ -926,6 +926,7 @@
       ],
       inquirySystem: 'Restaurant QR Ordering & POS System (like Shakir Hotel)',
       inquiryService: 'Business App / POS',
+      pageUrl: '/projects/restaurant-pos/',
       hideGithubLink: true
     },
     'sabzi-hisab': {
@@ -956,6 +957,7 @@
       ],
       inquirySystem: 'Wholesale Ledger, Billing & Cash App (like Sabzi Hisab)',
       inquiryService: 'Business App / POS',
+      pageUrl: '/projects/wholesale-ledger/',
       hideGithubLink: true
     },
     'gbhs-school-system': {
@@ -987,6 +989,40 @@
         { src: 'assets/projects/systems/school-dark-mode.jpg', label: 'Dark Mode RBAC' }
       ],
       inquirySystem: 'School Record & Attendance Management System (like GBHS)',
+      inquiryService: 'Business App / POS',
+      pageUrl: '/projects/school-system/',
+      hideGithubLink: true
+    },
+    'yahya-fitness': {
+      title: 'Yahya Fitness — Gym, Boxing & Karate Management System',
+      subtitle: 'Multi-section club management software running Web/PWA, Windows desktop installer (.exe), and Android app (.apk) for 2,377+ real members across Gym, Boxing, and Karate sections.',
+      category: 'Gym & Club Management · Web · .exe · .apk',
+      status: 'DEPLOYED',
+      statusKind: 'deployed',
+      metaRole: 'Solo Developer',
+      metaType: 'Cross-Platform Club ERP',
+      metaStack: 'Web/PWA · Windows .exe · Android APK',
+      whatWasBuilt: [
+        'Dual-axis Revenue & Check-In trend analytics with Gym, Boxing, and Karate section isolation for owner and front-desk staff.',
+        'Fast Check-In Desk with 5:00 AM daily rollover, instant active/expired/due status badges, and offline-ready sync.',
+        'Pending Dues tracking, POS Supplement Shop with automatic stock deduction, Lockers management, and monthly Expenses & P&L reporting.',
+        'Safe member removal/archive workflows, thermal receipt printing, and one-tap WhatsApp renewal reminders.'
+      ],
+      components: ['2,377+ Real Members', 'Gym · Boxing · Karate', 'Dual-Axis Analytics', '5:00 AM Rollover Desk', 'Pending Dues & Archive', 'POS Supplement Shop', 'Lockers Management', 'Expenses & P&L', 'Offline-Ready Sync', '1-Tap WhatsApp Reminders'],
+      stackNote: 'Shipped as a unified Web/PWA, Windows desktop installer (.exe), and Android app (.apk) so reception counters and owners stay synced even during brief internet outages.',
+      mediaFilename: 'assets/projects/systems/yahya-fitness-dashboard.png',
+      mediaInfo: 'Owner Analytics Dashboard, Club Banner, and Mobile Companion App.',
+      circuitDiagram: 'assets/projects/systems/yahya-fitness-dashboard.png',
+      diagramCaption: 'Yahya Fitness — Dual-Axis Revenue & Check-In Analytics Dashboard',
+      gallery: [
+        { src: 'assets/projects/systems/yahya-fitness-dashboard.png', label: 'Owner Dashboard' },
+        { src: 'assets/projects/systems/yahya-fitness-banner.webp', label: 'Club Desk Preview' },
+        { src: 'assets/projects/systems/yahya-fitness-mobile.webp', label: 'Android APK View' }
+      ],
+      liveUrl: 'https://wa.me/923130267697?text=Assalam%20o%20Alaikum%20Engr.%20Imran%20Khan%2C%20I%20saw%20the%20Yahya%20Fitness%20case%20study%20and%20want%20custom%20gym%2Fclub%20management%20software.',
+      liveLabel: 'Inquire on WhatsApp ↗',
+      pageUrl: '/projects/yahya-fitness/',
+      inquirySystem: 'Gym, Boxing & Karate Management System (like Yahya Fitness)',
       inquiryService: 'Business App / POS',
       hideGithubLink: true
     },
@@ -1473,6 +1509,7 @@
     'shakir-hotel',
     'sabzi-hisab',
     'gbhs-school-system',
+    'yahya-fitness',
     'smart-irrigation',
     'home-automation',
     'rc-robot-car',
@@ -1485,6 +1522,7 @@
     'shakir-hotel': 'Shakir Hotel POS',
     'sabzi-hisab': 'Sabzi Hisab ERP',
     'gbhs-school-system': 'GBHS School System',
+    'yahya-fitness': 'Yahya Fitness',
     'smart-irrigation': 'Smart Agriculture IoT',
     'home-automation': 'Smart Home Automation',
     'rc-robot-car': 'RF Robot Car',
@@ -1498,6 +1536,7 @@
     'shakir-hotel': 'shakir-hotel',
     'sabzi-hisab': 'sabzi-hisab',
     'gbhs-school-system': 'school-system',
+    'yahya-fitness': 'yahya-fitness',
     'custom-websites': 'noorbal',
     'sengr-demo': 'sengr-demo',
     'ecommerce-projects': 'bizora',
@@ -1516,9 +1555,10 @@
   });
 
   const RELATED_PROJECTS_MAP = {
-    'shakir-hotel': ['sabzi-hisab', 'gbhs-school-system'],
-    'sabzi-hisab': ['shakir-hotel', 'ecommerce-projects'],
-    'gbhs-school-system': ['shakir-hotel', 'modular-arduino-esp32'],
+    'shakir-hotel': ['yahya-fitness', 'sabzi-hisab'],
+    'sabzi-hisab': ['shakir-hotel', 'yahya-fitness'],
+    'gbhs-school-system': ['yahya-fitness', 'shakir-hotel'],
+    'yahya-fitness': ['shakir-hotel', 'gbhs-school-system'],
     'smart-irrigation': ['home-automation', 'modular-arduino-esp32'],
     'home-automation': ['smart-irrigation', 'rc-robot-car'],
     'rc-robot-car': ['smart-irrigation', 'home-automation'],
@@ -1664,7 +1704,15 @@
     }
 
     if (modalGithubLink) {
-      if (data.hideGithubLink) {
+      if (data.pageUrl && data.hideGithubLink) {
+        modalGithubLink.style.display = 'inline-flex';
+        const ghLabel = modalGithubLink.querySelector('span');
+        modalGithubLink.href = data.pageUrl;
+        modalGithubLink.removeAttribute('target');
+        modalGithubLink.removeAttribute('rel');
+        delete modalGithubLink.dataset.drawerContactAction;
+        if (ghLabel) ghLabel.textContent = 'Full Case Study Page ↗';
+      } else if (data.hideGithubLink) {
         modalGithubLink.style.display = 'none';
       } else {
         modalGithubLink.style.display = 'inline-flex';
@@ -2798,20 +2846,20 @@
       exampleLabel: 'See Matching Example'
     },
     gym: {
-      title: 'Gym Membership & Fee Manager (Demo)',
-      summary: 'Track active members, monthly fee due dates, check-ins, and renewal receipts without paper cards.',
+      title: 'Gym, Boxing & Karate Management System',
+      summary: 'Multi-section club management software running Web/PWA, Windows desktop (.exe), and Android (.apk) for thousands of members—built and proven on Yahya Fitness (2,377+ real members).',
       deliverables: [
-        'Member list with active plan, join date, and due-fee status',
-        'Monthly fee due alerts and quick receipt tracking',
-        'Daily check-in log and WhatsApp renewal message shortcuts',
-        'Monthly totals, Excel backup, and phone or counter PC access'
+        'Fast Check-In Desk with 5:00 AM daily rollover and offline-ready sync',
+        'Dual-axis Revenue & Check-In trend analytics plus section-locked staff access',
+        'Pending dues tracking, POS Supplement Shop, Lockers, and Expenses & P&L',
+        'Safe member removal/archive and one-tap WhatsApp renewal reminders'
       ],
-      platforms: ['Web', 'Local WiFi', 'Android APK'],
-      timeline: '1–2 Weeks',
-      prefill: 'Gym Membership & Fee Manager',
+      platforms: ['Web / PWA', 'Windows .exe', 'Android APK'],
+      timeline: '2–3 Weeks',
+      prefill: 'Gym, Boxing & Karate Management System (like Yahya Fitness)',
       service: 'Business App / POS',
-      exampleProject: '',
-      exampleLabel: 'Request Demo'
+      exampleProject: 'yahya-fitness',
+      exampleLabel: 'See Yahya Fitness Case Study'
     },
     website: {
       title: 'Business Website or Online Storefront',
@@ -2907,7 +2955,7 @@
     builderExampleBtn.addEventListener('click', () => {
       const targetProj = builderExampleBtn.dataset.exampleProject || '';
       if (targetProj && PROJECTS_DATA[targetProj]) {
-        const isSystem = ['shakir-hotel', 'sabzi-hisab', 'gbhs-school-system'].includes(targetProj);
+        const isSystem = ['shakir-hotel', 'sabzi-hisab', 'gbhs-school-system', 'yahya-fitness'].includes(targetProj);
         setProjectFilter(isSystem ? 'systems' : 'all');
         openView('work', builderExampleBtn);
         openProjectDetail(targetProj, builderExampleBtn);
@@ -2930,7 +2978,7 @@
       const slug = workMatch[1].toLowerCase();
       const projectId = SLUG_TO_PROJECT_ID[slug];
       if (projectId && PROJECTS_DATA[projectId]) {
-        const isSystem = ['shakir-hotel', 'sabzi-hisab', 'gbhs-school-system'].includes(projectId);
+        const isSystem = ['shakir-hotel', 'sabzi-hisab', 'gbhs-school-system', 'yahya-fitness'].includes(projectId);
         setProjectFilter(isSystem ? 'systems' : 'all');
         openView('work');
         openProjectDetail(projectId, null, { skipHash: true });

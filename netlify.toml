@@ -1,3 +1,28 @@
+[[redirects]]
+  from = "/resume"
+  to = "/resume.html"
+  status = 200
+
+[[redirects]]
+  from = "/projects/yahya-fitness"
+  to = "/projects/yahya-fitness/"
+  status = 301
+
+[[redirects]]
+  from = "/projects/restaurant-pos"
+  to = "/projects/restaurant-pos/"
+  status = 301
+
+[[redirects]]
+  from = "/projects/wholesale-ledger"
+  to = "/projects/wholesale-ledger/"
+  status = 301
+
+[[redirects]]
+  from = "/projects/school-system"
+  to = "/projects/school-system/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
