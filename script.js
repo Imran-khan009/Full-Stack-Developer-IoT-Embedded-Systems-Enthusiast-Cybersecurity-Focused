@@ -1266,7 +1266,7 @@
       githubUrl: 'https://github.com/Imran-khan009/NOORBAL-WEB'
     },
     'sengr-demo': {
-      title: 'S • ENGR — Portfolio & Services Website Demo',
+      title: 'S-ENGR — Portfolio & Services Website Demo',
       subtitle: 'Alternate multi-section personal brand and services site built as a live UI demo.',
       category: 'Web UI Demo · Live',
       status: 'LIVE DEMO',
@@ -1287,8 +1287,8 @@
       mediaFilename: 'assets/projects/noorbal-landing.png',
       mediaInfo: 'Live interactive portfolio & services UI demo on Netlify.',
       circuitDiagram: 'assets/projects/noorbal-landing.png',
-      diagramCaption: 'S • ENGR — Live Website UI Demo',
-      inquirySystem: 'Portfolio / Services Website (like S • ENGR Demo)',
+      diagramCaption: 'S-ENGR — Live Website UI Demo',
+      inquirySystem: 'Portfolio / Services Website (like S-ENGR Demo)',
       inquiryService: 'Web Platform'
     },
     'portfolio-website': {
@@ -1535,7 +1535,7 @@
     'home-automation': 'Smart Home Automation',
     'rc-robot-car': 'RF Robot Car',
     'custom-websites': 'Noorbal Web Platform',
-    'sengr-demo': 'S • ENGR Live Demo',
+    'sengr-demo': 'S-ENGR Live Demo',
     'ecommerce-projects': 'Bizora Storefront',
     'modular-arduino-esp32': 'Modular IoT Labs'
   };
@@ -2886,7 +2886,7 @@
       exampleLabel: 'See Matching Example',
       proofLinks: [
         { label: 'Live Example: NOORBAL Storefront ↗', href: 'https://noorbal.netlify.app/' },
-        { label: 'Live Demo: S • ENGR UI Demo ↗', href: 'https://sengr.netlify.app/' }
+        { label: 'Live Demo: S-ENGR UI Demo ↗', href: 'https://sengr.netlify.app/' }
       ]
     }
   };

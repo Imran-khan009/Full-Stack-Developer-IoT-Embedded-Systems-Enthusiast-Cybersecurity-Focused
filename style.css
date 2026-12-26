@@ -2151,37 +2151,22 @@ body.view-open .mobile-nav-drawer {
 .certification-list span {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  background: rgba(18, 14, 12, 0.85);
-  color: #e5e7eb;
-  font-size: 0.86rem;
+  padding: 13px 16px 13px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 2px solid rgba(236, 109, 58, 0.45);
+  border-radius: 10px;
+  background: #110E0C;
+  color: #E5DFD8;
+  font-size: 0.85rem;
   font-weight: 500;
   line-height: 1.4;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: all 0.25s ease;
-}
-
-.certification-list span::before {
-  content: '';
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ff6a3d;
-  box-shadow: 0 0 8px #ff6a3d;
-  flex-shrink: 0;
+  transition: border-color 0.25s ease, color 0.25s ease;
 }
 
 .certification-list span:hover {
-  border-color: rgba(255, 106, 61, 0.5);
-  background: rgba(255, 106, 61, 0.1);
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 106, 61, 0.2);
+  border-color: rgba(255, 255, 255, 0.16);
+  border-left-color: #EC6D3A;
+  color: #F5F2EE;
 }
 
 .contact-form {
@@ -6633,14 +6618,12 @@ button.tech-icon-pill:focus-visible {
 }
 
 .builder-deliverables li::before {
-  content: '';
+  content: '—';
   position: absolute;
   left: 0;
-  top: 7px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-orange);
+  top: 0;
+  color: rgba(236, 109, 58, 0.62);
+  font-weight: 500;
 }
 
 .builder-preview-aside {
@@ -9478,21 +9461,19 @@ html.hero-static-mode .hero-poster-img {
 
 .package-list li {
   position: relative;
-  padding-left: 16px;
+  padding-left: 18px;
   font-size: 0.85rem;
   line-height: 1.5;
   color: #B5ADA5;
 }
 
 .package-list li::before {
-  content: '';
+  content: '—';
   position: absolute;
   left: 0;
-  top: 0.56em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(236, 109, 58, 0.75);
+  top: 0;
+  color: rgba(236, 109, 58, 0.58);
+  font-weight: 500;
 }
 
 .package-cta {
@@ -9825,6 +9806,13 @@ html.hero-static-mode .hero-poster-img {
     width: 34%;
     max-width: 138px;
     min-width: 96px;
+  }
+
+  /* Prevent mid-sentence ellipsis truncation on narrow mobile viewports */
+  .flagship-desc {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
   }
 }
 
