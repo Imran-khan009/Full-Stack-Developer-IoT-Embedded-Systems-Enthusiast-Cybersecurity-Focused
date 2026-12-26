@@ -9723,3 +9723,27 @@ html.hero-static-mode .hero-poster-img {
     grid-template-columns: 1fr;
   }
 }
+
+/* Yahya Fitness Card: Prevent horizontal clipping of "YAHYA FITNESS" title in preview frame */
+[data-project-id="yahya-fitness"] .device-phone-overlay {
+  width: 32%;
+  max-width: 158px;
+  min-width: 108px;
+  background: #0A0807;
+}
+
+[data-project-id="yahya-fitness"] .device-phone-overlay img {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: center;
+  background: #0A0807;
+}
+
+@media (max-width: 768px) {
+  [data-project-id="yahya-fitness"] .device-phone-overlay {
+    width: 34%;
+    max-width: 138px;
+    min-width: 96px;
+  }
+}
