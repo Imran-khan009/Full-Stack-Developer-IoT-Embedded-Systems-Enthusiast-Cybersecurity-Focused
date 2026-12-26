@@ -557,6 +557,7 @@
     '.additional-support-strip',
     '.process-step',
     '.experience-card:not([hidden])',
+    '.package-card',
     '.contact-form',
     '.contact-info-card',
     '.social-link'

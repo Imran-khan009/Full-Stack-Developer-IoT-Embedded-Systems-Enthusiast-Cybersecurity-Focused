@@ -9273,3 +9273,196 @@ html.hero-static-mode .hero-poster-img {
     border-top: none;
   }
 }
+
+/* ==========================================================================
+   3-Tier Project Packages Strip (Above Contact Form)
+   ========================================================================== */
+.packages-strip {
+  margin-bottom: 56px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.packages-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.packages-heading {
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #F5F2EE;
+  margin-top: 6px;
+}
+
+.packages-strip-sub {
+  font-size: 0.9rem;
+  color: #B5ADA5;
+  max-width: 380px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.package-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px;
+  background: #110E0C;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.package-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.package-card-featured {
+  border-color: rgba(236, 109, 58, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 213, 168, 0.08);
+}
+
+.package-card-featured:hover {
+  border-color: rgba(236, 109, 58, 0.52);
+}
+
+.package-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.package-tier-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent-orange-bright);
+}
+
+.package-timeline {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #B5ADA5;
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  white-space: nowrap;
+}
+
+.package-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: #F5F2EE;
+  margin: 0 0 6px;
+}
+
+.package-quote-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #B5ADA5;
+  margin: 0 0 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.package-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+.package-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #B5ADA5;
+}
+
+.package-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(236, 109, 58, 0.75);
+}
+
+.package-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #F5F2EE;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+
+.package-cta:hover {
+  border-color: rgba(236, 109, 58, 0.45);
+  background: rgba(236, 109, 58, 0.08);
+  color: #FFFFFF;
+}
+
+.package-cta-primary {
+  background: #EC6D3A;
+  border-color: #EC6D3A;
+  color: #080605;
+}
+
+.package-cta-primary:hover {
+  background: #F48950;
+  border-color: #F48950;
+  color: #080605;
+}
+
+@media (max-width: 960px) {
+  .packages-strip {
+    margin-bottom: 40px;
+    padding-bottom: 36px;
+  }
+
+  .packages-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .package-card {
+    padding: 22px;
+  }
+}
