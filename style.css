@@ -9597,13 +9597,15 @@ html.hero-static-mode .hero-poster-img {
   min-height: 24px;
 }
 
-.walkthrough-index {
+.walkthrough-status {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  color: rgba(236, 109, 58, 0.85);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-orange-bright);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .walkthrough-platform {
