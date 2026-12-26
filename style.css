@@ -7284,60 +7284,70 @@ button.tech-icon-pill:focus-visible {
   overflow: hidden;
 }
 
-/* Bottom Hairline Footer Row (Platform Badge Left | View Case Study → Right) */
+/* Bottom Hairline Footer Row (Clean Muted Meta Left | Single Crisp CTA Right) */
 .flagship-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255, 245, 235, 0.08);
+  gap: 16px;
+  flex-wrap: nowrap;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .flagship-platform-badge {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  color: rgba(250, 246, 241, 0.64);
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 245, 235, 0.03);
-  border: 1px solid rgba(255, 245, 235, 0.08);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: #9E968E;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .flagship-footer-cta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: none;
-  padding: 4px 0;
-  color: var(--text-white);
+  justify-content: center;
+  gap: 7px;
+  background: rgba(236, 109, 58, 0.08);
+  border: 1px solid rgba(236, 109, 58, 0.35);
+  border-radius: 9px;
+  padding: 8px 15px;
+  color: #F5F2EE;
   font-family: var(--font-main);
-  font-size: 0.84rem;
+  font-size: 0.81rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .flagship-footer-cta .cta-arrow {
   display: inline-block;
   color: var(--accent-orange-bright);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
 }
 
 .flagship-card:hover .flagship-footer-cta,
 .flagship-footer-cta:hover,
 .demo-available-row:hover .flagship-footer-cta {
-  color: var(--accent-orange-light);
+  background: #EC6D3A;
+  border-color: #EC6D3A;
+  color: #080605;
 }
 
 .flagship-card:hover .flagship-footer-cta .cta-arrow,
 .flagship-footer-cta:hover .cta-arrow,
 .demo-available-row:hover .flagship-footer-cta .cta-arrow {
   transform: translateX(4px);
+  color: #080605;
 }
 
 /* Harmonize "What Are You Building?" inner panel & Gym row */
@@ -7380,14 +7390,30 @@ button.tech-icon-pill:focus-visible {
   }
 
   .flagship-card-footer {
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-wrap: nowrap;
+    gap: 12px;
     padding-top: 14px;
   }
 
   .demo-row-cta {
     width: 100%;
     justify-content: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 479px) {
+  .flagship-card-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .flagship-platform-badge {
+    white-space: normal;
+  }
+
+  .flagship-footer-cta {
+    width: 100%;
     min-height: 44px;
   }
 }
@@ -8527,49 +8553,69 @@ button.stat-card:focus-visible .stat-cue-arrow {
 .cs-modal-topbar {
   position: sticky;
   top: 0;
-  z-index: 15;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 14px 22px !important;
+  padding: 14px 20px !important;
   margin: 0 !important;
-  background: rgba(13, 10, 8, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 245, 235, 0.07) !important;
+  background: rgba(17, 14, 12, 0.92) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 .cs-topbar-left {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.cs-window-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
-.cs-window-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 245, 235, 0.18);
+.cs-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F5F2EE;
+  font-family: var(--font-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
-.cs-window-dots span:first-child {
-  background: rgba(236, 109, 58, 0.55);
+.cs-back-btn:hover {
+  border-color: rgba(236, 109, 58, 0.52);
+  background: rgba(236, 109, 58, 0.1);
+  color: #FFD5A8;
 }
 
-.cs-topbar-left .modal-eyebrow {
-  margin: 0 !important;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: rgba(250, 246, 241, 0.56);
+.cs-back-label-mobile {
+  display: none;
+}
+
+.cs-topbar-center {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.cs-topbar-title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #B5ADA5;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -8580,6 +8626,31 @@ button.stat-card:focus-visible .stat-cue-arrow {
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.cs-close-circle {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #F5F2EE !important;
+  font-size: 1.35rem !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease !important;
+}
+
+.cs-close-circle:hover {
+  border-color: rgba(236, 109, 58, 0.55) !important;
+  background: rgba(236, 109, 58, 0.12) !important;
+  color: #FFD5A8 !important;
 }
 
 .cs-modal-body {
@@ -8912,23 +8983,21 @@ button.stat-card:focus-visible .stat-cue-arrow {
 @media (max-width: 768px) {
   .cs-modal-topbar {
     padding: 12px 16px !important;
-  }
-
-  .cs-window-dots {
-    display: none;
+    gap: 10px;
   }
 
   .cs-topbar-left {
-    display: none;
+    display: inline-flex;
   }
 
   .cs-topbar-right {
-    width: 100%;
+    width: auto;
     justify-content: flex-end;
+    gap: 8px;
   }
 
   .cs-topbar-right .media-capsule-switcher {
-    margin-right: auto;
+    margin-right: 0;
   }
 
   .cs-modal-body {
@@ -9098,8 +9167,28 @@ body,
 }
 
 .cs-modal-topbar {
-  background: rgba(11, 8, 7, 0.94);
+  background: rgba(17, 14, 12, 0.92) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+@media (max-width: 639px) {
+  .cs-back-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+  }
+
+  .cs-back-label-desktop {
+    display: none;
+  }
+
+  .cs-back-label-mobile {
+    display: inline;
+  }
+
+  .cs-topbar-center {
+    display: none;
+  }
 }
 
 /* Clean Dark Bezel Preview Container (zero cropping, subtle inner hairline, generous padding) */
@@ -9730,6 +9819,7 @@ html.hero-static-mode .hero-poster-img {
   margin-top: 64px;
   padding-top: 48px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: visible;
 }
 
 .walkthroughs-head {
@@ -9738,7 +9828,7 @@ html.hero-static-mode .hero-poster-img {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px 24px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .walkthroughs-heading {
@@ -9759,27 +9849,124 @@ html.hero-static-mode .hero-poster-img {
 }
 
 .walkthrough-grid {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 20px;
+  padding: 12px 6px 16px;
+  margin: -12px -6px -16px;
+  overflow: visible;
 }
 
+/* Smoked Dark Glass + Diagonal Mirror Sheen (matching TIER 01–03) */
 .walkthrough-card {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   height: 100%;
   min-width: 0;
   padding: 26px;
-  background: #110E0C;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(17, 14, 12, 0.72);
+  background-image:
+    linear-gradient(120deg, transparent 28%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 245, 235, 0.025) 54%, transparent 72%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 38%, transparent 100%);
+  background-size: 260% 100%, 100% 100%;
+  background-position: 120% 0, 0 0;
+  background-repeat: no-repeat;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 16px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 32px rgba(0, 0, 0, 0.28);
+  transform: translateY(0) scale(1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.38s ease,
+              opacity 0.35s ease,
+              background-color 0.35s ease,
+              background-position 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.walkthrough-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+/* Razor-thin 1px polished top-edge specular reflection */
+.walkthrough-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 245, 235, 0.22) 32%,
+    rgba(255, 213, 168, 0.34) 50%,
+    rgba(255, 245, 235, 0.22) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.85;
+  transition: opacity 0.35s ease, background 0.35s ease;
+}
+
+/* Luxury Desktop-Only Spotlight Lift, Zoom, Sheen Sweep & Sibling Recede */
+@media (hover: hover) and (pointer: fine) {
+  .walkthrough-grid:has(.walkthrough-card:hover) .walkthrough-card:not(:hover) {
+    opacity: 0.72;
+    transform: scale(0.985);
+  }
+
+  .walkthrough-card:hover {
+    transform: translateY(-10px) scale(1.035);
+    z-index: 10;
+    will-change: transform;
+    background-color: rgba(22, 17, 14, 0.84);
+    background-position: -35% 0, 0 0;
+    border-color: rgba(236, 109, 58, 0.55);
+    box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.88),
+                0 0 0 1px rgba(236, 109, 58, 0.16),
+                0 0 42px -12px rgba(236, 109, 58, 0.22);
+  }
+
+  .walkthrough-card:hover::before {
+    opacity: 1;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 224, 192, 0.42) 26%,
+      rgba(255, 200, 150, 0.75) 50%,
+      rgba(255, 224, 192, 0.42) 74%,
+      transparent 100%
+    );
+  }
+
+  .walkthrough-card:hover .walkthrough-btn-primary {
+    border-color: rgba(236, 109, 58, 0.6);
+    background: rgba(236, 109, 58, 0.22);
+    color: #FFFFFF;
+  }
+
+  .walkthrough-card:hover .walkthrough-btn-primary:hover {
+    background: #EC6D3A;
+    border-color: #EC6D3A;
+    color: #080605;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walkthrough-card,
+  .walkthrough-card::before {
+    transition: none !important;
+  }
+
+  .walkthrough-card:hover,
+  .walkthrough-grid:has(.walkthrough-card:hover) .walkthrough-card:not(:hover) {
+    transform: none !important;
+    background-position: 120% 0, 0 0 !important;
+  }
 }
 
 .walkthrough-card-top {
@@ -9961,20 +10148,18 @@ html.hero-static-mode .hero-poster-img {
 }
 
 /* ==========================================================================
-   Level 2: Light 1px Top-Edge Sheen ONLY (3 Services + 10 Flagship Work Cards)
+   Level 2: Light 1px Top-Edge Sheen ONLY (10 Flagship Work Cards)
    Zero backdrop-filter blur or glows for silky 60fps mobile scrolling.
    Level 3 (How I Work, Experience, Student Labs, Additional Support, Archive)
    remains flat clean matte #110E0C.
    ========================================================================== */
-.flagship-card,
-.service-card.service-card-primary {
+.flagship-card {
   position: relative;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-.flagship-card::before,
-.service-card.service-card-primary::before {
+.flagship-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -9992,18 +10177,121 @@ html.hero-static-mode .hero-poster-img {
   transition: background 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
-.flagship-card:hover,
-.service-card.service-card-primary:hover {
+.flagship-card:hover {
   border-color: rgba(236, 109, 58, 0.32) !important;
   box-shadow: inset 0 1px 0 rgba(255, 213, 168, 0.08) !important;
 }
 
-.flagship-card:hover::before,
-.service-card.service-card-primary:hover::before {
+.flagship-card:hover::before {
   background: linear-gradient(
     90deg,
     transparent 0%,
     rgba(255, 213, 168, 0.24) 50%,
     transparent 100%
   );
+}
+
+/* ==========================================================================
+   Smoked Dark Glass & Luxury Spotlight Hover — 3 Primary Services Cards ONLY
+   ("Additional Support" strip underneath stays flat matte #110E0C)
+   ========================================================================== */
+.services-grid.services-grid-core {
+  position: relative;
+  isolation: isolate;
+  align-items: stretch;
+  padding: 12px 6px 16px;
+  margin: -12px -6px -16px;
+  overflow: visible;
+}
+
+.service-card.service-card-primary {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  background-color: rgba(17, 14, 12, 0.72) !important;
+  background-image:
+    linear-gradient(120deg, transparent 28%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 245, 235, 0.025) 54%, transparent 72%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 38%, transparent 100%) !important;
+  background-size: 260% 100%, 100% 100%;
+  background-position: 120% 0, 0 0;
+  background-repeat: no-repeat;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 32px rgba(0, 0, 0, 0.28) !important;
+  transform: translateY(0) scale(1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.38s ease,
+              opacity 0.35s ease,
+              background-color 0.35s ease,
+              background-position 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.service-card.service-card-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 245, 235, 0.22) 32%,
+    rgba(255, 213, 168, 0.34) 50%,
+    rgba(255, 245, 235, 0.22) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.85;
+  transition: opacity 0.35s ease, background 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .services-grid.services-grid-core:has(.service-card-primary:hover) .service-card-primary:not(:hover) {
+    animation: none !important;
+    opacity: 0.72 !important;
+    transform: scale(0.985) !important;
+  }
+
+  .service-card.service-card-primary:hover {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translateY(-10px) scale(1.035) !important;
+    z-index: 10;
+    will-change: transform;
+    background-color: rgba(22, 17, 14, 0.84) !important;
+    background-position: -35% 0, 0 0;
+    border-color: rgba(236, 109, 58, 0.55) !important;
+    box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.88),
+                0 0 0 1px rgba(236, 109, 58, 0.16),
+                0 0 42px -12px rgba(236, 109, 58, 0.22) !important;
+  }
+
+  .service-card.service-card-primary:hover::before {
+    opacity: 1;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 224, 192, 0.42) 26%,
+      rgba(255, 200, 150, 0.75) 50%,
+      rgba(255, 224, 192, 0.42) 74%,
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card.service-card-primary,
+  .service-card.service-card-primary::before {
+    transition: none !important;
+  }
+
+  .service-card.service-card-primary:hover,
+  .services-grid.services-grid-core:has(.service-card-primary:hover) .service-card-primary:not(:hover) {
+    transform: none !important;
+    background-position: 120% 0, 0 0 !important;
+  }
 }

@@ -61,11 +61,18 @@
 <body>
   <header class="case-header">
     <div class="case-header-inner">
-      <a class="case-brand" href="/">
-        <img src="/favicon.svg" alt="S-ENGRIK logo" width="28" height="28">
-        <span>S-ENGRIK</span>
-        <span class="case-brand-sub">/ CASE STUDY</span>
-      </a>
+      <div class="case-header-left">
+        <a class="case-back-btn" href="../../#work" data-case-back aria-label="Back to Work">
+          <span aria-hidden="true">←</span>
+          <span class="case-back-desktop">Back to Work</span>
+          <span class="case-back-mobile">Back</span>
+        </a>
+        <a class="case-brand" href="/">
+          <img src="/favicon.svg" alt="S-ENGRIK logo" width="28" height="28">
+          <span>S-ENGRIK</span>
+          <span class="case-brand-sub">/ CASE STUDY</span>
+        </a>
+      </div>
       <nav class="case-nav" aria-label="Case study navigation">
         <a class="case-nav-link" href="/#work">All Work</a>
         <a class="case-nav-link" href="/#skills">Services</a>
@@ -293,6 +300,13 @@
         </a>
       </div>
     </section>
+
+    <div class="case-bottom-back-bar">
+      <a class="case-back-btn case-back-btn-bottom" href="../../#work" data-case-back>
+        <span aria-hidden="true">←</span>
+        <span>Back to All Projects</span>
+      </a>
+    </div>
   </main>
 
   <footer class="case-footer">
@@ -324,6 +338,20 @@
           }
           if (expandLink) expandLink.href = btn.dataset.src;
           if (captionEl) captionEl.textContent = btn.dataset.caption || '';
+        });
+      });
+
+      document.querySelectorAll('[data-case-back]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (document.referrer) {
+            try {
+              var refUrl = new URL(document.referrer);
+              if (refUrl.origin === window.location.origin && window.history.length > 1) {
+                e.preventDefault();
+                window.history.back();
+              }
+            } catch (err) {}
+          }
         });
       });
     })();

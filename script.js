@@ -1625,11 +1625,22 @@
     return [nextId, prevId].filter((id, idx, arr) => id !== projectId && arr.indexOf(id) === idx).slice(0, 2);
   }
 
-  function syncModalHash(projectId) {
+  let savedWorkScrollTop = 0;
+  let savedWindowScrollY = 0;
+  let modalHistoryPushed = false;
+  let ignoreNextPopstate = false;
+
+  function syncModalHash(projectId, mode = 'replace') {
     const targetHash = projectId ? `#work/${getProjectSlug(projectId)}` : (activeView && activeView.id ? `#${activeView.id}` : '');
     if (window.location.hash !== targetHash) {
       try {
-        window.history.replaceState(null, '', targetHash || window.location.pathname + window.location.search);
+        const nextUrl = targetHash || window.location.pathname + window.location.search;
+        if (mode === 'push' && projectId) {
+          window.history.pushState({ caseStudyModal: true, projectId }, '', nextUrl);
+          modalHistoryPushed = true;
+        } else {
+          window.history.replaceState(projectId ? { caseStudyModal: true, projectId } : null, '', nextUrl);
+        }
       } catch {
         if (targetHash) window.location.hash = targetHash;
       }
@@ -1640,6 +1651,13 @@
     const data = PROJECTS_DATA[projectId];
     if (!data || !projectDetailModal) return;
 
+    const alreadyOpenBefore = projectDetailModal.classList.contains('active');
+    if (!alreadyOpenBefore) {
+      const workPanel = document.getElementById('work');
+      savedWorkScrollTop = workPanel ? workPanel.scrollTop : 0;
+      savedWindowScrollY = window.scrollY || 0;
+    }
+
     activeProjectId = projectId;
     if (!options.preserveTrigger) {
       activeProjectModalTrigger = trigger || document.activeElement;
@@ -1647,6 +1665,11 @@
 
     // Populate Dribbble-Grade Case Study Modal fields
     const modalCategory = document.getElementById('modal-project-category');
+    const modalTopbarTitle = document.getElementById('modal-topbar-title');
+    if (modalTopbarTitle) {
+      const shortName = (data.title || 'Project').split('—')[0].trim();
+      modalTopbarTitle.textContent = `${shortName} — Case Study`;
+    }
     const modalTitle = document.getElementById('modal-project-title');
     const modalSubtitle = document.getElementById('modal-project-subtitle');
     const modalStatus = document.getElementById('modal-status-badge');
@@ -1971,10 +1994,22 @@
     }
 
     if (!options.skipHash) {
-      syncModalHash(projectId);
+      syncModalHash(projectId, wasAlreadyOpen ? 'replace' : 'push');
     }
 
     if (projectModalClose && !options.skipFocus) projectModalClose.focus({ preventScroll: true });
+  }
+
+  function restoreWorkScrollPosition() {
+    const workPanel = document.getElementById('work');
+    requestAnimationFrame(() => {
+      if (workPanel && !workPanel.hidden) {
+        workPanel.scrollTop = savedWorkScrollTop;
+      }
+      if (window.innerWidth <= COMPACT_BREAKPOINT && savedWindowScrollY > 0) {
+        window.scrollTo(0, savedWindowScrollY);
+      }
+    });
   }
 
   function closeProjectDetail(options = {}) {
@@ -1987,14 +2022,41 @@
     resetSimulationPane();
     projectDetailModal.classList.remove('active');
     projectDetailModal.setAttribute('aria-hidden', 'true');
-    if (!options.skipHash) {
+
+    const shouldPopHistory = Boolean(modalHistoryPushed && !options.fromPopstate && !options.skipHash);
+    modalHistoryPushed = false;
+
+    if (shouldPopHistory) {
+      ignoreNextPopstate = true;
+      window.history.back();
+      setTimeout(() => { ignoreNextPopstate = false; }, 120);
+    } else if (!options.skipHash) {
       syncModalHash('');
     }
+
+    restoreWorkScrollPosition();
+
     if (!options.skipFocus && activeProjectModalTrigger && activeProjectModalTrigger.isConnected) {
       activeProjectModalTrigger.focus({ preventScroll: true });
     }
     activeProjectModalTrigger = null;
   }
+
+  const projectModalBack = document.getElementById('project-modal-back');
+  if (projectModalBack) projectModalBack.addEventListener('click', () => closeProjectDetail());
+
+  window.addEventListener('popstate', () => {
+    if (ignoreNextPopstate) {
+      ignoreNextPopstate = false;
+      return;
+    }
+    const modalOpen = Boolean(projectDetailModal && projectDetailModal.classList.contains('active'));
+    const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+    const isCaseStudyHash = /^work\/[a-z0-9-]+$/i.test(rawHash);
+    if (modalOpen && !isCaseStudyHash) {
+      closeProjectDetail({ fromPopstate: true, skipHash: true });
+    }
+  });
 
   const modalNavPrevBtn = document.getElementById('modal-nav-prev');
   const modalNavNextBtn = document.getElementById('modal-nav-next');
