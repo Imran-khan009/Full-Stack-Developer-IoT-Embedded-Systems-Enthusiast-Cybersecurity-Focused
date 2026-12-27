@@ -10143,6 +10143,66 @@ html.hero-static-mode .hero-poster-img {
   color: #080605;
 }
 
+/* Live Elfsight Google Reviews Container (Inside Client Feedback & Live Walkthroughs) */
+.google-reviews-shell {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 28px;
+  padding: 24px;
+  background: rgba(17, 14, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.google-reviews-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.google-reviews-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(236, 109, 58, 0.88);
+}
+
+.google-reviews-cta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-orange-bright);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.google-reviews-cta:hover {
+  color: #FFD5A8;
+}
+
+.google-reviews-embed {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .google-reviews-shell {
+    padding: 20px;
+    margin-top: 22px;
+  }
+}
+
 .walkthroughs-bridge {
   margin-top: 20px;
   padding: 16px 20px;

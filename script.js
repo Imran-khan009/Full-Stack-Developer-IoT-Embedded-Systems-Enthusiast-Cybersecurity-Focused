@@ -3068,6 +3068,22 @@
     }
 
     const sectionId = rawHash.toLowerCase();
+    if (sectionId === 'client-walkthroughs' || sectionId === 'google-reviews-widget') {
+      if (projectDetailModal && projectDetailModal.classList.contains('active')) {
+        closeProjectDetail({ skipHash: true });
+      }
+      openView('work');
+      requestAnimationFrame(() => {
+        const workPanel = document.getElementById('work');
+        const targetEl = document.getElementById(sectionId);
+        if (workPanel && targetEl) {
+          workPanel.scrollTop = Math.max(0, targetEl.offsetTop - 96);
+          if (typeof revealVisibleMobileCards === 'function') revealVisibleMobileCards(workPanel);
+        }
+      });
+      return;
+    }
+
     if (['about', 'work', 'skills', 'experience', 'contact'].includes(sectionId)) {
       if (projectDetailModal && projectDetailModal.classList.contains('active')) {
         closeProjectDetail({ skipHash: true });
