@@ -3255,6 +3255,79 @@
     }
   });
 
+  // --- Data-Driven Verified Google Business Profile Reviews (S-ENGRIK) ---
+  // Add future verified reviews as 1-line objects below.
+  const GOOGLE_REVIEWS = [
+    { name: 'Hameed Ullah', rating: 5, text: 'Very Nice Mr Imran khan.' },
+    { name: 'Faisal Mengal', rating: 5, text: '' },
+    { name: 'Zunash Mubashir', rating: 5, text: '' },
+    { name: 'Khalique Ibrahim', rating: 5, text: '' },
+    { name: 'Rahat Ali', rating: 5, text: '' },
+    { name: 'Rizwan', rating: 5, text: '' }
+  ];
+
+  function renderGoogleReviews() {
+    const grid = document.getElementById('google-reviews-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    GOOGLE_REVIEWS.forEach(review => {
+      const card = document.createElement('article');
+      card.className = 'google-review-card';
+      card.setAttribute('role', 'listitem');
+
+      const initials = (review.name || 'G')
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part[0] ? part[0].toUpperCase() : '')
+        .join('') || 'G';
+
+      const starCount = Math.max(1, Math.min(5, Math.round(review.rating || 5)));
+      const starsStr = '★'.repeat(starCount);
+      const hasText = Boolean(review.text && review.text.trim());
+
+      const head = document.createElement('div');
+      head.className = 'google-review-head';
+
+      const avatar = document.createElement('span');
+      avatar.className = 'google-review-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = initials;
+
+      const meta = document.createElement('div');
+      meta.className = 'google-review-meta';
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'google-review-name';
+      nameEl.textContent = review.name;
+
+      const starsEl = document.createElement('span');
+      starsEl.className = 'google-review-stars';
+      starsEl.setAttribute('aria-label', `${starCount} out of 5 stars`);
+      starsEl.textContent = starsStr;
+
+      meta.appendChild(nameEl);
+      meta.appendChild(starsEl);
+
+      const sourceEl = document.createElement('span');
+      sourceEl.className = 'google-review-source';
+      sourceEl.textContent = 'Google';
+
+      head.appendChild(avatar);
+      head.appendChild(meta);
+      head.appendChild(sourceEl);
+
+      const body = document.createElement('p');
+      body.className = hasText ? 'google-review-body' : 'google-review-body is-muted';
+      body.textContent = hasText ? `"${review.text.trim()}"` : 'Rated 5.0 stars on Google';
+
+      card.appendChild(head);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  }
+
   // --- Initialize ---
   window.addEventListener('DOMContentLoaded', () => {
     syncHeroMotionMode();
@@ -3266,6 +3339,7 @@
     initStatsCounter();
     initHeroInteractiveControls();
     setProjectFilter('systems', { animate: false }); // Default Work tab: Business Systems & Apps
+    renderGoogleReviews();
     initSectionScrollAndObservers();
     initMobileGlassReveals();
     syncWhatsAppBriefUrl();

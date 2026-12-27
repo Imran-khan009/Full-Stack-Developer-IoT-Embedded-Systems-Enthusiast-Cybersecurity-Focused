@@ -81,8 +81,8 @@
     }
   </script>
   <link rel="preload" as="image" href="frames/frame_0001.webp" fetchpriority="high">
-  <link rel="preload" as="style" href="style.min.css?v=studio40">
-  <link rel="stylesheet" href="style.min.css?v=studio40">
+  <link rel="preload" as="style" href="style.min.css?v=studio41">
+  <link rel="stylesheet" href="style.min.css?v=studio41">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style"
@@ -1965,20 +1965,30 @@
             </article>
           </div>
 
-          <!-- Clean Smoked-Glass Google Business Profile Proof Strip -->
-          <div class="google-proof-strip" id="google-reviews-widget" aria-label="Google Business Profile reviews">
-            <div class="google-proof-left">
-              <div class="google-proof-rating">
-                <span class="google-proof-stars" aria-hidden="true">★★★★★</span>
-                <strong class="google-proof-score">5.0 on Google</strong>
+          <!-- Data-Driven Verified Google Business Profile Reviews Block -->
+          <div class="google-reviews-block" id="google-reviews-widget" aria-label="Verified Google Business Profile reviews">
+            <div class="google-reviews-topbar">
+              <div class="google-reviews-summary">
+                <div class="google-reviews-rating-row">
+                  <span class="google-proof-stars" aria-hidden="true">★★★★★</span>
+                  <strong class="google-proof-score">5.0 on Google</strong>
+                </div>
+                <span class="google-reviews-verified-badge">10 Reviews · Verified Profile</span>
               </div>
-              <span class="google-proof-sub">Verified Google Business Profile · <span style="white-space:nowrap">S-ENGRIK</span></span>
+              <a class="google-review-pill-btn" href="https://g.page/r/CUVPjctNpVgEEBM/review" target="_blank"
+                rel="noopener noreferrer">
+                <span>Leave a Review</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <a class="google-proof-btn" href="https://g.page/r/CUVPjctNpVgEEBM/review" target="_blank"
-              rel="noopener noreferrer">
-              <span>Read Reviews &amp; Leave Feedback</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+
+            <div class="google-reviews-grid" id="google-reviews-grid" role="list"
+              aria-label="Verified client reviews on Google"></div>
+
+            <!-- AUTO-SYNC WIDGET SLOT:
+                 Once Google Maps publicly indexes the S-ENGRIK service-area Business Profile listing,
+                 re-enable automatic Elfsight or Google Places API review syncing here and replace the
+                 static GOOGLE_REVIEWS array in script.js if desired. -->
           </div>
 
           <div class="walkthroughs-bridge">
@@ -2470,7 +2480,7 @@
     <span class="contact-toast-text" id="contact-toast-text">Brief received — I'll reply within 24 hours.</span>
   </div>
 
-  <script src="script.min.js?v=studio38" defer></script>
+  <script src="script.min.js?v=studio39" defer></script>
 </body>
 
 </html>
